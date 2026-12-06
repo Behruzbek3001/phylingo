@@ -1,0 +1,36 @@
+import type { UnitChallenge } from './challenge';
+import { CH_ADV_1 } from './ch-adv-1';
+import { CH_ADV_2 } from './ch-adv-2';
+import { CH_ADV_3 } from './ch-adv-3';
+import { CH_ADV_4 } from './ch-adv-4';
+import { CH_ADV_5 } from './ch-adv-5';
+import { CH_ADV_6 } from './ch-adv-6';
+import { CH_AERO_1 } from './ch-aero-1';
+import { CH_AERO_2 } from './ch-aero-2';
+import { CH_AERO_3 } from './ch-aero-3';
+import { CH_AERO_4 } from './ch-aero-4';
+import { CH_CIRCULAR } from './ch-circular';
+import { CH_ELEC_1 } from './ch-elec-1';
+import { CH_ELEC_2 } from './ch-elec-2';
+import { CH_ELEC_3 } from './ch-elec-3';
+import { CH_ELEC_4 } from './ch-elec-4';
+import { CH_ELEC_5 } from './ch-elec-5';
+import { CH_FOUNDATIONS_2 } from './ch-foundations-2';
+import { CH_FOUNDATIONS } from './ch-foundations';
+import { CH_MECHANICS_2 } from './ch-mechanics-2';
+import { CH_MECHANICS_3 } from './ch-mechanics-3';
+import { CH_MECHANICS_4 } from './ch-mechanics-4';
+import { CH_MECHANICS } from './ch-mechanics';
+import { CH_STATICS_1 } from './ch-statics-1';
+import { CH_STATICS_2 } from './ch-statics-2';
+import { CH_STATICS_3 } from './ch-statics-3';
+import { CH_STATICS_4 } from './ch-statics-4';
+import { CH_STATICS_5 } from './ch-statics-5';
+import { CH_WAVES_1 } from './ch-waves-1';
+import { CH_WAVES_2 } from './ch-waves-2';
+import { CH_WAVES_3 } from './ch-waves-3';
+import { CH_WAVES_4 } from './ch-waves-4';
+
+export type { UnitChallenge } from './challenge';
+/** v9: every new unit-challenge question, across all courses. */
+export const V9_CHALLENGES: UnitChallenge[] = [...CH_ADV_1, ...CH_ADV_2, ...CH_ADV_3, ...CH_ADV_4, ...CH_ADV_5, ...CH_ADV_6, ...CH_AERO_1, ...CH_AERO_2, ...CH_AERO_3, ...CH_AERO_4, ...CH_CIRCULAR, ...CH_ELEC_1, ...CH_ELEC_2, ...CH_ELEC_3, ...CH_ELEC_4, ...CH_ELEC_5, ...CH_FOUNDATIONS_2, ...CH_FOUNDATIONS, ...CH_MECHANICS_2, ...CH_MECHANICS_3, ...CH_MECHANICS_4, ...CH_MECHANICS, ...CH_STATICS_1, ...CH_STATICS_2, ...CH_STATICS_3, ...CH_STATICS_4, ...CH_STATICS_5, ...CH_WAVES_1, ...CH_WAVES_2, ...CH_WAVES_3, ...CH_WAVES_4];

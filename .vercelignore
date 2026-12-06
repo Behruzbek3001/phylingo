@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-single
+backups
+server/node_modules
+server/test
+PhyLingo.html
+tests
+.env.local

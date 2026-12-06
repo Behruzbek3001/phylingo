@@ -1,0 +1,251 @@
+import { challengeSet } from './challenge';
+
+/** v9: new unit-challenge questions for the Foundations course (none of them is a lesson question). */
+export const CH_FOUNDATIONS = [
+  ...challengeSet('foundations-u1', [
+    {
+      l: 'f-hypothesis',
+      t: 'mcq',
+      a: 2,
+      practical: true,
+      en: {
+        p: 'You test whether the length of a pendulum changes its swing time. Which plan is a fair test?',
+        o: ['Change the length and the mass together, then time one swing', 'Keep the length the same and change the mass', 'Change only the length, keep the mass and release angle the same, and time 10 swings each time', 'Time one swing of each pendulum by eye'],
+        e: 'A fair test changes one variable (length) and keeps the others (mass, angle) fixed. Timing 10 swings and dividing by 10 makes the reaction-time error much smaller.',
+        h: 'Change one thing at a time.',
+      },
+      uz: {
+        p: 'Mayatnik uzunligi uning tebranish vaqtini oʻzgartiradimi, shuni tekshiryapsiz. Qaysi reja adolatli tajriba?',
+        o: ['Uzunlik va massani birga oʻzgartirib, bitta tebranishni oʻlchash', 'Uzunlikni oʻzgartirmay, massani oʻzgartirish', 'Faqat uzunlikni oʻzgartirish, massa va qoʻyib yuborish burchagini bir xil saqlash va har safar 10 ta tebranishni oʻlchash', 'Har bir mayatnikning bitta tebranishini koʻz bilan oʻlchash'],
+        e: 'Adolatli tajribada bitta kattalik (uzunlik) oʻzgaradi, qolganlari (massa, burchak) oʻzgarmaydi. 10 ta tebranishni oʻlchab 10 ga boʻlish reaksiya vaqti xatosini ancha kamaytiradi.',
+        h: 'Bir vaqtda faqat bitta narsani oʻzgartiring.',
+      },
+    },
+    {
+      l: 'f-quantities',
+      t: 'match',
+      en: {
+        p: 'Match each quantity with the instrument you would use to measure it in a school lab.',
+        pairs: [['Mass of a stone', 'Electronic balance'], ['Time of 10 swings', 'Stopwatch'], ['Temperature of water', 'Thermometer'], ['Diameter of a wire', 'Micrometer']],
+        e: 'Each instrument measures one quantity: a balance for mass, a stopwatch for time, a thermometer for temperature and a micrometer for very small lengths such as a wire diameter.',
+        h: 'Think of what each tool reads.',
+      },
+      uz: {
+        p: 'Har bir kattalikni maktab laboratoriyasida uni oʻlchaydigan asbob bilan moslang.',
+        pairs: [['Toshning massasi', 'Elektron tarozi'], ['10 ta tebranish vaqti', 'Sekundomer'], ['Suvning harorati', 'Termometr'], ['Simning diametri', 'Mikrometr']],
+        e: 'Har bir asbob bitta kattalikni oʻlchaydi: tarozi massani, sekundomer vaqtni, termometr haroratni, mikrometr esa sim diametri kabi juda kichik uzunliklarni.',
+        h: 'Har bir asbob nimani koʻrsatishini oʻylang.',
+      },
+    },
+    {
+      l: 'f-observe',
+      t: 'mcq',
+      a: 1,
+      en: {
+        p: 'Which of these is a prediction that an experiment can test?',
+        o: ['Physics is the most interesting science', 'If I double the height of the ramp, the ball will reach the bottom faster', 'The ball is red', 'Gravity exists'],
+        e: 'A testable prediction says what will happen when something is changed, so a measurement can show it right or wrong. Opinions and plain observations are not predictions.',
+        h: 'It must say "if… then…".',
+      },
+      uz: {
+        p: 'Quyidagilardan qaysi biri tajriba bilan tekshirsa boʻladigan bashorat?',
+        o: ['Fizika eng qiziqarli fan', 'Agar qiyalik balandligini ikki baravar oshirsam, shar pastga tezroq yetib keladi', 'Shar qizil rangda', 'Tortishish mavjud'],
+        e: 'Tekshirsa boʻladigan bashorat biror narsa oʻzgarganda nima boʻlishini aytadi, shuning uchun oʻlchash uni toʻgʻri yoki notoʻgʻri ekanini koʻrsata oladi. Fikr va oddiy kuzatish bashorat emas.',
+        h: 'Unda "agar… boʻlsa…" boʻlishi kerak.',
+      },
+    },
+    {
+      l: 'f-models',
+      t: 'tf',
+      a: false,
+      en: {
+        p: 'True or false: once a model makes one wrong prediction, scientists must throw the whole model away.',
+        e: 'False. A model that fails in one situation is often kept where it works and refined, or given limits. Newton’s mechanics is still used at everyday speeds even though relativity replaced it at very high speeds.',
+        h: 'Think of Newton and Einstein.',
+      },
+      uz: {
+        p: 'Rost yoki yolgʻon: model bitta notoʻgʻri bashorat qilsa, olimlar butun modeldan voz kechishi shart.',
+        e: 'Yolgʻon. Biror holatda ishlamagan model koʻpincha ishlaydigan joylarda saqlanadi va takomillashtiriladi yoki uning chegaralari belgilanadi. Juda katta tezliklarda nisbiylik nazariyasi uning oʻrnini egallagan boʻlsa ham, Nyuton mexanikasi kundalik tezliklarda hamon qoʻllanadi.',
+        h: 'Nyuton va Eynshteyn haqida oʻylang.',
+      },
+    },
+    {
+      l: 'f-hypothesis',
+      t: 'num',
+      a: 1.42,
+      u: 's',
+      practical: true,
+      en: {
+        p: 'A student times 10 swings of a pendulum three times: 14.1 s, 14.3 s and 14.2 s. What is the period of one swing?',
+        s: ['Mean time for 10 swings = (14.1 + 14.3 + 14.2) / 3 = 14.2 s', 'Period = 14.2 / 10 = 1.42 s'],
+        e: 'Repeating and averaging reduces random error, and dividing the time for 10 swings by 10 gives one period with a much smaller timing error.',
+        h: 'Average first, then divide by 10.',
+      },
+      uz: {
+        p: 'Oʻquvchi mayatnikning 10 ta tebranishini uch marta oʻlchaydi: 14.1 s, 14.3 s va 14.2 s. Bitta tebranish davri qancha?',
+        s: ['10 ta tebranishning oʻrtacha vaqti = (14.1 + 14.3 + 14.2) / 3 = 14.2 s', 'Davr = 14.2 / 10 = 1.42 s'],
+        e: 'Takrorlash va oʻrtachasini olish tasodifiy xatoni kamaytiradi, 10 ta tebranish vaqtini 10 ga boʻlish esa bitta davrni ancha kichik xato bilan beradi.',
+        h: 'Avval oʻrtachasini oling, soʻng 10 ga boʻling.',
+      },
+    },
+    {
+      l: 'f-laws',
+      t: 'match',
+      en: {
+        p: 'Match each word with what it means in science.',
+        pairs: [['Law', 'Describes a pattern that always holds, often as an equation'], ['Theory', 'Explains why things happen and is backed by much evidence'], ['Hypothesis', 'A testable idea that has not yet been tested'], ['Evidence', 'Measurements and observations that support or reject an idea']],
+        e: 'A law says what happens, a theory explains why, a hypothesis is an idea still to be tested, and evidence is the data used to judge them.',
+        h: 'What? Why? Not yet tested?',
+      },
+      uz: {
+        p: 'Har bir soʻzni uning fandagi maʼnosi bilan moslang.',
+        pairs: [['Qonun', 'Doimo bajariladigan qonuniyatni, koʻpincha tenglama bilan, tasvirlaydi'], ['Nazariya', 'Hodisalar nima uchun sodir boʻlishini tushuntiradi va koʻp dalillarga tayanadi'], ['Gipoteza', 'Hali tekshirilmagan, tekshirsa boʻladigan gʻoya'], ['Dalil', 'Gʻoyani tasdiqlaydigan yoki rad etadigan oʻlchash va kuzatishlar']],
+        e: 'Qonun nima sodir boʻlishini aytadi, nazariya nima uchunligini tushuntiradi, gipoteza hali tekshirilishi kerak boʻlgan gʻoya, dalil esa ularni baholash uchun ishlatiladigan maʼlumot.',
+        h: 'Nima? Nima uchun? Hali tekshirilmaganmi?',
+      },
+    },
+    {
+      l: 'f-quantities',
+      t: 'mcq',
+      a: 3,
+      practical: true,
+      en: {
+        p: 'A ruler is marked in millimetres. Which reading of a pencil’s length is recorded correctly?',
+        o: ['15 cm', '15.25 cm', '150 mm exactly', '15.2 cm'],
+        e: 'A millimetre ruler can be read to the nearest millimetre, so 15.2 cm (152 mm) is right. Writing 15.25 cm claims a precision the ruler does not have, and 15 cm throws information away.',
+        h: 'The smallest division is 1 mm.',
+      },
+      uz: {
+        p: 'Chizgʻich millimetrlarga boʻlingan. Qalam uzunligining qaysi yozuvi toʻgʻri qayd etilgan?',
+        o: ['15 cm', '15.25 cm', 'Aniq 150 mm', '15.2 cm'],
+        e: 'Millimetrli chizgʻichdan eng yaqin millimetrgacha oʻqish mumkin, shuning uchun 15.2 cm (152 mm) toʻgʻri. 15.25 cm yozish chizgʻichda yoʻq aniqlikni daʼvo qiladi, 15 cm esa maʼlumotni yoʻqotadi.',
+        h: 'Eng kichik boʻlim 1 mm.',
+      },
+    },
+  ]),
+  ...challengeSet('foundations-u2', [
+    {
+      l: 'f-density',
+      t: 'num',
+      a: 2.7,
+      u: 'g/cm³',
+      practical: true,
+      en: {
+        p: 'An irregular metal key has a mass of 54 g. It is lowered into a measuring cylinder and the water level rises from 30.0 cm³ to 50.0 cm³. What is the density of the metal?',
+        s: ['Volume = 50.0 − 30.0 = 20.0 cm³', 'Density = mass / volume = 54 / 20.0 = 2.7 g/cm³'],
+        e: 'The rise in water level equals the volume of the key (displacement method). 2.7 g/cm³ is the density of aluminium.',
+        h: 'Volume = rise in water level.',
+      },
+      uz: {
+        p: 'Notekis shakldagi metall kalitning massasi 54 g. U oʻlchov silindriga tushirilganda suv sathi 30.0 cm³ dan 50.0 cm³ gacha koʻtariladi. Metallning zichligi qancha?',
+        s: ['Hajm = 50.0 − 30.0 = 20.0 cm³', 'Zichlik = massa / hajm = 54 / 20.0 = 2.7 g/cm³'],
+        e: 'Suv sathining koʻtarilishi kalit hajmiga teng (siqib chiqarish usuli). 2.7 g/cm³ alyuminiyning zichligidir.',
+        h: 'Hajm = suv sathining koʻtarilishi.',
+      },
+    },
+    {
+      l: 'f-uncertainty',
+      t: 'num',
+      a: 0.2,
+      u: 's',
+      practical: true,
+      en: {
+        p: 'Five timings of a falling ball are 1.2 s, 1.4 s, 1.3 s, 1.5 s and 1.1 s. Estimate the uncertainty as half the range.',
+        s: ['Range = largest − smallest = 1.5 − 1.1 = 0.4 s', 'Uncertainty = range / 2 = 0.2 s'],
+        e: 'Half the range of repeated readings is a quick estimate of the random uncertainty, so the result is written as 1.3 ± 0.2 s.',
+        h: 'Range = max − min.',
+      },
+      uz: {
+        p: 'Tushayotgan sharning beshta oʻlchangan vaqti: 1.2 s, 1.4 s, 1.3 s, 1.5 s va 1.1 s. Noaniqlikni oraliqning yarmi sifatida baholang.',
+        s: ['Oraliq = eng katta − eng kichik = 1.5 − 1.1 = 0.4 s', 'Noaniqlik = oraliq / 2 = 0.2 s'],
+        e: 'Takroriy oʻlchashlar oraligʻining yarmi tasodifiy noaniqlikni tez baholaydi, shuning uchun natija 1.3 ± 0.2 s deb yoziladi.',
+        h: 'Oraliq = eng katta − eng kichik.',
+      },
+    },
+    {
+      l: 'f-measurement',
+      t: 'mcq',
+      a: 0,
+      practical: true,
+      en: {
+        p: 'A balance reads 0.3 g with nothing on it. Every mass you measure is therefore 0.3 g too big. What kind of error is this?',
+        o: ['A zero (systematic) error: subtract 0.3 g from every reading', 'A random error: take more readings and average', 'A parallax error: look straight at the scale', 'No error, because 0.3 g is small'],
+        e: 'An offset that shifts every reading by the same amount is a systematic zero error. Averaging does not remove it; you correct each reading or zero the balance first.',
+        h: 'Every reading is wrong by the same amount.',
+      },
+      uz: {
+        p: 'Tarozi ustida hech narsa boʻlmaganda 0.3 g koʻrsatadi. Demak har bir oʻlchagan massangiz 0.3 g ortiq chiqadi. Bu qanday xato?',
+        o: ['Nol (tizimli) xato: har bir koʻrsatkichdan 0.3 g ayiring', 'Tasodifiy xato: koʻproq oʻlchab oʻrtachasini oling', 'Parallaks xatosi: shkalaga toʻgʻri qarang', 'Xato yoʻq, chunki 0.3 g kichik'],
+        e: 'Har bir koʻrsatkichni bir xil miqdorga siljitadigan farq tizimli nol xatosidir. Oʻrtacha olish uni yoʻqotmaydi; har bir koʻrsatkichni tuzatasiz yoki avval tarozini nolga qoʻyasiz.',
+        h: 'Har bir koʻrsatkich bir xil miqdorga notoʻgʻri.',
+      },
+    },
+    {
+      l: 'f-derived',
+      t: 'mcq',
+      a: 1,
+      en: {
+        p: 'Pressure is force divided by area. What is its unit in SI base units?',
+        o: ['kg m s⁻²', 'kg m⁻¹ s⁻²', 'kg m² s⁻²', 'kg s⁻¹'],
+        e: 'A newton is kg m s⁻²; dividing by m² gives kg m⁻¹ s⁻², which is the pascal.',
+        h: 'N = kg m s⁻², then divide by m².',
+      },
+      uz: {
+        p: 'Bosim kuchning yuzaga nisbatidir. Uning SI asosiy birliklaridagi birligi qanday?',
+        o: ['kg m s⁻²', 'kg m⁻¹ s⁻²', 'kg m² s⁻²', 'kg s⁻¹'],
+        e: 'Nyuton kg m s⁻² ga teng; m² ga boʻlsak kg m⁻¹ s⁻² chiqadi, bu paskaldir.',
+        h: 'N = kg m s⁻², soʻng m² ga boʻling.',
+      },
+    },
+    {
+      l: 'f-measuring',
+      t: 'num',
+      a: 0.8,
+      u: 'mm',
+      practical: true,
+      en: {
+        p: 'A student wraps thin copper wire tightly around a pencil 25 times. The 25 turns lying side by side measure 20 mm across on a ruler. What is the diameter of the wire?',
+        s: ['Diameter = total width / number of turns', 'Diameter = 20 / 25 = 0.8 mm'],
+        e: 'Measuring many turns together and dividing spreads the ruler’s 1 mm uncertainty over all 25 turns, so a wire far thinner than 1 mm can be measured.',
+        h: 'Total width ÷ number of turns.',
+      },
+      uz: {
+        p: 'Oʻquvchi ingichka mis simni qalamga 25 marta zich oʻraydi. Yonma-yon yotgan 25 ta oʻram chizgʻichda 20 mm kenglikni egallaydi. Simning diametri qancha?',
+        s: ['Diametr = umumiy kenglik / oʻramlar soni', 'Diametr = 20 / 25 = 0.8 mm'],
+        e: 'Koʻp oʻramni birga oʻlchab boʻlish chizgʻichning 1 mm noaniqligini 25 ta oʻramga taqsimlaydi, shuning uchun 1 mm dan ancha ingichka simni ham oʻlchash mumkin.',
+        h: 'Umumiy kenglik ÷ oʻramlar soni.',
+      },
+    },
+    {
+      l: 'f-si',
+      t: 'order',
+      en: {
+        p: 'Put these lengths in order from smallest to largest.',
+        items: ['3 µm', '0.5 mm', '2 cm', '0.4 m', '1.2 km'],
+        e: '3 µm = 0.000003 m, 0.5 mm = 0.0005 m, 2 cm = 0.02 m, 0.4 m and 1.2 km = 1200 m. Converting everything to metres makes the comparison easy.',
+        h: 'Convert all of them to metres.',
+      },
+      uz: {
+        p: 'Bu uzunliklarni eng kichigidan eng kattasigacha tartiblang.',
+        items: ['3 µm', '0.5 mm', '2 cm', '0.4 m', '1.2 km'],
+        e: '3 µm = 0.000003 m, 0.5 mm = 0.0005 m, 2 cm = 0.02 m, 0.4 m va 1.2 km = 1200 m. Hammasini metrga oʻtkazsak, solishtirish oson boʻladi.',
+        h: 'Hammasini metrga oʻtkazing.',
+      },
+    },
+    {
+      l: 'f-measurement',
+      t: 'tf',
+      a: true,
+      en: {
+        p: 'True or false: a set of readings can be very precise (all close together) and still inaccurate (all far from the true value).',
+        e: 'True. Precision is how close the readings are to each other; accuracy is how close they are to the true value. A balance with a zero error gives precise but inaccurate readings.',
+        h: 'Tight group, wrong place.',
+      },
+      uz: {
+        p: 'Rost yoki yolgʻon: oʻlchashlar toʻplami juda aniq takrorlanuvchan (hammasi bir-biriga yaqin) boʻlib, baribir haqiqiy qiymatdan uzoq boʻlishi mumkin.',
+        e: 'Rost. Takrorlanuvchanlik koʻrsatkichlarning bir-biriga qanchalik yaqinligi, toʻgʻrilik esa haqiqiy qiymatga qanchalik yaqinligidir. Nol xatosi bor tarozi takrorlanuvchan, lekin notoʻgʻri koʻrsatkichlar beradi.',
+        h: 'Zich guruh, lekin notoʻgʻri joyda.',
+      },
+    },
+  ]),
+];

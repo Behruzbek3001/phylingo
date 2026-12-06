@@ -1,0 +1,18 @@
+{
+  "name": "phylingo-tutor-server",
+  "version": "3.0.0",
+  "private": true,
+  "description": "The PhyLingo AI tutor backend. Keeps the model provider's API key on the server.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env tutor-server.mjs",
+    "start:mock": "node --env-file=.env.mock tutor-server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0"
+  }
+}

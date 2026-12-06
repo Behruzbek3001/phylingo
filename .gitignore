@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-single
+.env.local
+.env
+server/.env
+.vercel
+PhyLingo.html
+tsconfig.tsbuildinfo

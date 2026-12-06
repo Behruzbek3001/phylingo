@@ -1,0 +1,150 @@
+import { challengeSet } from './challenge';
+
+/** v9: new unit-challenge questions, Electricity unit 2 (current, voltage and resistance). */
+export const CH_ELEC_3 = challengeSet('electricity-u2', [
+  {
+    l: 'e-ohm',
+    t: 'num',
+    a: 15,
+    u: 'Ω',
+    practical: true,
+    en: {
+      p: 'A voltmeter across a resistor reads 4.5 V and an ammeter in series with it reads 0.30 A. What is the resistance?',
+      s: ['R = V / I', 'R = 4.5 / 0.30 = 15 Ω'],
+      e: 'The voltmeter goes in parallel across the resistor and the ammeter in series with it. Taking several readings and plotting V against I gives R as the gradient.',
+      h: 'R = V / I.',
+    },
+    uz: {
+      p: 'Rezistorga parallel ulangan voltmetr 4.5 V, u bilan ketma-ket ulangan ampermetr 0.30 A koʻrsatadi. Qarshilik qancha?',
+      s: ['R = V / I', 'R = 4.5 / 0.30 = 15 Ω'],
+      e: 'Voltmetr rezistorga parallel, ampermetr esa u bilan ketma-ket ulanadi. Bir necha oʻlchash olib, V ning I ga bogʻliqlik grafigini chizsak, qiyalik R ni beradi.',
+      h: 'R = V / I.',
+    },
+  },
+  {
+    l: 'e-resistance',
+    t: 'num',
+    a: 4.4,
+    u: 'Ω',
+    en: {
+      p: 'A nichrome wire is 2.0 m long with a cross-sectional area of 5.0 × 10⁻⁷ m². The resistivity of nichrome is 1.1 × 10⁻⁶ Ω m. What is its resistance?',
+      s: ['R = ρ L / A = 1.1 × 10⁻⁶ × 2.0 / 5.0 × 10⁻⁷', 'R = 4.4 Ω'],
+      e: 'A longer wire has more resistance and a thicker wire has less. Resistivity is a property of the material itself, not of the wire’s shape.',
+      h: 'R = ρ L / A.',
+    },
+    uz: {
+      p: 'Nixrom simning uzunligi 2.0 m, koʻndalang kesim yuzasi 5.0 × 10⁻⁷ m². Nixromning solishtirma qarshiligi 1.1 × 10⁻⁶ Ω m. Uning qarshiligi qancha?',
+      s: ['R = ρ L / A = 1.1 × 10⁻⁶ × 2.0 / 5.0 × 10⁻⁷', 'R = 4.4 Ω'],
+      e: 'Uzunroq simning qarshiligi kattaroq, yoʻgʻonroq simniki kichikroq. Solishtirma qarshilik simning shakliga emas, materialning oʻziga xos xususiyati.',
+      h: 'R = ρ L / A.',
+    },
+  },
+  {
+    l: 'e-power',
+    t: 'num',
+    a: 2300,
+    u: 'W',
+    en: {
+      p: 'A kettle draws 10 A from the 230 V mains. What is its power?',
+      s: ['P = V I', 'P = 230 × 10 = 2300 W'],
+      e: 'Power is the energy transferred each second: 230 J for each coulomb, and 10 coulombs each second.',
+      h: 'P = V I.',
+    },
+    uz: {
+      p: 'Choynak 230 V tarmoqdan 10 A tok oladi. Uning quvvati qancha?',
+      s: ['P = V I', 'P = 230 × 10 = 2300 W'],
+      e: 'Quvvat — har sekundda uzatiladigan energiya: har bir kulon uchun 230 J va har sekundda 10 kulon.',
+      h: 'P = V I.',
+    },
+  },
+  {
+    l: 'e-energy',
+    t: 'num',
+    a: 6,
+    u: 'kWh',
+    en: {
+      p: 'A 2.0 kW heater is left on for 3.0 hours. How much energy does it use in kilowatt-hours?',
+      s: ['Energy = power × time = 2.0 kW × 3.0 h', 'Energy = 6 kWh'],
+      e: 'Electricity bills use the kilowatt-hour: power in kW times time in hours. Multiply by the price per kWh to get the cost.',
+      h: 'kW × hours.',
+    },
+    uz: {
+      p: '2.0 kW isitgich 3.0 soat yoqilgan holda qoldirildi. U necha kilovatt-soat energiya sarflaydi?',
+      s: ['Energiya = quvvat × vaqt = 2.0 kW × 3.0 h', 'Energiya = 6 kWh'],
+      e: 'Elektr hisoblarida kilovatt-soat ishlatiladi: kW dagi quvvat va soatdagi vaqt koʻpaytmasi. Narxni topish uchun bir kilovatt-soat narxiga koʻpaytiring.',
+      h: 'kW × soat.',
+    },
+  },
+  {
+    l: 'e-internal-resistance',
+    t: 'num',
+    a: 1,
+    u: 'Ω',
+    practical: true,
+    en: {
+      p: 'A cell has an emf of 1.5 V. When it supplies 0.30 A to a lamp, a voltmeter across the cell reads 1.2 V. What is the internal resistance of the cell?',
+      s: ['Lost volts = emf − terminal p.d. = 1.5 − 1.2 = 0.30 V', 'r = 0.30 / 0.30 = 1 Ω'],
+      e: 'Some of the energy is used inside the cell itself, so the terminal voltage drops as the current rises. Plotting V against I gives a line of gradient −r.',
+      h: 'Lost volts = I r.',
+    },
+    uz: {
+      p: 'Elementning EYK si 1.5 V. U lampaga 0.30 A tok berganda element qisqichlariga ulangan voltmetr 1.2 V koʻrsatadi. Elementning ichki qarshiligi qancha?',
+      s: ['Yoʻqolgan kuchlanish = EYK − qisqichlardagi kuchlanish = 1.5 − 1.2 = 0.30 V', 'r = 0.30 / 0.30 = 1 Ω'],
+      e: 'Energiyaning bir qismi elementning oʻzida sarflanadi, shuning uchun tok ortgani sari qisqichlardagi kuchlanish kamayadi. V ning I ga bogʻliqlik grafigi qiyaligi −r boʻlgan chiziqni beradi.',
+      h: 'Yoʻqolgan kuchlanish = I r.',
+    },
+  },
+  {
+    l: 'e-current',
+    t: 'num',
+    a: 60,
+    u: 'C',
+    en: {
+      p: 'A current of 0.50 A flows through a torch bulb for 2.0 minutes. How much charge passes through it?',
+      s: ['Q = I t = 0.50 × 120', 'Q = 60 C'],
+      e: 'Current is charge per second, so multiply by the time in seconds: 2.0 minutes is 120 s.',
+      h: 'Q = I t, with t in seconds.',
+    },
+    uz: {
+      p: 'Fonar lampochkasidan 2.0 minut davomida 0.50 A tok oqadi. Undan qancha zaryad oʻtadi?',
+      s: ['Q = I t = 0.50 × 120', 'Q = 60 C'],
+      e: 'Tok — sekunddagi zaryad, shuning uchun sekunddagi vaqtga koʻpaytiring: 2.0 minut 120 s ga teng.',
+      h: 'Q = I t, t sekundda.',
+    },
+  },
+  {
+    l: 'e-iv-graphs',
+    t: 'mcq',
+    a: 1,
+    en: {
+      p: 'The current–voltage graph of a filament lamp curves and gets flatter at higher voltages. Why?',
+      o: ['The lamp’s resistance falls as it heats up', 'The filament gets hotter, so its resistance rises', 'The current is no longer flowing through the filament', 'The voltmeter is connected wrongly'],
+      e: 'As the filament heats up its metal ions vibrate more and impede the electrons, so the resistance grows and each extra volt adds less current.',
+      h: 'Hot metal resists more.',
+    },
+    uz: {
+      p: 'Choʻgʻlanma lampaning tok–kuchlanish grafigi egilib, yuqori kuchlanishlarda yotiqroq boʻlib boradi. Nima uchun?',
+      o: ['Lampa qizigani sari qarshiligi kamayadi', 'Tola qiziydi, shuning uchun uning qarshiligi ortadi', 'Tok endi toladan oqmaydi', 'Voltmetr notoʻgʻri ulangan'],
+      e: 'Tola qizigani sari metall ionlari kuchliroq tebranib, elektronlarga xalaqit beradi, shuning uchun qarshilik ortadi va har bir qoʻshimcha volt kamroq tok qoʻshadi.',
+      h: 'Qizigan metall koʻproq qarshilik qiladi.',
+    },
+  },
+  {
+    l: 'e-sensors',
+    t: 'mcq',
+    a: 0,
+    practical: true,
+    en: {
+      p: 'You warm a thermistor in a beaker of water while measuring its resistance with a multimeter. What do you expect to see?',
+      o: ['The resistance falls as the water gets hotter', 'The resistance rises as the water gets hotter', 'The resistance does not change', 'The resistance drops to zero at 50 °C'],
+      e: 'In a common (NTC) thermistor, heating frees more charge carriers, so its resistance falls. That makes it a simple temperature sensor in thermostats.',
+      h: 'Hotter → more charge carriers.',
+    },
+    uz: {
+      p: 'Siz termistorni stakandagi suvda isitib, uning qarshiligini multimetr bilan oʻlchaysiz. Nimani koʻrishni kutasiz?',
+      o: ['Suv isigani sari qarshilik kamayadi', 'Suv isigani sari qarshilik ortadi', 'Qarshilik oʻzgarmaydi', 'Qarshilik 50 °C da nolga tushadi'],
+      e: 'Keng tarqalgan (NTC) termistorda qizdirish koʻproq zaryad tashuvchini ozod qiladi, shuning uchun uning qarshiligi kamayadi. Bu uni termostatlarda oddiy harorat datchigiga aylantiradi.',
+      h: 'Issiqroq → koʻproq zaryad tashuvchi.',
+    },
+  },
+]);

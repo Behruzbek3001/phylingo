@@ -1,0 +1,185 @@
+import type { LessonPack } from '../pack';
+
+export const waves1: Record<string, LessonPack> = {
+  'w-properties': {
+    c: [
+      ["Toʻlqinlar moddani emas, energiyani tashiydi", "**Toʻlqin** moddani koʻchirmasdan **energiyani** bir joydan ikkinchi joyga uzatadi. Dengizdagi chagʻalay toʻlqinlar oʻtganda yuqoriga-pastga tebranadi — u qirgʻoqqa olib ketilmaydi."],
+      ["Koʻndalang va boʻylama", "**Koʻndalang** toʻlqinda zarralar tarqalish yoʻnalishiga **perpendikulyar** tebranadi (yorugʻlik, suvdagi mayda toʻlqinlar, silkitilgan arqon). **Boʻylama** toʻlqinda ular unga **parallel** tebranadi (tovush, itarilgan prujina)."],
+      ["Toʻlqinni tavsiflash", "**Amplituda** A: muvozanat vaziyatidan eng katta ogʻish. **Toʻlqin uzunligi** λ: ikki qoʻshni doʻnglik orasidagi masofa. **Davr** T: bitta toʻliq tebranish vaqti. **Chastota** f: bir sekunddagi tebranishlar soni."],
+    ],
+    f: [{ n: "Chastota va davr", v: ["chastota", "davr"], note: "1 gers = sekundiga 1 tebranish." }],
+    cap: "Amplituda va toʻlqin uzunligini oʻzgartiring. Belgilangan zarrani kuzating: u oldinga emas, yuqoriga-pastga harakatlanadi.",
+    r: ["Toʻlqinlar moddani koʻchirmasdan energiya uzatadi.", "Koʻndalang: perpendikulyar tebranish. Boʻylama: parallel tebranish.", "Amplituda, toʻlqin uzunligi, davr, chastota; f = 1 / T."],
+    obj: ["Toʻlqinlar moddani emas, energiyani tashishini tushuntirish", "Koʻndalang toʻlqinlarni boʻylama toʻlqinlardan farqlash", "Chastota va davrni bogʻlash"],
+    rw: "Stadiondagi «Meksika toʻlqini» maydonni aylanib chiqadi, har bir tomoshabin esa oʻz oʻrnida qoladi.",
+    q: {
+      'w-prop-q1': {
+        p: "Toʻlqin bir joydan ikkinchi joyga nimani uzatadi?",
+        o: ["Energiyani, lekin moddani emas", "Moddani, lekin energiyani emas", "Moddani ham, energiyani ham", "Hech birini"],
+        e: "Muhit zarralari oʻz oʻrni atrofida tebranadi; oldinga faqat energiya (va axborot) tarqaladi.",
+        h: "Toʻlqinlardagi chagʻalayni eslang.",
+      },
+      'w-prop-q2': {
+        p: "Toʻlqinning davri 0.02 s. Uning chastotasi qancha?",
+        e: "f = 1 / 0.02 = 50 Hz — Yevropadagi elektr tarmogʻi chastotasi.",
+        h: "Chastota — davrga teskari kattalik.",
+        s: ["f = 1 / T", "f = 1 / 0.02 s", "f = 50 Hz"],
+      },
+      'w-prop-q3': {
+        p: "Toʻlqinning har bir xossasini uning taʼrifi bilan moslang.",
+        e: "Amplituda va toʻlqin uzunligi — masofalar (m); davr — vaqt (s); chastota — jadallik (Hz).",
+        h: "Ikkitasi metrda, bittasi sekundda, bittasi gersda oʻlchanadi.",
+        pairs: [["Amplituda", "Muvozanat vaziyatidan eng katta ogʻish"], ["Toʻlqin uzunligi", "Qoʻshni doʻngliklar orasidagi masofa"], ["Davr", "Bitta toʻliq tebranish vaqti"], ["Chastota", "Bir sekunddagi tebranishlar soni"]],
+      },
+      'w-prop-q4': {
+        p: "Yorugʻlik — boʻylama toʻlqin.",
+        e: "Yorugʻlik — koʻndalang elektromagnit toʻlqin: uning elektr va magnit maydonlari tarqalish yoʻnalishiga perpendikulyar tebranadi. Shuning uchun yorugʻlikni qutblash mumkin.",
+        h: "Qutblovchi koʻzoynaklar faqat koʻndalang toʻlqinlarga taʼsir qiladi.",
+      },
+      'w-prop-q5': {
+        p: "Havodagi tovush qanday turdagi toʻlqin?",
+        o: ["Boʻylama", "Koʻndalang", "Elektromagnit", "Hech qaysi — u toʻlqin emas"],
+        e: "Havo molekulalari tovush tarqalayotgan yoʻnalish boʻylab oldinga-orqaga tebranib, siqilish va siyraklanishlar hosil qiladi.",
+        h: "Uzunligi boʻylab itarib-tortilayotgan prujinani tasavvur qiling.",
+      },
+    },
+  },
+  'w-frequency': {
+    c: [
+      ["Chastota", "**Chastota** — bir nuqtadan har sekundda nechta toʻliq toʻlqin oʻtishi, gerslarda (Hz). Uni **manba** belgilaydi — gitara tori yoki karnay diffuzori qanchalik tez tebranishi."],
+      ["Toʻlqin tenglamasi", "Har sekundda har birining uzunligi λ boʻlgan f ta toʻlqin oʻtadi, demak toʻlqin sekundiga **v = f λ** metr yoʻl bosadi. Bu tenglama har qanday toʻlqin uchun ishlaydi: tovush, suv, yorugʻlik."],
+      ["Oʻzaro bogʻliqlik", "Berilgan muhitda toʻlqin tezligi oʻzgarmas. Shuning uchun **chastotani ikki marta oshirsangiz**, toʻlqin uzunligi **ikki marta qisqarishi** kerak. Yuqori notalarning toʻlqin uzunligi qisqa, past notalarniki uzun."],
+    ],
+    f: [{ n: "Toʻlqin tenglamasi", v: ["toʻlqin tezligi", "chastota", "toʻlqin uzunligi (yunoncha «lambda»)"] }],
+    cap: "Chastotani oʻzgartiring. Tezlik oʻzgarmas boʻlgani uchun toʻlqin uzunligi oʻz-oʻzidan moslashadi.",
+    r: ["Chastotani manba belgilaydi; gerslarda oʻlchanadi.", "v = f λ — har qanday toʻlqin uchun.", "Tezlik oʻzgarmas boʻlsa, chastota qancha yuqori boʻlsa, toʻlqin uzunligi shuncha qisqa."],
+    obj: ["v = fλ toʻlqin tenglamasidan foydalanish", "Toʻlqin uzunligi chastotaga qarab qanday oʻzgarishini bashorat qilish"],
+    rw: "Radiostansiyalar chastotasi bilan ataladi; ularni tutadigan antenna uzunligini esa toʻlqin uzunligi belgilaydi.",
+    q: {
+      'w-freq-q1': {
+        p: "Toʻlqin tezligi oʻzgarmadi, chastotasi esa ikki marta ortdi. Toʻlqin uzunligi qanday oʻzgaradi?",
+        o: ["Ikki marta qisqaradi", "Ikki marta ortadi", "Oʻzgarmaydi", "Toʻrt marta ortadi"],
+        e: "v = fλ oʻzgarmas, demak λ = v / f. f ni ikki marta oshirish λ ni ikki marta qisqartiradi.",
+        h: "v = fλ dan λ ni toping.",
+      },
+      'w-freq-q2': {
+        p: "Tovush toʻlqini 340 m/s tezlikda, 170 Hz chastota bilan tarqalmoqda. Toʻlqin uzunligi qancha?",
+        e: "λ = v / f = 340 / 170 = 2 m: har sekundda har biri 2 m boʻlgan 170 ta toʻliq toʻlqin oʻtadi.",
+        h: "λ = v / f.",
+        m: "57 800 javobi v × f koʻpaytmasidan chiqadi — uning birligi metr emas, m/s².",
+        s: ["λ = v / f", "λ = 340 / 170", "λ = 2 m"],
+      },
+      'w-freq-q3': {
+        p: "Bu grafik toʻlqinning bir lahzadagi koʻrinishini tasvirlaydi. Toʻlqin uzunligi qancha?",
+        o: ["4 m", "2 m", "8 m", "3 m"],
+        e: "Shakl har 4 m da takrorlanadi: bir doʻnglikdan (x = 1 m) keyingisigacha (x = 5 m). 3 esa toʻlqin uzunligi emas, cm dagi amplituda.",
+        h: "Bir doʻnglikdan keyingi doʻnglikkacha oʻlchang.",
+        m: "2 m — doʻnglikdan botiqlikkacha masofa, yaʼni toʻlqin uzunligining faqat yarmi.",
+        gx: "masofa (m)",
+        gy: "ogʻish (cm)",
+      },
+      'w-freq-q4': {
+        p: "FM radiostansiya 100 MHz chastotada eshittirish beradi. Radiotoʻlqinlar 3.0 × 10⁸ m/s tezlikda tarqaladi.",
+        e: "λ = v / f = 3.0 × 10⁸ / 1.0 × 10⁸ = 3 m. (100 MHz = 100 × 10⁶ Hz = 10⁸ Hz.)",
+        h: "Avval MHz ni Hz ga oʻtkazing: mega = 10⁶.",
+        sen: "Toʻlqin uzunligi = ___ m",
+      },
+      'w-freq-q5': {
+        p: "Chastota gerslarda oʻlchanadi; bu bir sekunddagi tebranishlar sonini bildiradi.",
+        e: "1 Hz = sekundiga 1 ta toʻliq tebranish (1/s). Yuragingiz taxminan 1.2 Hz chastotada uradi.",
+        h: "Radiotoʻlqinlarni birinchi boʻlib hosil qilgan Genrix Gers sharafiga nomlangan.",
+      },
+    },
+  },
+  'w-sound': {
+    c: [
+      ["Siqilish va siyraklanishlar", "Tovush — **boʻylama** toʻlqin. Tebranayotgan manba havo molekulalarini bir-biriga yaqinlashtiradi (**siqilishlar**) va uzoqlashtiradi (**siyraklanishlar**). Bosimning bu oʻzgarishlari qulogʻingizgacha yetib boradi."],
+      ["Tovushga muhit kerak", "Tovush qattiq jism, suyuqlik va gazlarda tarqaladi, lekin **vakuumda tarqalmaydi** — tebranishni uzatadigan zarralar yoʻq. Koinotda portlashlar tovushsiz boʻladi."],
+      ["Tovush balandligi va qattiqligi", "**Tovush balandligi (toni)** **chastotaga** bogʻliq: chastota yuqori → nota yuqori. **Qattiqligi** esa **amplitudaga** bogʻliq. Odam taxminan **20 Hz dan 20 000 Hz gacha** eshitadi; undan yuqorisi — tibbiy tasvirlashda ishlatiladigan **ultratovush**."],
+    ],
+    f: [{ n: "Aks sado boʻyicha masofa", v: ["qaytaruvchi sirtgacha masofa", "tovush tezligi", "aks sado qaytish vaqti"], note: "2 ga boʻlinadi, chunki tovush borib, YANA qaytadi." }],
+    cap: "Har bir nuqta — havo molekulasi. Siqilishlar tarqaladi; molekulalar esa faqat tebranadi.",
+    r: ["Tovush: boʻylama siqilish va siyraklanishlar.", "Muhit kerak — vakuumda tovush yoʻq.", "Ton ↔ chastota, qattiqlik ↔ amplituda; odam eshitish oraligʻi 20 Hz–20 kHz.", "Aks sado: d = vt / 2."],
+    obj: ["Tovushni boʻylama toʻlqin sifatida tavsiflash", "Tonni chastota, qattiqlikni amplituda bilan bogʻlash", "Aks sado boʻyicha masofani hisoblash"],
+    rw: "Koʻrshapalaklar, suv osti kemalari va homiladorlik skanerlari masofani aks sado vaqtini oʻlchab aniqlaydi.",
+    q: {
+      'w-sound-q1': {
+        p: "Nega ochiq koinotga chiqqan astronavtlar bir-birini bevosita eshita olmaydi?",
+        o: ["Tovushga muhit kerak, koinot esa (deyarli) vakuum", "Koinotda tovush juda tez tarqaladi", "Shlemlari barcha tovushni qaytaradi", "Koinotda tovush chastotasi juda yuqori"],
+        e: "Tovush — mexanik toʻlqin: tebranishlarni uzatish uchun zarralar kerak. Astronavtlar radiodan foydalanadi — elektromagnit toʻlqinlar vakuumdan oʻta oladi.",
+        h: "Tovush nima orqali tarqaladi?",
+      },
+      'w-sound-q2': {
+        p: "Siz qoya tomon qichqirdingiz va aks sadoni 1.2 s dan soʻng eshitdingiz. Tovush tezligi 340 m/s. Qoya qancha uzoqlikda?",
+        e: "d = vt / 2 = 340 × 1.2 / 2 = 204 m.",
+        h: "Tovush qoyagacha borib, ortga qaytadi.",
+        m: "408 m — borib-kelish yoʻli. Qoya shu masofaning yarmicha uzoqlikda.",
+        s: ["Toʻliq yoʻl = v × t = 340 × 1.2 = 408 m", "Tovush borib qaytadi, shuning uchun ikkiga boʻling", "d = 408 / 2 = 204 m"],
+      },
+      'w-sound-q3': {
+        p: "Har bir atamani uning maʼnosi bilan moslang.",
+        e: "Yuqori ton = yuqori chastota; qattiq tovush = katta amplituda. Koʻrshapalaklar va tibbiy skanerlar ultratovush aks sadosidan foydalanadi.",
+        h: "Ton — notaning qanchalik yuqori yoki pastligi.",
+        pairs: [["Ton (tovush balandligi)", "Chastota bilan belgilanadi"], ["Qattiqlik", "Amplituda bilan belgilanadi"], ["Ultratovush", "20 kHz dan yuqori chastota"], ["Aks sado", "Qaytgan tovush"]],
+      },
+      'w-sound-q4': {
+        p: "Tovush poʻlatda havodagidan tezroq tarqaladi.",
+        e: "Poʻlatda taxminan 5900 m/s, havoda esa 343 m/s. Zarralari mustahkam bogʻlangan, bikr materiallar tebranishni ancha tez uzatadi.",
+        h: "Qulogʻingizni temir yoʻl relsiga qoʻysangiz…",
+      },
+      'w-sound-q5': {
+        p: "Skripkachi balandroq tonli nota chaldi. Tovush toʻlqinida nima oʻzgardi?",
+        o: ["Chastota yuqoriroq", "Amplituda kattaroq", "Havodagi tezlik kattaroq", "Toʻlqin uzunligi uzunroq"],
+        e: "Tonni chastota belgilaydi. Havodagi tezlik oʻzgarmaydi, shuning uchun yuqoriroq chastota aslida QISQAROQ toʻlqin uzunligini anglatadi.",
+        h: "Qaysi xossa ton bilan bogʻliq?",
+      },
+    },
+  },
+  'w-speed': {
+    c: [
+      ["Hal qiluvchi — muhit", "Toʻlqin tezligi manbaga emas, **muhitga** bogʻliq. Tovush: havoda ~343 m/s, suvda ~1480 m/s, poʻlatda ~5900 m/s. Yorugʻlik: vakuumda 3.0 × 10⁸ m/s, shishada sekinroq."],
+      ["Chegaradan oʻtish", "Toʻlqin yangi muhitga kirganda uning **chastotasi oʻzgarmaydi** (uni manba belgilaydi), lekin **tezligi oʻzgaradi** — demak **toʻlqin uzunligi** ham oʻzgaradi (λ = v / f). Bu sinishga sabab boʻladi."],
+      ["Tezlikni oʻlchash", "Tezlikni **v = d / t** dan (impulsning masofani bosib oʻtish vaqtini oʻlchab) yoki **v = f λ** dan topish mumkin. Chaqmoq va momaqaldiroq: yorugʻlik deyarli bir zumda yetib keladi, tovush esa har kilometrga taxminan 3 s sarflaydi."],
+    ],
+    f: [{ n: "Toʻlqin tezligini topishning ikki yoʻli", v: ["bosib oʻtilgan masofa", "sarflangan vaqt", "chastota", "toʻlqin uzunligi"] }],
+    cap: "Muhitni tanlang. Chastota oʻzgarmaydi; tezlik va toʻlqin uzunligi birga oʻzgaradi.",
+    r: ["Toʻlqin tezligini muhit belgilaydi.", "Chegaradan oʻtishda: f oʻzgarmas; v va λ oʻzgaradi.", "v = d / t va v = fλ."],
+    obj: ["Toʻlqin tezligini nima belgilashini tushuntirish", "Toʻlqin yangi muhitga kirganda nima oʻzgarishini tavsiflash"],
+    rw: "Chaqmoq va momaqaldiroq orasidagi sekundlarni sanab, momaqaldiroq qanchalik uzoqdaligini bilish mumkin.",
+    q: {
+      'w-speed-q1': {
+        p: "Toʻlqin yangi muhitga oʻtganda uning chastotasi oʻzgaradi.",
+        e: "Chastotani manba belgilaydi va u oʻzgarmas qoladi. Tezlik va toʻlqin uzunligi v = fλ saqlanadigan qilib birga oʻzgaradi.",
+        h: "Toʻlqin chastotasini nima belgilaydi?",
+      },
+      'w-speed-q2': {
+        p: "Chaqmoqni koʻrganingizdan 3.0 s oʻtib momaqaldiroqni eshitdingiz. Tovush tezligi 343 m/s. Chaqmoq qancha uzoqlikda chaqqan?",
+        e: "d = 343 × 3.0 ≈ 1029 m. Oddiy qoida: har kilometrga 3 sekund.",
+        h: "Masofa = tezlik × vaqt. Aks sado yoʻq, shuning uchun ikkiga boʻlmang.",
+        s: ["Yorugʻlik deyarli bir zumda yetib keladi, demak t ≈ tovushning yoʻlga sarflagan vaqti.", "d = v × t = 343 × 3.0", "d ≈ 1029 m (taxminan 1 km)"],
+      },
+      'w-speed-q3': {
+        p: "Tovush toʻlqini havodan suvga oʻtadi; suvda u tezroq tarqaladi. Uning toʻlqin uzunligi…",
+        o: ["Ortadi", "Kamayadi", "Oʻzgarmaydi", "Nolga teng boʻladi"],
+        e: "f oʻzgarmaydi, v esa ortadi, demak λ = v / f ortadi (suvda taxminan 4.3 marta uzunroq).",
+        h: "λ = v / f, f oʻzgarmas.",
+      },
+      'w-speed-q4': {
+        p: "Okean toʻlqinlari har 2 s da yetib keladi (f = 0.5 Hz), doʻngliklar orasi 4 m.",
+        e: "v = fλ = 0.5 × 4 = 2 m/s.",
+        h: "v = f × λ.",
+        sen: "Toʻlqin tezligi = ___ m/s",
+      },
+      'w-speed-q5': {
+        p: "Grafikda impuls ikki xil arqonda qancha masofa bosib oʻtgani koʻrsatilgan. Qaysi arqonda toʻlqin tezroq?",
+        o: ["P arqon — 4 m/s", "Q arqon — 1.5 m/s", "Tezliklari bir xil", "P arqon — 8 m/s"],
+        e: "Tezlik = qiyalik. P arqon: 2 s da 8 m = 4 m/s. Q arqon: 2 s da 3 m = 1.5 m/s.",
+        h: "Tezlik = masofa ÷ vaqt = qiyalik.",
+        m: "8 m/s — masofa 2 s ga boʻlinmasdan oʻqilgan.",
+        gx: "vaqt (s)",
+        gy: "bosib oʻtilgan masofa (m)",
+        gl: ["P arqon", "Q arqon"],
+      },
+    },
+  },
+};

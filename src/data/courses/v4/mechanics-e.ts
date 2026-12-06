@@ -1,0 +1,275 @@
+import type { Lesson } from '../../../types';
+
+/** Mechanics, map numbers 59–65. g = 9.8 m/s². */
+export const lessons: Lesson[] = [
+  {
+    id: 'm-work-angle',
+    title: 'Work Done at an Angle',
+    tagline: 'Only the part of the force along the motion does work',
+    level: 2,
+    concepts: [
+      { heading: 'The component that counts', body: 'When a force acts at an angle θ to the direction of motion, only its component **along** the motion does work: **W = F d cos θ**. Pulling a suitcase with 50 N at 60° to the floor over 10 m does 50 × 10 × 0.5 = **250 J** of work.' },
+      { heading: 'Perpendicular forces do no work', body: 'At θ = 90°, cos θ = 0, so a force **perpendicular** to the motion does **no work**. Carrying a bag horizontally at steady height, your upward force does no work on it; neither does the normal force on a sliding box.' },
+      { heading: 'Negative work', body: 'If the force opposes the motion (θ = 180°), cos θ = −1 and the work is **negative**: the force takes energy away. Friction on a sliding box does negative work.' },
+    ],
+    formulas: [
+      {
+        name: 'Work done by a force at an angle',
+        expr: 'W = F d cos θ',
+        vars: [
+          { sym: 'W', meaning: 'work done', unit: 'J' },
+          { sym: 'F', meaning: 'size of the force', unit: 'N' },
+          { sym: 'd', meaning: 'displacement', unit: 'm' },
+          { sym: 'θ', meaning: 'angle between the force and the displacement', unit: '°' },
+        ],
+        note: 'For a constant force. θ is measured between the force and the direction of motion.',
+      },
+    ],
+    visual: { kind: 'free-body', caption: 'Only forces along the cart’s motion change its energy; the vertical forces here do no work on it.' },
+    worked: {
+      title: 'Pulling a suitcase',
+      steps: ['F = 50 N at θ = 60° to the floor; d = 10 m', 'W = F d cos θ', 'W = 50 × 10 × cos 60° = 50 × 10 × 0.5', 'W = 250 J'],
+    },
+    objectives: ['Calculate work for a force at an angle', 'Explain why perpendicular forces do no work', 'Recognise negative work'],
+    realWorld: 'A lawnmower pushed through its handle at a steep angle wastes effort pushing it into the ground; a lower handle angle puts more of the push into moving it.',
+    questions: [
+      { id: 'm-work-angle-q1', type: 'numeric', prompt: 'A 50 N pull at 60° to the floor drags a suitcase 10 m. How much work does the pull do?', answer: 250, unit: 'J', steps: ['W = F d cos θ', 'W = 50 × 10 × cos 60°', 'W = 250 J'], explanation: 'cos 60° = 0.5, so only 25 N of the pull acts along the motion: 25 × 10 = 250 J.', hint: 'Multiply by cos θ.' },
+      { id: 'm-work-angle-q2', type: 'mcq', prompt: 'A waiter carries a tray horizontally across a room at constant height and speed. How much work does his upward force do on the tray?', options: ['None', 'Its weight × the distance', 'Half its weight × the distance', 'It depends on his speed'], answer: 0, explanation: 'The upward force is perpendicular to the horizontal motion (θ = 90°), so W = 0.', hint: 'What is cos 90°?' },
+      { id: 'm-work-angle-q3', type: 'fill', prompt: 'Friction of 30 N acts on a box that slides 4.0 m (θ = 180°).', sentence: 'Work done by friction = ___ J', answer: -120, unit: 'J', explanation: 'W = 30 × 4.0 × cos 180° = −120 J: friction removes energy from the box.', hint: 'cos 180° = −1.' },
+      { id: 'm-work-angle-q4', type: 'truefalse', prompt: 'Pulling a sledge with a rope at 30° to the ground does more work than pulling with the same force along the ground, over the same distance.', answer: false, explanation: 'Along the ground cos 0° = 1; at 30° only cos 30° ≈ 0.87 of the force does work. The angled pull does less work.', hint: 'Compare cos 0° with cos 30°.' },
+      { id: 'm-work-angle-q5', type: 'mcq', prompt: 'Which force does no work on a box sliding along a level floor?', options: ['The normal force', 'Friction', 'A horizontal push', 'A pull at 20° to the floor'], answer: 0, explanation: 'The normal force is vertical and the motion is horizontal: θ = 90°, so no work.', hint: 'Which force is perpendicular to the motion?' },
+    ],
+    review: ['W = F d cos θ.', 'Perpendicular forces (θ = 90°) do no work.', 'Opposing forces (θ = 180°) do negative work.'],
+  },
+  {
+    id: 'm-kinetic',
+    title: 'Kinetic Energy',
+    tagline: 'The energy of motion grows with the square of speed',
+    level: 2,
+    concepts: [
+      { heading: 'The formula', body: '**Kinetic energy** is the energy an object has because it moves: **E_k = ½ m v²**. A 1200 kg car at 20 m/s has ½ × 1200 × 20² = **240 000 J** (240 kJ).' },
+      { heading: 'Speed squared', body: 'Because of the **v²**, doubling the speed **quadruples** the kinetic energy. A car at 100 km/h carries four times the energy of the same car at 50 km/h — which is why high-speed crashes are so destructive.' },
+      { heading: 'Work changes it', body: 'The resultant force’s work equals the change in kinetic energy: **W_net = ΔE_k**. Brakes do negative work to remove kinetic energy; an engine does positive work to add it.' },
+    ],
+    formulas: [
+      {
+        name: 'Kinetic energy',
+        expr: 'E_k = ½ m v²',
+        vars: [
+          { sym: 'E_k', meaning: 'kinetic energy', unit: 'J' },
+          { sym: 'm', meaning: 'mass', unit: 'kg' },
+          { sym: 'v', meaning: 'speed', unit: 'm/s' },
+        ],
+        note: 'Valid for speeds far below the speed of light. Energy is a scalar: direction does not matter.',
+      },
+    ],
+    visual: { kind: 'energy-ramp', caption: 'Drag the ball along the track. Lower down it moves faster and its kinetic energy grows.' },
+    worked: {
+      title: 'A car on the motorway',
+      steps: ['m = 1200 kg, v = 20 m/s', 'E_k = ½ m v²', 'E_k = ½ × 1200 × 20² = 600 × 400', 'E_k = 240 000 J = 240 kJ'],
+    },
+    objectives: ['Calculate kinetic energy', 'Explain how kinetic energy depends on speed', 'Link work done to changes in kinetic energy'],
+    realWorld: 'Stopping distance grows with speed squared because the brakes must remove kinetic energy, which grows with v².',
+    questions: [
+      { id: 'm-kinetic-q1', type: 'numeric', prompt: 'What is the kinetic energy of a 1200 kg car moving at 20 m/s?', answer: 240000, unit: 'J', steps: ['E_k = ½ m v²', 'E_k = ½ × 1200 × 400', 'E_k = 240 000 J'], explanation: '½ × 1200 × 20² = 240 000 J, or 240 kJ.', hint: 'Square the speed first.' },
+      { id: 'm-kinetic-q2', type: 'mcq', prompt: 'A cyclist doubles her speed. What happens to her kinetic energy?', options: ['It becomes 4 times larger', 'It doubles', 'It stays the same', 'It halves'], answer: 0, explanation: 'E_k ∝ v², and 2² = 4.', hint: 'Look at the power of v.', mistake: '"Doubles" would be true if E_k were proportional to v, but it depends on v².' },
+      { id: 'm-kinetic-q3', type: 'fill', prompt: 'A 0.15 kg ball has 30 J of kinetic energy. Use v = √(2 E_k / m).', sentence: 'Speed = ___ m/s', answer: 20, unit: 'm/s', explanation: 'v = √(2 × 30 / 0.15) = √400 = 20 m/s.', hint: 'Rearrange ½mv² for v.' },
+      { id: 'm-kinetic-q4', type: 'truefalse', prompt: 'A car moving north and an identical car moving south at the same speed have the same kinetic energy.', answer: true, explanation: 'Kinetic energy is a scalar that depends on speed, not direction.', hint: 'Does direction appear in ½mv²?' },
+      { id: 'm-kinetic-q5', type: 'mcq', prompt: 'Brakes stop a 1000 kg car from 10 m/s. How much work do the brakes do on the car?', options: ['−50 000 J', '+50 000 J', '−10 000 J', '0 J'], answer: 0, explanation: 'All the kinetic energy (½ × 1000 × 10² = 50 000 J) is removed, so the brakes do −50 000 J of work.', hint: 'W_net = ΔE_k, and the car ends with zero.' },
+    ],
+    review: ['E_k = ½ m v².', 'Double speed → four times the kinetic energy.', 'Net work = change in kinetic energy.'],
+  },
+  {
+    id: 'm-gpe',
+    title: 'Gravitational Potential Energy',
+    tagline: 'Energy stored by height',
+    level: 2,
+    concepts: [
+      { heading: 'The formula', body: 'Lifting an object stores energy in the gravitational field: **ΔE_p = m g Δh**. A 50 kg student climbing 3.0 m of stairs gains 50 × 9.8 × 3.0 = **1470 J** of gravitational potential energy.' },
+      { heading: 'Only height matters', body: 'The change depends only on the change in **height**, not on the path. Climbing a gentle ramp or a steep ladder to the same height stores the same energy; the ramp just needs a smaller force over a longer distance.' },
+      { heading: 'Choosing zero', body: 'Only **changes** in potential energy have physical meaning, so you can choose where E_p = 0 — usually the floor or the lowest point of the problem. Below that level E_p is negative.' },
+    ],
+    formulas: [
+      {
+        name: 'Change in gravitational potential energy',
+        expr: 'ΔE_p = m g Δh',
+        vars: [
+          { sym: 'ΔE_p', meaning: 'change in gravitational potential energy', unit: 'J' },
+          { sym: 'm', meaning: 'mass', unit: 'kg' },
+          { sym: 'g', meaning: '9.8 N/kg near Earth’s surface', unit: 'N/kg' },
+          { sym: 'Δh', meaning: 'change in height', unit: 'm' },
+        ],
+        note: 'Assumes g is constant, which holds for heights much smaller than Earth’s radius.',
+      },
+    ],
+    visual: { kind: 'energy-ramp', caption: 'Drag the ball higher up the track: its potential energy grows with the height, whatever the shape of the track.' },
+    worked: {
+      title: 'Climbing stairs',
+      steps: ['m = 50 kg, Δh = 3.0 m', 'ΔE_p = m g Δh', 'ΔE_p = 50 × 9.8 × 3.0', 'ΔE_p = 1470 J'],
+    },
+    objectives: ['Calculate changes in gravitational potential energy', 'Explain why only the height change matters', 'Choose a zero level for potential energy'],
+    realWorld: 'Pumped-storage power stations pump water uphill when electricity is cheap and let it run down through turbines when it is needed.',
+    questions: [
+      { id: 'm-gpe-q1', type: 'numeric', prompt: 'A 50 kg student climbs stairs 3.0 m high. How much gravitational potential energy does she gain?', answer: 1470, unit: 'J', steps: ['ΔE_p = m g Δh', 'ΔE_p = 50 × 9.8 × 3.0', 'ΔE_p = 1470 J'], explanation: 'Her weight (490 N) times the height (3.0 m) gives 1470 J.', hint: 'm × g × height.' },
+      { id: 'm-gpe-q2', type: 'mcq', prompt: 'Two identical boxes are raised 2 m: one straight up, one along a long ramp. Which gains more potential energy?', options: ['They gain the same', 'The one lifted straight up', 'The one pushed up the ramp', 'It depends on the ramp’s friction'], answer: 0, explanation: 'ΔE_p depends only on the height change, which is the same. (Friction affects the work you do, not the stored energy.)', hint: 'What does ΔE_p depend on?' },
+      { id: 'm-gpe-q3', type: 'fill', prompt: 'A 2.0 kg book falls from a 1.5 m shelf to the floor.', sentence: 'Loss of potential energy = ___ J', answer: 29.4, unit: 'J', explanation: '2.0 × 9.8 × 1.5 = 29.4 J.', hint: 'Δh is the 1.5 m drop.' },
+      { id: 'm-gpe-q4', type: 'truefalse', prompt: 'An object’s gravitational potential energy can be negative.', answer: true, explanation: 'Only changes matter, so we choose where it is zero. Below that level, E_p is negative.', hint: 'Who decides where E_p = 0?' },
+      { id: 'm-gpe-q5', type: 'mcq', prompt: 'How high must a 10 kg mass be lifted to gain 490 J of potential energy?', options: ['5.0 m', '49 m', '0.5 m', '4.9 m'], answer: 0, explanation: 'Δh = ΔE_p / (m g) = 490 / 98 = 5.0 m.', hint: 'Rearrange ΔE_p = m g Δh.' },
+    ],
+    review: ['ΔE_p = m g Δh.', 'Only the height change matters, not the path.', 'The zero of E_p is a choice.'],
+  },
+  {
+    id: 'm-conservation',
+    title: 'Conservation of Mechanical Energy',
+    tagline: 'Height turns into speed and back again',
+    level: 2,
+    concepts: [
+      { heading: 'Mechanical energy', body: '**Mechanical energy** is kinetic plus potential energy. If only gravity (and forces that do no work, like a normal force) act, it stays **constant**: **E_k + E_p = constant**.' },
+      { heading: 'Speed from height', body: 'Dropped from height h, all the lost E_p becomes E_k: m g h = ½ m v², so **v = √(2 g h)** — independent of the mass. From 5.0 m, any object reaches √(2 × 9.8 × 5.0) ≈ **9.9 m/s**.' },
+      { heading: 'Any path', body: 'The same result holds on a smooth slide or a roller coaster: the speed at a point depends only on how far it is **below the start**, not on the shape of the track.' },
+    ],
+    formulas: [
+      {
+        name: 'Speed after falling a height h',
+        expr: 'v = √(2 g h)',
+        vars: [
+          { sym: 'v', meaning: 'speed after dropping a height h from rest', unit: 'm/s' },
+          { sym: 'g', meaning: '9.8 m/s²', unit: 'm/s²' },
+          { sym: 'h', meaning: 'vertical drop', unit: 'm' },
+        ],
+        note: 'From ½mv² = mgh; valid only when friction and air resistance are negligible.',
+      },
+    ],
+    visual: { kind: 'energy-ramp', caption: 'Drag the ball along the track. The kinetic and potential energy bars trade places, but their total stays constant.' },
+    worked: {
+      title: 'A roller coaster',
+      steps: ['The car starts at rest 20 m above the lowest point; friction neglected', 'm g h = ½ m v²; the mass cancels', 'v = √(2 × 9.8 × 20) = √392', 'v ≈ 19.8 m/s at the bottom'],
+    },
+    objectives: ['State when mechanical energy is conserved', 'Calculate speed from a height drop', 'Explain why the path shape does not matter'],
+    realWorld: 'After the first hill, a roller coaster runs on the energy it got from being lifted; every later hill must be lower than the first.',
+    questions: [
+      { id: 'm-conservation-q1', type: 'numeric', prompt: 'A ball is dropped from 5.0 m. Ignoring air resistance, how fast is it moving just before landing?', answer: 9.9, unit: 'm/s', steps: ['v = √(2 g h)', 'v = √(2 × 9.8 × 5.0) = √98', 'v ≈ 9.9 m/s'], explanation: 'All the potential energy lost becomes kinetic energy: 9.9 m/s.', hint: 'Use v = √(2gh).' },
+      { id: 'm-conservation-q2', type: 'mcq', prompt: 'A heavy and a light skater start from rest at the top of the same smooth ramp. Which is faster at the bottom?', options: ['Neither: they have the same speed', 'The heavy one', 'The light one', 'It depends on the ramp’s shape'], answer: 0, explanation: 'v = √(2gh) has no mass in it. The heavy skater has more energy, but also more mass to move.', hint: 'Does m appear in v = √(2gh)?' },
+      { id: 'm-conservation-q3', type: 'fill', prompt: 'A 0.50 kg ball moving at 4.0 m/s rolls up a smooth slope.', sentence: 'Greatest height it can reach ≈ ___ m', answer: 0.816, unit: 'm', tolerance: 0.02, explanation: 'h = v² / (2g) = 16 / 19.6 ≈ 0.82 m.', hint: 'All the kinetic energy becomes potential energy.' },
+      { id: 'm-conservation-q4', type: 'truefalse', prompt: 'On a smooth track, a ball’s speed at a point depends on the shape of the track between the start and that point.', answer: false, explanation: 'With only gravity doing work, the speed depends only on how far below the start the point is.', hint: 'What does energy conservation compare?' },
+      { id: 'm-conservation-q5', type: 'mcq', prompt: 'A pendulum is released from 0.20 m above its lowest point. What is its speed at the lowest point?', options: ['About 2.0 m/s', 'About 4.0 m/s', 'About 0.2 m/s', 'About 9.8 m/s'], answer: 0, explanation: 'v = √(2 × 9.8 × 0.20) = √3.92 ≈ 2.0 m/s.', hint: 'Only the drop height matters.' },
+    ],
+    review: ['With only gravity doing work, E_k + E_p stays constant.', 'v = √(2gh), independent of mass.', 'The path does not matter, only the height change.'],
+  },
+  {
+    id: 'm-nonconservative',
+    title: 'Work by Non-Conservative Forces',
+    tagline: 'Friction and drag turn mechanical energy into heat',
+    level: 3,
+    concepts: [
+      { heading: 'Energy that does not come back', body: '**Friction** and **air resistance** are non-conservative forces: the energy they remove from motion becomes **internal (thermal) energy** and sound, and is not returned when the motion reverses.' },
+      { heading: 'Accounting for it', body: 'Energy is still conserved overall. The work done against friction equals the **loss of mechanical energy**: **W_f = (E_k + E_p)₁ − (E_k + E_p)₂**, from the start (1) to the end (2).' },
+      { heading: 'Finding friction', body: 'If friction is constant, **f = W_f / d**. A 20 kg sledge that drops 10 m down a 50 m slope and reaches 12 m/s has lost 1960 − 1440 = 520 J, so the average friction was 520 / 50 = **10.4 N**.' },
+    ],
+    formulas: [
+      {
+        name: 'Energy removed by friction',
+        expr: 'W_f = (E_k + E_p)₁ − (E_k + E_p)₂',
+        vars: [
+          { sym: 'W_f', meaning: 'work done against friction and drag', unit: 'J' },
+          { sym: 'E_k', meaning: 'kinetic energy', unit: 'J' },
+          { sym: 'E_p', meaning: 'gravitational potential energy', unit: 'J' },
+        ],
+        note: 'Point 1 is the start and point 2 the end. The "lost" mechanical energy becomes thermal energy and sound: total energy is still conserved.',
+      },
+    ],
+    visual: { kind: 'energy-ramp', caption: 'On this track energy is conserved. With friction, the total would shrink as heat — compare the bars with that in mind.' },
+    worked: {
+      title: 'A sledge on a hill',
+      steps: ['m = 20 kg, drop 10 m, slope length 50 m, starts at rest, ends at 12 m/s', 'Start: E_p = 20 × 9.8 × 10 = 1960 J', 'End: E_k = ½ × 20 × 12² = 1440 J', 'Lost to friction: 520 J; average friction = 520 / 50 = 10.4 N'],
+    },
+    objectives: ['Explain what non-conservative forces do to mechanical energy', 'Calculate the energy removed by friction', 'Find an average friction force from an energy loss'],
+    realWorld: 'Disc brakes on a car can glow red after a long descent: the car’s potential energy has become thermal energy in the brakes.',
+    questions: [
+      { id: 'm-nonconservative-q1', type: 'numeric', prompt: 'A 20 kg sledge starts at rest, drops 10 m and reaches 12 m/s at the bottom. How much energy was lost to friction?', answer: 520, unit: 'J', steps: ['E_p at the top = 20 × 9.8 × 10 = 1960 J', 'E_k at the bottom = ½ × 20 × 144 = 1440 J', 'Lost = 1960 − 1440 = 520 J'], explanation: 'Without friction it would have had 1960 J of kinetic energy; it has 1440 J.', hint: 'Compare the mechanical energy at the start and end.' },
+      { id: 'm-nonconservative-q2', type: 'fill', prompt: 'The sledge lost 520 J over a 50 m slope.', sentence: 'Average friction force = ___ N', answer: 10.4, unit: 'N', explanation: 'f = W_f / d = 520 / 50 = 10.4 N.', hint: 'Energy lost = friction × distance.' },
+      { id: 'm-nonconservative-q3', type: 'truefalse', prompt: 'When friction slows a sliding box, energy is destroyed.', answer: false, explanation: 'Energy is never destroyed. The kinetic energy becomes thermal energy (and some sound) in the box and the floor.', hint: 'Where does the energy go?' },
+      { id: 'm-nonconservative-q4', type: 'mcq', prompt: 'A ball dropped from 2.0 m bounces back to only 1.5 m. What fraction of its mechanical energy was lost?', options: ['25%', '75%', '50%', '0%'], answer: 0, explanation: 'E_p is proportional to height: it kept 1.5 / 2.0 = 75%, so it lost 25%.', hint: 'Compare the two heights.' },
+      { id: 'm-nonconservative-q5', type: 'mcq', prompt: 'Which force is conservative?', options: ['Gravity', 'Friction', 'Air resistance', 'Drag in water'], answer: 0, explanation: 'Energy given to gravitational potential energy can be fully recovered; friction and drag turn it into heat.', hint: 'Which one gives the energy back?' },
+    ],
+    review: ['Friction and drag turn mechanical energy into thermal energy.', 'W_f = mechanical energy at the start minus at the end.', 'Constant friction: f = W_f / d.'],
+  },
+  {
+    id: 'm-power',
+    title: 'Power',
+    tagline: 'How fast energy is transferred',
+    level: 2,
+    concepts: [
+      { heading: 'Rate of doing work', body: '**Power** is the rate at which work is done or energy is transferred: **P = W / t**. Its unit is the **watt** (W): 1 W = 1 J/s. A 60 kg student running up 3.0 m of stairs in 4.0 s develops 60 × 9.8 × 3.0 / 4.0 ≈ **441 W**.' },
+      { heading: 'Power and speed', body: 'For a force moving an object at steady speed, **P = F v**. A car cruising at 25 m/s against 600 N of drag and friction needs 600 × 25 = **15 000 W** (15 kW) from its engine.' },
+      { heading: 'Same work, different power', body: 'Walking or running up the same stairs does the same work. Running does it in less time, so it takes **more power**. Engines are rated by power because time matters.' },
+    ],
+    formulas: [
+      {
+        name: 'Power',
+        expr: 'P = W / t = F v',
+        vars: [
+          { sym: 'P', meaning: 'power', unit: 'W' },
+          { sym: 'W', meaning: 'work done or energy transferred', unit: 'J' },
+          { sym: 't', meaning: 'time taken', unit: 's' },
+          { sym: 'F', meaning: 'force along the motion', unit: 'N' },
+          { sym: 'v', meaning: 'speed', unit: 'm/s' },
+        ],
+        note: 'P = F v applies when the force is along the motion and the speed is steady (or gives the power at one instant).',
+      },
+    ],
+    visual: { kind: 'free-body', caption: 'A larger force at the same speed, or the same force at a higher speed, both mean more power.' },
+    worked: {
+      title: 'Running up stairs',
+      steps: ['m = 60 kg, height 3.0 m, time 4.0 s', 'Work = m g h = 60 × 9.8 × 3.0 = 1764 J', 'P = W / t = 1764 / 4.0', 'P ≈ 441 W'],
+    },
+    objectives: ['Calculate power from work and time', 'Use P = F v', 'Explain the difference between work and power'],
+    realWorld: 'A Tour de France rider can hold about 400 W for an hour; a family car engine delivers around 100 000 W.',
+    questions: [
+      { id: 'm-power-q1', type: 'numeric', prompt: 'A 60 kg student runs up 3.0 m of stairs in 4.0 s. What power does she develop?', answer: 441, unit: 'W', steps: ['W = m g h = 60 × 9.8 × 3.0 = 1764 J', 'P = W / t = 1764 / 4.0', 'P = 441 W'], explanation: 'She transfers 1764 J in 4.0 s: 441 W.', hint: 'Work against gravity first, then divide by time.' },
+      { id: 'm-power-q2', type: 'fill', prompt: 'A car travels at a steady 25 m/s against 600 N of resistive forces.', sentence: 'Engine power needed = ___ W', answer: 15000, unit: 'W', explanation: 'P = F v = 600 × 25 = 15 000 W = 15 kW.', hint: 'P = F v.' },
+      { id: 'm-power-q3', type: 'mcq', prompt: 'Two students of equal mass climb the same stairs; one takes 5 s and the other 10 s. Which is true?', options: ['Same work; the faster one has twice the power', 'The faster one does twice the work', 'Same power; different work', 'The slower one has more power'], answer: 0, explanation: 'Work = m g h is the same. Power = work / time, so halving the time doubles the power.', hint: 'Which quantity involves time?' },
+      { id: 'm-power-q4', type: 'truefalse', prompt: 'One watt means one joule transferred every second.', answer: true, explanation: '1 W = 1 J/s by definition.', hint: 'Power = energy / time.' },
+      { id: 'm-power-q5', type: 'mcq', prompt: 'A 1.5 kW kettle runs for 2 minutes. How much energy does it transfer?', options: ['180 000 J', '3000 J', '750 J', '180 J'], answer: 0, explanation: 'E = P t = 1500 W × 120 s = 180 000 J.', hint: 'Convert kW to W and minutes to seconds.' },
+    ],
+    review: ['P = W / t; 1 W = 1 J/s.', 'P = F v for a force along the motion.', 'Same work faster = more power.'],
+  },
+  {
+    id: 'm-efficiency',
+    title: 'Energy Efficiency',
+    tagline: 'How much of the input does what you wanted',
+    level: 2,
+    concepts: [
+      { heading: 'Useful and wasted', body: 'Every machine turns an **input** energy into **useful** output and **wasted** energy, usually heat or sound. Energy is conserved: **input = useful output + wasted**.' },
+      { heading: 'Efficiency', body: '**Efficiency = useful output ÷ total input**, often written as a percentage. A motor that takes 400 J and lifts a load by 300 J is 300 / 400 = **75%** efficient; 100 J is wasted as heat and sound.' },
+      { heading: 'Never 100%', body: 'Real machines are always below 100%: friction, electrical resistance and air resistance waste some energy. Improving efficiency means reducing these losses, for example by lubrication or better insulation.' },
+    ],
+    formulas: [
+      {
+        name: 'Efficiency',
+        expr: 'η = useful output / total input × 100%',
+        vars: [
+          { sym: 'η', meaning: 'efficiency', unit: '%' },
+          { sym: 'useful output', meaning: 'energy (or power) doing the intended job', unit: 'J or W' },
+          { sym: 'total input', meaning: 'energy (or power) supplied', unit: 'J or W' },
+        ],
+        note: 'Works with energies or with powers, as long as both are the same kind. It can never exceed 100%.',
+      },
+    ],
+    visual: { kind: 'heat-engine', caption: 'Change the temperatures: even an ideal engine must pass some heat on, so its efficiency is below 100%.' },
+    worked: {
+      title: 'An electric motor',
+      steps: ['Input: 400 J of electrical energy', 'Useful: 300 J of gravitational potential energy gained by the load', 'Wasted: 400 − 300 = 100 J (heat, sound)', 'η = 300 / 400 × 100% = 75%'],
+    },
+    objectives: ['Identify useful and wasted energy', 'Calculate efficiency as a percentage', 'Explain why no real machine is 100% efficient'],
+    realWorld: 'LED bulbs give the same light as old filament bulbs for about a sixth of the power, because far less of the input becomes heat.',
+    questions: [
+      { id: 'm-efficiency-q1', type: 'numeric', prompt: 'A motor takes in 400 J and gives 300 J of useful work. What is its efficiency?', answer: 75, unit: '%', steps: ['η = useful / input × 100%', 'η = 300 / 400 × 100%', 'η = 75%'], explanation: 'Three quarters of the input does the useful job.', hint: 'Divide useful output by total input.' },
+      { id: 'm-efficiency-q2', type: 'fill', prompt: 'A 60 W bulb is 10% efficient at producing light.', sentence: 'Power wasted as heat = ___ W', answer: 54, unit: 'W', explanation: 'Useful light = 10% of 60 W = 6 W; wasted = 60 − 6 = 54 W.', hint: 'Find the useful part first.' },
+      { id: 'm-efficiency-q3', type: 'truefalse', prompt: 'A well-designed machine can be 110% efficient.', answer: false, explanation: 'That would create energy, breaking energy conservation. Efficiency is always below 100% for real machines.', hint: 'Can output exceed input?' },
+      { id: 'm-efficiency-q4', type: 'mcq', prompt: 'A crane uses 50 kJ of electrical energy to lift a 500 kg load by 8.0 m. What is its efficiency?', options: ['78%', '64%', '39%', '100%'], answer: 0, explanation: 'Useful = m g h = 500 × 9.8 × 8.0 = 39 200 J. η = 39 200 / 50 000 ≈ 78%.', hint: 'The useful output is the gain in potential energy.' },
+      { id: 'm-efficiency-q5', type: 'mcq', prompt: 'Which change improves the efficiency of a bicycle?', options: ['Oiling the chain', 'Riding faster', 'Using heavier wheels', 'Lowering the tyre pressure'], answer: 0, explanation: 'Oil reduces friction in the chain, so less energy is wasted as heat.', hint: 'Which change reduces wasted energy?' },
+    ],
+    review: ['Input = useful output + wasted energy.', 'η = useful / input × 100%.', 'Real machines are always below 100%.'],
+  },
+];

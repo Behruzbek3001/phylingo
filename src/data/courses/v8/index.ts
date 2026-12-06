@@ -1,0 +1,58 @@
+import type { LessonBank } from './bank';
+export { V8_CHALLENGES } from './challenges';
+import { fHypothesis, fIntro, fObserve, fQuantities } from './foundations-u1';
+import { fDerived, fMeasuring, fSi } from './foundations-u2';
+import { NEW_FOUNDATIONS } from './lessons-foundations';
+import { NEW_FOUNDATIONS_2 } from './lessons-foundations-2';
+import { NEW_FOUNDATIONS_3 } from './lessons-foundations-3';
+import { NEW_FOUNDATIONS_4 } from './lessons-foundations-4';
+import { NEW_STATICS_1 } from './lessons-statics-1';
+import { NEW_STATICS_2 } from './lessons-statics-2';
+import { NEW_STATICS_3 } from './lessons-statics-3';
+import { NEW_STATICS_4 } from './lessons-statics-4';
+import { NEW_STATICS_5 } from './lessons-statics-5';
+import { NEW_STATICS_6 } from './lessons-statics-6';
+import { NEW_STATICS_7 } from './lessons-statics-7';
+import { NEW_STATICS_8 } from './lessons-statics-8';
+import { NEW_STATICS_9 } from './lessons-statics-9';
+import { NEW_STATICS_10 } from './lessons-statics-10';
+import { NEW_STATICS_11 } from './lessons-statics-11';
+import { NEW_STATICS_12 } from './lessons-statics-12';
+import { NEW_WAVES_1 } from './lessons-waves-1';
+import { NEW_WAVES_2 } from './lessons-waves-2';
+import { NEW_WAVES_3 } from './lessons-waves-3';
+import { NEW_WAVES_4 } from './lessons-waves-4';
+import { NEW_WAVES_5 } from './lessons-waves-5';
+import { NEW_WAVES_6 } from './lessons-waves-6';
+import { NEW_WAVES_7 } from './lessons-waves-7';
+import { NEW_WAVES_8 } from './lessons-waves-8';
+import { NEW_ELEC_1 } from './lessons-elec-1';
+import { NEW_ELEC_2 } from './lessons-elec-2';
+import { NEW_ELEC_3 } from './lessons-elec-3';
+import { NEW_ELEC_4 } from './lessons-elec-4';
+import { NEW_ELEC_5 } from './lessons-elec-5';
+import { NEW_ELEC_6 } from './lessons-elec-6';
+import { NEW_ELEC_7 } from './lessons-elec-7';
+import { NEW_ADV_1 } from './lessons-adv-1';
+import { NEW_ADV_2 } from './lessons-adv-2';
+import { NEW_ADV_3 } from './lessons-adv-3';
+import { NEW_ADV_4 } from './lessons-adv-4';
+import { NEW_ADV_5 } from './lessons-adv-5';
+import { NEW_ADV_6 } from './lessons-adv-6';
+import { NEW_ADV_7 } from './lessons-adv-7';
+import { NEW_AERO_1 } from './lessons-aero-1';
+import { NEW_AERO_2 } from './lessons-aero-2';
+import { NEW_AERO_3 } from './lessons-aero-3';
+import { NEW_AERO_4 } from './lessons-aero-4';
+import { NEW_AERO_5 } from './lessons-aero-5';
+import { NEW_AERO_6 } from './lessons-aero-6';
+import { NEW_AERO_7 } from './lessons-aero-7';
+import { NEW_AERO_8 } from './lessons-aero-8';
+import { NEW_AERO_9 } from './lessons-aero-9';
+import { V10_BANKS } from '../v10';
+
+/** v8 new lessons (with their Uzbek pack, title, tagline and opening prediction). */
+export const NEW_V8_LESSONS = [...NEW_FOUNDATIONS, ...NEW_FOUNDATIONS_2, ...NEW_FOUNDATIONS_3, ...NEW_FOUNDATIONS_4, ...NEW_STATICS_1, ...NEW_STATICS_2, ...NEW_STATICS_3, ...NEW_STATICS_4, ...NEW_STATICS_5, ...NEW_STATICS_6, ...NEW_STATICS_7, ...NEW_STATICS_8, ...NEW_STATICS_9, ...NEW_STATICS_10, ...NEW_STATICS_11, ...NEW_STATICS_12, ...NEW_WAVES_1, ...NEW_WAVES_2, ...NEW_WAVES_3, ...NEW_WAVES_4, ...NEW_WAVES_5, ...NEW_WAVES_6, ...NEW_WAVES_7, ...NEW_WAVES_8, ...NEW_ELEC_1, ...NEW_ELEC_2, ...NEW_ELEC_3, ...NEW_ELEC_4, ...NEW_ELEC_5, ...NEW_ELEC_6, ...NEW_ELEC_7, ...NEW_ADV_1, ...NEW_ADV_2, ...NEW_ADV_3, ...NEW_ADV_4, ...NEW_ADV_5, ...NEW_ADV_6, ...NEW_ADV_7, ...NEW_AERO_1, ...NEW_AERO_2, ...NEW_AERO_3, ...NEW_AERO_4, ...NEW_AERO_5, ...NEW_AERO_6, ...NEW_AERO_7, ...NEW_AERO_8, ...NEW_AERO_9];
+
+/** Every v8 question bank, added to its lesson's questions at start-up (batch by batch). */
+export const V8_BANKS: LessonBank[] = [fIntro, fObserve, fHypothesis, fQuantities, fSi, fDerived, fMeasuring, ...V10_BANKS];

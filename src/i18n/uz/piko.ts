@@ -1,0 +1,58 @@
+/** Uzbek text for "Ask Piko", the contextual help panel. */
+export const piko: Record<string, string> = {
+  'Ask Piko': 'Pikodan soʻrang',
+  'Explain this simply': 'Buni sodda tushuntir',
+  'Give me a hint': 'Menga maslahat ber',
+  'Show another example': 'Yana bir misol koʻrsat',
+  'Help me understand my mistake': 'Xatoimni tushunishga yordam ber',
+  'Show the full solution': 'Toʻliq yechimni koʻrsat',
+  'Seeing the full solution now means this question will not count towards your score. It will come back at the end of the lesson so you can try it on your own.':
+    'Toʻliq yechimni hozir koʻrsangiz, bu savol natijangizga hisoblanmaydi. U dars oxirida yana chiqadi, shunda uni oʻzingiz yechib koʻrasiz.',
+  'Show the solution': 'Yechimni koʻrsatish',
+  'Give me a hint instead': 'Undan koʻra maslahat ber',
+  'Piko is thinking…': 'Piko oʻylayapti…',
+  'Next hint': 'Keyingi maslahat',
+  'Answered by Piko’s AI tutor. It saw only this question, nothing about you. Check important steps yourself.':
+    'Pikoning sunʼiy intellekt ustozi javob berdi. U faqat shu savolni koʻrdi, siz haqingizda hech narsani emas. Muhim qadamlarni oʻzingiz tekshiring.',
+  'Piko’s AI tutor could not answer just now, so this help comes from the lesson itself.': 'Pikoning sunʼiy intellekt ustozi hozir javob bera olmadi, shuning uchun bu yordam darsning oʻzidan olindi.',
+  'This help comes from PhyLingo’s own lessons and worked examples.': 'Bu yordam PhyLingo’ning oʻz darslari va yechilgan misollaridan olingan.',
+  'Choose what you need. Your work on the page stays as it is.': 'Sizga kerakli yordamni tanlang. Sahifadagi ishingiz oʻz holicha qoladi.',
+  'Your prediction': 'Bashoratingiz',
+  'Compare this with your data table. If they disagree, trust the data and check that you changed only one variable.':
+    'Buni maʼlumotlar jadvalingiz bilan solishtiring. Agar ular mos kelmasa, maʼlumotlarga ishoning va faqat bitta kattalikni oʻzgartirganingizni tekshiring.',
+  'Make a prediction first. Then Piko can compare it with what the physics says.': 'Avval bashorat qiling. Shundan soʻng Piko uni fizika qonunlari bilan solishtira oladi.',
+  'The full worked analysis opens when you finish the guided experiment. Until then, ask for a hint.': 'Toʻliq tahlil yoʻnaltirilgan tajribani tugatganingizda ochiladi. Ungacha maslahat soʻrang.',
+  'Open the related lesson for a worked example.': 'Yechilgan misol uchun tegishli darsni oching.',
+  'Check an answer first. Then Piko can compare it with the correct one and point out what went wrong.':
+    'Avval javobni tekshiring. Shundan soʻng Piko uni toʻgʻri javob bilan solishtirib, qayerda xato ketganini koʻrsatadi.',
+  Answer: 'Javob',
+  'Full solution': 'Toʻliq yechim',
+  'Your answer': 'Sizning javobingiz',
+  'Correct answer': 'Toʻgʻri javob',
+  'Piko has no material for this page yet.': 'Pikoda bu sahifa uchun hali material yoʻq.',
+  'This is how the lesson’s worked example starts:': 'Darsdagi yechilgan misol shunday boshlanadi:',
+  'Your answer was correct. Here is why it works:': 'Javobingiz toʻgʻri. Mana nima uchun:',
+  'One of the key points of this lesson:': 'Bu darsning asosiy fikrlaridan biri:',
+  'This formula connects the quantities in the question:': 'Bu formula savoldagi kattaliklarni bogʻlaydi:',
+  // Problem Solver
+  'opens beside your work': 'ishingiz yonida ochiladi',
+  'Look back at step {n}: {title}': '{n}-qadamga qayta qarash: {title}',
+  'Back to step {n}': '{n}-qadamga qaytish',
+  'What is checked: the number (answers within 2% count) and the unit, separately. You can type the unit after the number or choose it from the list.':
+    'Nima tekshiriladi: son (2% gacha farq qabul qilinadi) va birlik, alohida-alohida. Birlikni sondan keyin yozishingiz yoki roʻyxatdan tanlashingiz mumkin.',
+  Theory: 'Nazariya',
+  'Open the full lesson': 'Toʻliq darsni ochish',
+  Steps: 'Qadamlar',
+  'Put the values into the formula': 'Qiymatlarni formulaga qoʻying',
+  Calculate: 'Hisoblang',
+  'The number is correct. {0} is measured in {1}.': 'Son toʻgʻri. {0} {1} da oʻlchanadi.',
+  '{0} is what {1} gives. Rearrange for {2} instead: {3}.': '{0} — bu {1} beradigan natija. Uning oʻrniga {2} ga nisbatan yeching: {3}.',
+  'Your answer is twice the correct one. Did you leave out the ½?': 'Javobingiz toʻgʻri javobdan ikki marta katta. ½ ni tushirib qoldirmadingizmi?',
+  'Your answer is half the correct one. Check where the ½ belongs.': 'Javobingiz toʻgʻri javobning yarmiga teng. ½ qayerda turishini tekshiring.',
+  'Check the square or the square root in the formula.': 'Formuladagi kvadrat yoki kvadrat ildizni tekshiring.',
+  'The size is right but the sign is not. Check the direction of each quantity.': 'Kattalik toʻgʻri, lekin ishorasi notoʻgʻri. Har bir kattalikning yoʻnalishini tekshiring.',
+  // Dashboard and course pathway
+  'Hide lessons': 'Darslarni yashirish',
+  'Show lessons': 'Darslarni koʻrsatish',
+  '{n} steps': '{n} ta qadam',
+};

@@ -1,0 +1,247 @@
+import type { LessonPack } from '../pack';
+
+export const foundations: Record<string, LessonPack> = {
+  'f-intro': {
+    c: [
+      ["Fizika nima?", "Fizika **materiya**, **energiya** va ularning oʻzaro taʼsirini oʻrganadi — protondan ham kichik kvarklardan tortib, eni 100 000 yorugʻlik yiliga teng galaktikalargacha. Kimyodan biologiyagacha boʻlgan barcha boshqa fanlar fizika qonunlariga tayanadi."],
+      ["Ilmiy usul", "Fiziklar biror hodisani **kuzatadi**, **tekshirib boʻladigan gipoteza** ilgari suradi, undan **bashorat** chiqaradi, soʻng **tajriba** oʻtkazadi. Agar maʼlumotlar bashoratga zid chiqsa, gipoteza qanchalik chiroyli koʻrinmasin, uni oʻzgartirish kerak."],
+      ["Modellarning chegarasi bor", "**Qonun** nima sodir boʻlishini tavsiflaydi (koʻpincha tenglama shaklida); **nazariya** esa nega shunday boʻlishini tushuntiradi. Har bir modelning ishlash sohasi bor: Nyuton mexanikasi avtomobil va sayyoralar uchun aʼlo darajada ishlaydi, lekin yorugʻlik tezligiga yaqin tezliklarda ishlamaydi — u yerda nisbiylik nazariyasi kerak boʻladi."],
+    ],
+    f: [{ n: "Fizikadagi ilk bogʻlanishingiz: oʻrtacha tezlik", v: ["oʻrtacha tezlik", "bosib oʻtilgan yoʻl", "sarflangan vaqt"], note: "Tenglama — ixcham va tekshirib boʻladigan tasdiq: istalgan ikki kattalikni oʻlchasangiz, u uchinchisini bashorat qiladi." }],
+    cap: "Siklning har bir bosqichini bosing. Fan aylanma harakat qiladi: natijalar yangi savollarni tugʻdiradi.",
+    r: [
+      "Fizika materiya, energiya va ularning oʻzaro taʼsirini barcha miqyoslarda oʻrganadi.",
+      "Gipoteza tekshirib boʻladigan boʻlishi shart — hal qiluvchi soʻzni fikrlar emas, tajribalar aytadi.",
+      "Qonunlar tavsiflaydi, nazariyalar tushuntiradi, har bir modelning esa qoʻllanish chegarasi bor.",
+      "v = d / t kabi tenglamalar — ixcham va tekshirib boʻladigan bashoratlardir.",
+    ],
+    obj: ["Fizika nimani oʻrganishini tavsiflash", "Tekshirib boʻladigan gipotezani shaxsiy fikrdan farqlash", "Oddiy hisoblashda v = d / t formulasidan foydalanish"],
+    rw: "Ob-havo prognozi, GPS va tibbiy skanerlar kimdir bashoratni oʻlchashlar bilan solishtirib tekshirgani uchun mavjud.",
+    q: {
+      'f-intro-q1': {
+        p: "Qaysi tasdiq tekshirib boʻladigan ilmiy gipoteza hisoblanadi?",
+        o: ["Vakuumda ogʻirroq jismlar yengilroqlariga qaraganda tezroq tushadi.", "Gravitatsiya — eng goʻzal kuch.", "Fizika kimyodan muhimroq.", "Jismlar yerga yetishni xohlagani uchun tushadi."],
+        e: "Buni tekshirish mumkin: vakuum kamerasida pat va bolgʻani tashlab, vaqtini oʻlchang. (Tasdiq notoʻgʻri chiqadi — ular bir vaqtda tushadi — lekin uni ilmiy qiladigan narsa aynan tekshirib boʻlishidir.)",
+        h: "Natijasi tasdiqning notoʻgʻriligini isbotlashi mumkin boʻlgan tajriba oʻylab topa olasizmi?",
+        m: "Fikrlarni («goʻzal», «muhimroq») va niyatlar haqidagi daʼvolarni oʻlchab boʻlmaydi, shuning uchun tajriba ularni tekshira olmaydi.",
+      },
+      'f-intro-q2': {
+        p: "Velosipedchi 120 m yoʻlni 15 s da bosib oʻtdi. Oʻrtacha tezligi qancha?",
+        e: "Oʻrtacha tezlik — yoʻlning vaqtga nisbati: 120 ÷ 15 = 8 m/s.",
+        h: "Yoʻlni vaqtga boʻling.",
+        m: "Koʻpaytirsangiz (120 × 15) 1800 chiqadi — birliklarni tekshiring: m × s tezlik emas. Tezlik m/s da chiqishi kerak.",
+        s: ["Bogʻlanishni yozing: v = d / t", "Qiymatlarni qoʻying: v = 120 m / 15 s", "Hisoblang: v = 8 m/s"],
+      },
+      'f-intro-q3': {
+        p: "Ilmiy nazariya — shunchaki asosli taxmin.",
+        e: "Fanda nazariya — juda koʻp dalillar bilan tasdiqlangan, puxta tekshirilgan tushuntirish; masalan, gravitatsiya yoki elektromagnetizm nazariyasi. Taxmin esa nari borsa gipotezadir.",
+        h: "Gravitatsiya nazariyasi ortida qancha dalil turganini oʻylab koʻring.",
+        m: "Kundalik nutqda «nazariya» soʻzi «taxmin» maʼnosida ishlatiladi. Fanda esa bunday emas.",
+      },
+      'f-intro-q4': {
+        p: "Fizikaning har bir boʻlimini u oʻrganadigan narsa bilan moslang.",
+        e: "Bu toʻrt boʻlim klassik fizikaning katta qismini qamraydi. Zamonaviy fizika (kvant fizikasi, nisbiylik) ularni juda kichik va juda tez obyektlarga kengaytiradi.",
+        h: "Soʻz oʻzaklariga eʼtibor bering: «termo» issiqlikni bildiradi, «optika» koʻrish bilan bogʻliq.",
+        pairs: [["Mexanika", "Harakat va kuchlar"], ["Termodinamika", "Issiqlik va energiya uzatilishi"], ["Elektromagnetizm", "Elektr va magnit maydonlar"], ["Optika", "Yorugʻlikning xossalari"]],
+      },
+      'f-intro-q5': {
+        p: "Puxta oʻtkazilgan tajriba yaxshi tasdiqlangan modelga zid natija berdi. Fizik birinchi navbatda nima qilishi kerak?",
+        o: ["Natijaga eʼtibor bermaslik — model yaxshi tasdiqlangan.", "Tajribani takrorlash va xatolarni tekshirish.", "Modeldan darhol voz kechish.", "Maʼlumotlarni modelga mos kelguncha oʻzgartirish."],
+        e: "Kutilmagan natijalarni avval qayta olish va xatolarga tekshirish kerak. Agar ular sinovdan oʻtsa, modelni takomillashtirish yoki almashtirish lozim — nisbiylik nazariyasi va kvant mexanikasi aynan shunday tugʻilgan.",
+        h: "Fan dalillarni ham, ehtiyotkorlikni ham qadrlaydi.",
+        m: "Maʼlumotlarni oʻzgartirish — soxtakorlik, dalillarga eʼtibor bermaslik esa fan rivojini toʻxtatadi. Bitta natijadan keyin modeldan voz kechish tekshiruv bosqichini tashlab ketish demakdir.",
+      },
+    },
+  },
+  'f-quantities': {
+    c: [
+      ["Son × birlik", "**Fizik kattalik** — oʻlchash mumkin boʻlgan har qanday narsa. Uning har doim **son qiymati** va **birligi** boʻladi: «9.8 m/s²» degani 9.8 × (metr taqsim sekund kvadrat). Birliksiz son maʼnosiz — «5» sekundmi, metrmi yoki kilogrammmi?"],
+      ["Asosiy va hosilaviy kattaliklar", "SI tizimida **yetti asosiy kattalik** belgilangan: uzunlik, massa, vaqt, elektr toki kuchi, temperatura, modda miqdori va yorugʻlik kuchi. Qolgan hammasi ulardan **hosil qilinadi** — tezlik uzunlik ÷ vaqt, zichlik esa massa ÷ hajm."],
+      ["Birliklar mos kelishi kerak", "Faqat **bir turdagi** kattaliklarni qoʻshish yoki solishtirish mumkin: 5 m + 3 m = 8 m, lekin 5 m + 3 s maʼnosiz. Tenglamaning ikki tomonida birliklar mos kelishini tekshirish — xatolarni topishning kuchli usuli."],
+    ],
+    f: [{ n: "Zichlik — hosilaviy kattalik", v: ["zichlik (yunoncha «ro»)", "massa", "hajm"], note: "Uning birligi (kg/m³) toʻgʻridan-toʻgʻri massa va uzunlikning asosiy birliklaridan kelib chiqadi." }],
+    cap: "Oʻlchash natijasini qismlarga ajrating: son qiymati, birligi va uning ichida yashiringan asosiy birliklar.",
+    r: ["Fizik kattalik = son qiymati × birlik.", "SI da yetti asosiy kattalik bor; qolganlari hosilaviy.", "Faqat bir turdagi kattaliklarni qoʻshish yoki solishtirish mumkin.", "Zichlik ρ = m / V — hosilaviy kattalikning klassik misoli."],
+    obj: ["Har bir oʻlchash natijasiga nega birlik kerakligini tushuntirish", "Asosiy kattaliklarni hosilaviy kattaliklardan farqlash", "Zichlikni hisoblash"],
+    rw: "«5 ta qoʻshing» degan retsept foydasiz — 5 grammi yoki 5 piyolami? Fizika ham xuddi shu sababdan bu borada qatʼiy.",
+    q: {
+      'f-quant-q1': {
+        p: "Quyidagilardan qaysi biri SI ning asosiy kattaligi?",
+        o: ["Kuch", "Tezlik", "Elektr toki kuchi", "Energiya"],
+        e: "Elektr toki kuchi (birligi: amper) — yetti asosiy kattalikdan biri. Kuch, tezlik va energiya asosiy kattaliklardan hosil qilinadi.",
+        h: "Asosiy kattaliklarni boshqa kattaliklardan tuzib boʻlmaydi. Masalan, tezlik — uzunlik ÷ vaqt.",
+        m: "Kuch hosilaviy: 1 N = 1 kg·m/s². Energiya ham hosilaviy: 1 J = 1 kg·m²/s².",
+      },
+      'f-quant-q2': {
+        p: "Alyuminiy boʻlagining massasi 540 g, hajmi 200 cm³. Uning zichligi g/cm³ da qancha?",
+        e: "Zichlik = massa ÷ hajm = 540 ÷ 200 = 2.7 g/cm³ — alyuminiyning darslikdagi qiymati bilan aynan bir xil.",
+        h: "Zichlik — massaning hajmga nisbati.",
+        m: "Hajm ÷ massa 0.37 ni beradi — bu zichlik emas, unga teskari kattalik (solishtirma hajm).",
+        s: ["ρ = m / V", "ρ = 540 g / 200 cm³", "ρ = 2.7 g/cm³"],
+      },
+      'f-quant-q3': {
+        p: "Har bir asosiy kattalikni uning SI birligi bilan moslang.",
+        e: "Bular SI ning yetti asosiy birligidan toʻrttasi. Eʼtibor bering: massaning asosiy birligi gramm emas, kilogramm; temperatura esa °C da emas, kelvinda oʻlchanadi.",
+        h: "SI dagi temperatura birligi lord Kelvin sharafiga nomlangan.",
+        pairs: [["Uzunlik", "metr (m)"], ["Massa", "kilogramm (kg)"], ["Vaqt", "sekund (s)"], ["Temperatura", "kelvin (K)"]],
+      },
+      'f-quant-q4': {
+        p: "5 m va 3 s ni qoʻshib, 8 hosil qilish mumkin.",
+        e: "Faqat bir turdagi (bir xil birlikli) kattaliklarni qoʻshish mumkin. Metr uzunlikni, sekund esa vaqtni oʻlchaydi.",
+        h: "Javobning birligi nima boʻlar edi?",
+      },
+      'f-quant-q5': {
+        p: "Qaysi formula zichlikni toʻgʻri ifodalaydi?",
+        o: ["ρ = m / V", "ρ = m × V", "ρ = V / m", "ρ = m + V"],
+        e: "Zichlik — hajm birligiga toʻgʻri keladigan massa, yaʼni ρ = m / V, birligi kg/m³.",
+        h: "«Birligiga toʻgʻri keladigan» — boʻlish demak. Zichlik — hajm BIRLIGIGA toʻgʻri keladigan massa.",
+        m: "Birliklarni tekshiring: m × V kg·m³ ni beradi, m + V esa har xil turdagi kattaliklarni qoʻshadi.",
+      },
+    },
+  },
+  'f-si': {
+    c: [
+      ["Nega yagona tizim kerak?", "1999-yilda NASA «Mars Climate Orbiter» apparatini yoʻqotdi: bir guruh funt-kuch·sekunddan, boshqasi nyuton·sekunddan foydalangan edi. **Xalqaro birliklar tizimi (SI)** bunga yoʻl qoʻymaydi: barcha olimlar bir xil asosiy birliklardan foydalanadi."],
+      ["Old qoʻshimchalar birlikni kattalashtiradi yoki kichraytiradi", "Old qoʻshimchalar birlikni oʻnning darajasiga koʻpaytiradi: **kilo (k) = 10³**, **mega (M) = 10⁶**, **milli (m) = 10⁻³**, **mikro (μ) = 10⁻⁶**, **nano (n) = 10⁻⁹**. Demak, 3 km = 3 × 10³ m = 3000 m."],
+      ["Birliklarni oʻtkazish", "Kattalikni **1 ga teng oʻtkazish koʻpaytuvchisiga**, masalan (1000 m / 1 km) ga koʻpaytiring. Birliklar algebradagi kabi qisqaradi. Tezlik — keng tarqalgan hol: 1 km/h = 1000 m / 3600 s, shuning uchun m/s ni topishda km/h ni **3.6** ga boʻling."],
+    ],
+    f: [
+      { n: "Tezlikni oʻtkazish", v: ["kilometr taqsim soatdagi tezlik", "metr taqsim sekunddagi tezlik"], note: "3.6 soni bir soatdagi 3600 s ni bir kilometrdagi 1000 m ga boʻlishdan chiqadi." },
+      { n: "Nyutonning asosiy birliklardagi ifodasi", v: ["nyuton, kuch birligi"] },
+    ],
+    cap: "Nanometrdan gigametrgacha — oʻnning darajalari boʻylab suring.",
+    r: ["SI olimlarga yagona umumiy asosiy birliklar toʻplamini beradi.", "Old qoʻshimchalar birliklarni oʻnning darajalariga koʻpaytiradi (k, M, m, μ, n).", "1 ga teng koʻpaytuvchilar yordamida oʻtkazing; km/h ÷ 3.6 = m/s.", "Nyuton kabi hosilaviy birliklar asosiy birliklarga ajraladi."],
+    obj: ["Nanodan megagacha boʻlgan SI old qoʻshimchalaridan foydalanish", "Birliklarni bir-biriga oʻtkazish, jumladan km/h va m/s", "Hosilaviy birlikni asosiy birliklarga ajratish"],
+    rw: "1999-yilda 125 million dollarlik Mars zondi ikki guruh bitta son uchun turli birliklardan foydalangani sababli yoʻqotilgan.",
+    q: {
+      'f-si-q1': {
+        p: "Uzunlikni metrga oʻtkazing.",
+        e: "Kilo 10³ ni bildiradi, demak 2.5 km = 2.5 × 1000 m = 2500 m.",
+        h: "Kilo = 1000.",
+        m: "1000 ga boʻlsangiz 0.0025 chiqadi — lekin metr kilometrdan kichik, demak ular KOʻPROQ boʻlishi kerak.",
+        sen: "2.5 km = ___ m",
+      },
+      'f-si-q2': {
+        p: "Avtomobil 72 km/h tezlikda harakatlanmoqda. Uning tezligi m/s da qancha?",
+        e: "72 km/h ÷ 3.6 = 20 m/s. Bir km/h — 3600 s da 1000 m, shuning uchun koʻpaytuvchi 3.6 ga teng.",
+        h: "km/h ni 3.6 ga boʻling.",
+        m: "3.6 ga koʻpaytirsangiz 259.2 chiqadi — avtomobil uchun haddan tashqari tez! km/h dan m/s ga oʻtkazishda son kichrayishi kerak.",
+        s: ["72 km/h = 72 × 1000 m / 3600 s", "= 72 000 / 3600", "= 20 m/s (yoki oddiygina 72 ÷ 3.6)"],
+      },
+      'f-si-q3': {
+        p: "Mikro (μ) old qoʻshimchasi nimani bildiradi?",
+        o: ["10⁻³", "10⁻⁶", "10⁻⁹", "10⁶"],
+        e: "Mikro = 10⁻⁶ (milliondan bir). Odam sochining yoʻgʻonligi taxminan 70 μm.",
+        h: "Milli — 10⁻³. Mikro millidan ming marta kichik.",
+      },
+      'f-si-q4': {
+        p: "Har bir old qoʻshimchani uning koʻpaytuvchisi bilan moslang.",
+        e: "Bu roʻyxatdagi har bir qadam 1000 marta farq qiladi. Bosh harf M (mega) va kichik harf m (milli) 10⁹ marta farq qiladi — harfning katta-kichikligi muhim!",
+        h: "Katta sonlarning old qoʻshimchalari koʻpincha bosh harf bilan yoziladi (M, G); kilo — istisno.",
+        pairs: [["kilo (k)", "10³"], ["mega (M)", "10⁶"], ["milli (m)", "10⁻³"], ["nano (n)", "10⁻⁹"]],
+      },
+      'f-si-q5': {
+        p: "Qaysi ifoda bir nyutonni SI ning asosiy birliklarida koʻrsatadi?",
+        o: ["kg·m/s²", "kg·m/s", "kg·m²/s²", "kg/s²"],
+        e: "F = m·a dan: kilogramm × metr taqsim sekund kvadrat. kg·m/s — impuls birligi, kg·m²/s² esa joul.",
+        h: "Kuch = massa × tezlanish.",
+      },
+    },
+  },
+  'f-measurement': {
+    c: [
+      ["Toʻgʻrilik va aniqlik", "**Toʻgʻrilik** (accuracy) — oʻlchash natijasining haqiqiy qiymatga qanchalik yaqinligi. **Aniqlik** (precision) — takroriy oʻlchashlar natijalarining bir-biriga qanchalik yaqinligi. Har doim 2 kg ortiq koʻrsatadigan tarozi aniq, lekin toʻgʻri emas."],
+      ["Xatolikning ikki turi", "**Tasodifiy xatoliklar** koʻrsatkichlarni oldindan aytib boʻlmaydigan tarzda sochadi (reaksiya vaqti, tebranishlar) — koʻp oʻlchashlarning oʻrtachasini olish ularni kamaytiradi. **Sistematik xatoliklar** har bir koʻrsatkichni bir tomonga suradi (nol xatoligi, notoʻgʻri darajalangan asbob) — oʻrtacha olish ularni YOʻQOTMAYDI."],
+      ["Noaniqlik", "Har bir oʻlchash natijasi **noaniqligi** bilan birga yozilishi kerak: 50.0 ± 0.5 cm. Uni asbobning **boʻlim qiymati** (eng kichik boʻlimi) cheklaydi. **Nisbiy (foizdagi) noaniqlik** turli oʻlchashlarning ishonchliligini solishtirish imkonini beradi."],
+    ],
+    f: [
+      { n: "Takroriy oʻlchashlarning oʻrtacha qiymati", v: ["oʻrtacha qiymat", "oʻlchashlar soni"] },
+      { n: "Foizdagi noaniqlik", v: ["absolyut noaniqlik", "oʻlchangan qiymat"] },
+    ],
+    cap: "Oʻlchash natijalari joylashishining toʻrt holi. Maʼnosini koʻrish uchun nishonni bosing.",
+    r: ["Toʻgʻrilik = haqiqiy qiymatga yaqinlik; aniqlik = natijalarning bir-biriga yaqinligi.", "Tasodifiy xatoliklar sochadi (oʻrtacha olib kamaytiring); sistematik xatoliklar suradi (sababini toping).", "Qiymatlarni noaniqligi bilan yozing; foizdagi noaniqlik = Δx / x × 100%."],
+    obj: ["Toʻgʻrilikni aniqlikdan farqlash", "Tasodifiy va sistematik xatoliklarni aniqlash", "Oʻrtacha qiymat va foizdagi noaniqlikni hisoblash"],
+    rw: "Har doim 2 kg ortiq koʻrsatadigan tarozi mutlaqo izchil — va har doim notoʻgʻri.",
+    q: {
+      'f-meas-q1': {
+        p: "Oshxona tarozisi ustida hech narsa yoʻq paytda 0.2 kg ni koʻrsatmoqda. Bu qanday turdagi xatolikka olib keladi?",
+        o: ["Tasodifiy xatolik", "Sistematik xatolik (nol xatoligi)", "Parallaks xatoligi", "Reaksiya vaqti xatoligi"],
+        e: "Yuk yoʻqligida noldan farqli koʻrsatkich — nol xatoligi. U har bir oʻlchashga 0.2 kg qoʻshadi — bu sistematik xatolik. Uni 0.2 kg ni ayirish yoki tarozini qayta nollash orqali tuzating.",
+        h: "Xatolik oʻlchashdan oʻlchashga oʻzgaradimi yoki har doim bir xilmi?",
+        m: "Tasodifiy xatoliklar oldindan aytib boʻlmaydigan tarzda oʻzgaradi. Bu xatolik esa har safar bir xil, demak u sistematik.",
+      },
+      'f-meas-q2': {
+        p: "Oʻquvchi mayatnikning tebranish vaqtini toʻrt marta oʻlchadi: 2.02 s, 1.98 s, 2.00 s, 2.04 s. Oʻrtacha davr qancha?",
+        e: "Oʻrtacha qiymat — yigʻindining (8.04 s) 4 ta oʻlchashga nisbati = 2.01 s.",
+        h: "Toʻrtala koʻrsatkichni qoʻshing, soʻng 4 ga boʻling.",
+        s: ["Koʻrsatkichlarni qoʻshing: 2.02 + 1.98 + 2.00 + 2.04 = 8.04 s", "Oʻlchashlar soniga boʻling: 8.04 / 4", "x̄ = 2.01 s"],
+      },
+      'f-meas-q3': {
+        p: "Koʻproq oʻlchash oʻtkazib, ularning oʻrtachasini olish sistematik xatolikni kamaytiradi.",
+        e: "Oʻrtacha olish tasodifiy sochilishni yoʻqotadi, lekin sistematik xatolik har bir koʻrsatkichni bir xil suradi, shuning uchun oʻrtacha ham suriladi. Sababini topib, tuzatish kerak.",
+        h: "Agar har bir koʻrsatkich 0.2 kg ortiq boʻlsa, ularning oʻrtachasi qanday boʻladi?",
+      },
+      'f-meas-q4': {
+        p: "Foizdagi noaniqlikni hisoblang.",
+        e: "(0.5 / 50.0) × 100% = 1%.",
+        h: "Noaniqlikni qiymatga boʻling, soʻng 100 ga koʻpaytiring.",
+        sen: "50.0 ± 0.5 cm uzunlikning foizdagi noaniqligi ___ %",
+      },
+      'f-meas-q5': {
+        p: "Dart oʻqlari bir-biriga juda yaqin, lekin nishon markazidan uzoqqa tushdi. Bu otishlar…",
+        o: ["Toʻgʻri va aniq", "Aniq, lekin toʻgʻri emas", "Toʻgʻri, lekin aniq emas", "Na toʻgʻri, na aniq"],
+        e: "Zich toʻplanish yuqori aniqlikni (izchillikni) bildiradi. Nishondan uzoqlik esa past toʻgʻrilikni koʻrsatadi — bu sistematik xatolik belgisi.",
+        h: "Aniqlik = izchillik. Toʻgʻrilik = nishonga yaqinlik.",
+      },
+    },
+  },
+  'f-vectors': {
+    c: [
+      ["Faqat kattalikmi yoki yoʻnalish hammi?", "**Skalyar** faqat son qiymatiga ega: massa, vaqt, yoʻl, tezlikning moduli, energiya, temperatura. **Vektor** son qiymatiga HAM, yoʻnalishga HAM ega: koʻchish, tezlik, tezlanish, kuch, impuls. «5 m/s» — tezlikning moduli; «shimolga 5 m/s» — tezlik vektori."],
+      ["Vektorlarni qoʻshish", "Vektorlar **uchburchak qoidasi** boʻyicha qoʻshiladi: ikkinchi strelkani birinchisi tugagan joydan boshlab chizing. **Natijaviy vektor** eng boshidan eng oxirigacha boradi. Ikkita 5 N kuch 0 N dan (qarama-qarshi) 10 N gacha (bir yoʻnalishda) istalgan natijani berishi mumkin."],
+      ["Tashkil etuvchilar", "Har qanday vektorni oʻzaro perpendikulyar **tashkil etuvchilarga** ajratish mumkin. Gorizontga θ burchak ostida yoʻnalgan F kuchning gorizontal qismi **F cos θ**, vertikal qismi **F sin θ**. Perpendikulyar vektorlar uchun natijaviy Pifagor teoremasidan topiladi."],
+    ],
+    f: [
+      { n: "Perpendikulyar vektorlarning natijaviysi", v: ["natijaviy vektor moduli", "perpendikulyar vektorlar", "R ning a vektorga nisbatan burchagi"] },
+      { n: "Vektorni tashkil etuvchilarga ajratish", v: ["vektor moduli", "gorizontga nisbatan burchak"] },
+    ],
+    cap: "Ikki vektorni oʻzgartiring va natijaviy vektor qanday oʻzgarishini kuzating.",
+    r: ["Skalyarlar: faqat son qiymati. Vektorlar: son qiymati va yoʻnalish.", "Vektorlarni uchma-uch ulab qoʻshing; natijaviy vektor boshini oxiri bilan tutashtiradi.", "Perpendikulyar vektorlar: R = √(a² + b²).", "Ajratish: Fₓ = F cos θ va Fᵧ = F sin θ."],
+    obj: ["Kattaliklarni skalyar yoki vektor sifatida tasniflash", "Perpendikulyar vektorlarni qoʻshish", "Vektorni tashkil etuvchilarga ajratish"],
+    rw: "Yon shamolda shimolga uchayotgan uchuvchi aynan shimolga harakatlanmaydi: shamol tezligi va samolyotning havoga nisbatan tezligi vektor sifatida qoʻshiladi.",
+    q: {
+      'f-vec-q1': {
+        p: "Quyidagi kattaliklardan qaysi biri vektor?",
+        o: ["Tezlik moduli", "Massa", "Tezlik (yoʻnalishi bilan)", "Energiya"],
+        e: "Tezlik vektori yoʻnalishni oʻz ichiga oladi (masalan, sharqqa 12 m/s). Tezlik moduli, massa va energiya faqat kattalikka ega.",
+        h: "Bir xil surʼatni saqlab, orqaga burilsangiz, qaysi biri oʻzgaradi?",
+        m: "Tezlik moduli (speed) va tezlik vektorini (velocity) chalkashtirish oson: birinchisi skalyar, ikkinchisi — yoʻnalishi BOR tezlik.",
+      },
+      'f-vec-q2': {
+        p: "Siz 3 km sharqqa, soʻng 4 km shimolga yurdingiz. Koʻchishingizning moduli qancha?",
+        e: "R = √(3² + 4²) = 5 km (yoʻnalishi sharqdan shimolga taxminan 53°). Siz 7 km yurdingiz, lekin boshlangʻich nuqtadan atigi 5 km uzoqdasiz.",
+        h: "Perpendikulyar vektorlar toʻgʻri burchakli uchburchak hosil qiladi.",
+        m: "7 km — bosib oʻtilgan yoʻl. Koʻchish esa boshlanish nuqtasidan tugash nuqtasigacha boʻlgan toʻgʻri chiziq.",
+        s: ["Ikki katet perpendikulyar, shuning uchun Pifagor teoremasidan foydalaning.", "R = √(3² + 4²) = √(9 + 16)", "R = √25 = 5 km"],
+      },
+      'f-vec-q3': {
+        p: "Ikkita 5 N kuch har doim qoʻshilib 10 N ni beradi.",
+        e: "Bu yoʻnalishga bogʻliq: bir yoʻnalishda → 10 N, qarama-qarshi → 0 N, perpendikulyar → taxminan 7.07 N.",
+        h: "Arqonni ikki uchidan qarama-qarshi tomonga tortayotgan ikki kishini tasavvur qiling.",
+      },
+      'f-vec-q4': {
+        p: "10 N kuch gorizontga nisbatan 30° yuqoriga yoʻnalgan.",
+        e: "Fₓ = F cos θ = 10 × cos 30° = 10 × 0.866 = 8.66 N.",
+        h: "θ gorizontdan oʻlchanganda gorizontal tashkil etuvchi cos θ orqali topiladi.",
+        m: "5 N — bu F sin 30°, yaʼni vertikal tashkil etuvchi.",
+        sen: "Gorizontal tashkil etuvchi = ___ N",
+      },
+      'f-vec-q5': {
+        p: "Har bir kattalikni uning tavsifi bilan moslang.",
+        e: "Koʻchish va tezlik — vektorlar; tezlik moduli va massa — skalyarlar.",
+        h: "Bulardan ikkitasi vektor, ikkitasi skalyar.",
+        pairs: [["Koʻchish", "Vaziyatning oʻzgarishi, yoʻnalishi bilan"], ["Tezlik moduli", "Qanchalik tez — yoʻnalishsiz"], ["Tezlik", "Maʼlum yoʻnalishdagi tezlik"], ["Massa", "Modda miqdori — skalyar"]],
+      },
+    },
+  },
+};

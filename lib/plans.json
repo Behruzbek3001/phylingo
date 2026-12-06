@@ -1,0 +1,138 @@
+{
+  "_comment": "The one definition of PhyLingo plans: names, who each is for, and every entitlement. The Plans cards and comparison table, Help, the admin dashboard and the feature checks (src/services/plans.ts planAllows, api/index.js AI allowance) all read this file. Plan ids (free/plus/pro) are stored with subscriptions, so never rename them; change the display names instead. Prices are never stored here: they come from PLAN_PRICES once billing is set up.",
+  "order": [
+    "free",
+    "plus",
+    "pro"
+  ],
+  "plans": {
+    "free": {
+      "name": "Photon · Free",
+      "audience": "For every student: every lesson, every day, at no cost.",
+      "aiRequestsPerDay": 3,
+      "labs": "intro",
+      "expandedLabs": false,
+      "insights": "core",
+      "battleStats": "basic",
+      "unlimitedHearts": false,
+      "streakFreezes": 2
+    },
+    "plus": {
+      "name": "Orbit · Explorer",
+      "audience": "For students who never want to wait for hearts, with more tutor help and the Plus lab studies.",
+      "aiRequestsPerDay": 20,
+      "labs": "full",
+      "expandedLabs": true,
+      "insights": "trends",
+      "battleStats": "history",
+      "unlimitedHearts": true,
+      "streakFreezes": 3
+    },
+    "pro": {
+      "name": "Pulsar · Scholar",
+      "audience": "For olympiad-minded students: everything, the most tutor help and every lab study.",
+      "aiRequestsPerDay": 100,
+      "labs": "full",
+      "expandedLabs": true,
+      "insights": "history",
+      "battleStats": "trends",
+      "unlimitedHearts": true,
+      "streakFreezes": 5
+    }
+  },
+  "gateWhenBillingInactive": false,
+  "comparison": [
+    {
+      "feature": "Lessons per day",
+      "free": "Unlimited",
+      "plus": "Unlimited",
+      "pro": "Unlimited",
+      "availability": "today"
+    },
+    {
+      "feature": "Hearts",
+      "free": "5 hearts · 1 back every 4 hours",
+      "plus": "Unlimited",
+      "pro": "Unlimited",
+      "entitlement": "unlimitedHearts",
+      "availability": "today"
+    },
+    {
+      "feature": "AI tutor requests per day",
+      "free": "{n}",
+      "plus": "{n}",
+      "pro": "{n}",
+      "limit": "aiRequestsPerDay",
+      "availability": "today"
+    },
+    {
+      "feature": "Streak freezes you can hold",
+      "free": "{n}",
+      "plus": "{n}",
+      "pro": "{n}",
+      "limit": "streakFreezes",
+      "availability": "today"
+    },
+    {
+      "feature": "Core lab in every lesson",
+      "free": "yes",
+      "plus": "yes",
+      "pro": "yes",
+      "availability": "today"
+    },
+    {
+      "feature": "Plus lab extension studies",
+      "free": "no",
+      "plus": "yes",
+      "pro": "yes",
+      "entitlement": "labs",
+      "availability": "today"
+    },
+    {
+      "feature": "Pro lab extension studies",
+      "free": "no",
+      "plus": "no",
+      "pro": "yes",
+      "entitlement": "labs",
+      "availability": "today"
+    },
+    {
+      "feature": "Battle match history",
+      "free": "no",
+      "plus": "yes",
+      "pro": "yes",
+      "entitlement": "battleStats",
+      "availability": "today"
+    },
+    {
+      "feature": "Battle topic breakdown",
+      "free": "no",
+      "plus": "no",
+      "pro": "yes",
+      "entitlement": "battleStats",
+      "availability": "today"
+    },
+    {
+      "feature": "Physics solver, review, friends, chat and battles",
+      "free": "yes",
+      "plus": "yes",
+      "pro": "yes",
+      "availability": "today"
+    },
+    {
+      "feature": "IPhO archive and auto-checked papers",
+      "free": "yes",
+      "plus": "yes",
+      "pro": "yes",
+      "availability": "today"
+    },
+    {
+      "feature": "Certificates and leaderboards",
+      "free": "yes",
+      "plus": "yes",
+      "pro": "yes",
+      "availability": "today"
+    }
+  ],
+  "_comment_limits": "No daily lesson limit on any plan (hearts are the limit on Free). Only answers the AI actually gave count towards aiRequestsPerDay (api/index.js): solver answers, outages and fallbacks cost nothing. 'yes'/'no' cells are shown as ✓ / ✗."
+}

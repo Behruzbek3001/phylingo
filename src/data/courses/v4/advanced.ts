@@ -1,0 +1,785 @@
+import type { Lesson, Question } from '../../../types';
+
+/** Advanced Physics, map numbers 147, 149–152, 154, 157, 158, 160–162, 165, 166, 168–170, 172–175. */
+export const lessons: Lesson[] = [
+  // ── Temperature and heat ──
+  {
+    id: 'a-internal',
+    title: 'Internal Energy and Temperature',
+    tagline: 'The hidden energy of jiggling particles',
+    level: 2,
+    concepts: [
+      { heading: 'Energy of particles', body: 'The **internal energy** of an object is the total **kinetic** energy of its moving particles plus the **potential** energy stored in the bonds between them. Heating an object, or doing work on it by compressing or rubbing it, increases its internal energy.' },
+      { heading: 'Temperature and motion', body: '**Temperature** measures the **average kinetic energy** of the particles. For a gas, E_k = (3/2) k_B T with T in kelvin: at 300 K each particle has on average 6.2 × 10⁻²¹ J. Doubling the kelvin temperature doubles the average energy.' },
+      { heading: 'Temperature is not internal energy', body: 'A bathtub of water at 40 °C has far more internal energy than a cup at 40 °C: the same average energy per particle, but many more particles. At **absolute zero (0 K = −273 °C)** the particles have the least energy possible.' },
+    ],
+    formulas: [
+      {
+        name: 'Average kinetic energy of a gas particle',
+        expr: 'E_k = (3/2) k_B T',
+        vars: [
+          { sym: 'E_k', meaning: 'average kinetic energy of one particle', unit: 'J' },
+          { sym: 'k_B', meaning: 'Boltzmann constant, 1.38 × 10⁻²³', unit: 'J/K' },
+          { sym: 'T', meaning: 'absolute temperature', unit: 'K' },
+        ],
+        note: 'For an ideal gas; T must be in kelvin: T(K) = T(°C) + 273.',
+      },
+    ],
+    visual: { kind: 'gas-particles', caption: 'Raise the temperature: the particles speed up, so their average kinetic energy — and the internal energy of the gas — rises.' },
+    worked: {
+      title: 'Particles in room air',
+      steps: ['T = 27 °C = 300 K', 'E_k = (3/2) k_B T = 1.5 × 1.38 × 10⁻²³ × 300', 'E_k ≈ 6.2 × 10⁻²¹ J per particle', 'At 600 K the average would be twice as much'],
+    },
+    objectives: ['Define internal energy', 'Link temperature to the average kinetic energy of particles', 'Distinguish temperature from internal energy'],
+    realWorld: 'A bicycle pump gets warm when you pump hard: the work done compressing the air raises its internal energy.',
+    questions: [
+      { id: 'a-internal-q1', type: 'numeric', prompt: 'A gas warms from 27 °C to 327 °C. By what factor does the average kinetic energy of its particles change?', answer: 2, unit: '', steps: ['T₁ = 27 + 273 = 300 K', 'T₂ = 327 + 273 = 600 K', 'E_k ∝ T, so the factor is 600 / 300 = 2'], explanation: 'Average kinetic energy is proportional to the kelvin temperature, which doubles.', hint: 'Convert to kelvin first.', mistake: 'About 12 compares the Celsius values; only kelvin temperatures can be compared like this.' },
+      { id: 'a-internal-q2', type: 'fill', prompt: 'A gas is at 300 K. (k_B = 1.38 × 10⁻²³ J/K)', sentence: 'Average kinetic energy per particle = ___ × 10⁻²¹ J', answer: 6.21, unit: '× 10⁻²¹ J', explanation: 'E_k = 1.5 × 1.38 × 10⁻²³ × 300 ≈ 6.21 × 10⁻²¹ J.', hint: 'E_k = (3/2) k_B T.' },
+      { id: 'a-internal-q3', type: 'mcq', prompt: 'What is internal energy?', options: ['The total kinetic and potential energy of all the particles', 'The temperature of the object', 'The kinetic energy of the object moving as a whole', 'The energy stored in its chemical bonds only'], answer: 0, explanation: 'It counts the random motion of every particle and the energy stored between them.', hint: 'Think about every particle.' },
+      { id: 'a-internal-q4', type: 'truefalse', prompt: 'Two objects at the same temperature always have the same internal energy.', answer: false, explanation: 'A bathtub of warm water has far more internal energy than a cup at the same temperature, because it has many more particles.', hint: 'Does size matter?' },
+      { id: 'a-internal-q5', type: 'mcq', prompt: 'Air is compressed quickly in a pump, with no time for heat to flow. Its temperature…', options: ['rises, because work is done on it', 'falls', 'stays the same', 'drops to absolute zero'], answer: 0, explanation: 'The work done on the gas raises its internal energy, so its particles move faster and its temperature rises.', hint: 'Work done on a gas adds energy.' },
+    ],
+    review: ['Internal energy = total kinetic and potential energy of the particles.', 'Temperature measures the average kinetic energy: E_k = (3/2) k_B T.', 'More particles at the same temperature means more internal energy.'],
+  },
+  {
+    id: 'a-convection',
+    title: 'Convection',
+    tagline: 'Warm fluid rises, cool fluid sinks',
+    level: 2,
+    concepts: [
+      { heading: 'Warm fluid rises', body: 'When part of a **fluid** (liquid or gas) is heated, its particles move faster and spread out, so it becomes **less dense** and rises; cooler, denser fluid sinks to take its place. This circulation is a **convection current**.' },
+      { heading: 'How much lighter', body: 'At constant pressure a gas’s density falls as its kelvin temperature rises: **ρ₂ = ρ₁ T₁ / T₂**. Air at 20 °C has ρ ≈ 1.20 kg/m³; heated to 100 °C inside a hot-air balloon it drops to about **0.94 kg/m³**.' },
+      { heading: 'Convection everywhere', body: 'Radiators warm a room by convection, sea breezes blow on sunny afternoons because land heats faster than water, and convection in the Earth’s mantle slowly moves tectonic plates. Solids cannot convect: their particles cannot flow.' },
+    ],
+    formulas: [
+      {
+        name: 'Density of a gas at constant pressure',
+        expr: 'ρ₂ = ρ₁ T₁ / T₂',
+        vars: [
+          { sym: 'ρ₁, ρ₂', meaning: 'density before and after heating', unit: 'kg/m³' },
+          { sym: 'T₁, T₂', meaning: 'absolute temperature before and after', unit: 'K' },
+        ],
+        note: 'Ideal gas at constant pressure; temperatures must be in kelvin.',
+      },
+    ],
+    visual: { kind: 'gas-particles', caption: 'Heat the gas and watch the particles speed up. In a real fluid the faster particles spread out, so the warm part becomes less dense and rises.' },
+    worked: {
+      title: 'Inside a hot-air balloon',
+      steps: ['Outside air: 20 °C = 293 K, ρ₁ = 1.20 kg/m³', 'Inside air heated to 100 °C = 373 K', 'ρ₂ = 1.20 × 293 / 373', 'ρ₂ ≈ 0.94 kg/m³: each cubic metre is about 0.26 kg lighter'],
+    },
+    objectives: ['Explain convection in terms of density', 'Calculate how a gas’s density changes with temperature', 'Describe everyday convection currents'],
+    realWorld: 'A hot-air balloon holding 2500 m³ of air at 100 °C can lift roughly 640 kg, including its own envelope and basket.',
+    questions: [
+      { id: 'a-convection-q1', type: 'numeric', prompt: 'Air at 20 °C (293 K) has a density of 1.20 kg/m³. What is its density when heated to 100 °C (373 K) at the same pressure?', answer: 0.943, unit: 'kg/m³', steps: ['ρ₂ = ρ₁ T₁ / T₂', 'ρ₂ = 1.20 × 293 / 373', 'ρ₂ ≈ 0.94 kg/m³'], explanation: 'Warmer air is less dense, which is why it rises.', hint: 'Use kelvin temperatures.' },
+      { id: 'a-convection-q2', type: 'mcq', prompt: 'Why does warm air rise above a radiator?', options: ['It expands and becomes less dense than the cooler air around it', 'Heat always moves upwards', 'Warm air has lost some of its particles', 'The radiator blows it upwards'], answer: 0, explanation: 'Less dense air is pushed up by the denser air around it, which flows in underneath.', hint: 'Compare densities.' },
+      { id: 'a-convection-q3', type: 'truefalse', prompt: 'Convection can transfer energy through a solid metal bar.', answer: false, explanation: 'Convection needs a fluid that can flow. Energy moves through a solid by conduction.', hint: 'Can the particles of a solid flow?' },
+      { id: 'a-convection-q4', type: 'mcq', prompt: 'On a sunny afternoon at the coast, which way does the breeze usually blow?', options: ['From the sea towards the land', 'From the land towards the sea', 'Straight upwards', 'There is never a breeze'], answer: 0, explanation: 'Land warms faster; air above it rises, and cooler air from over the sea flows in to replace it.', hint: 'Which surface heats up faster?' },
+      { id: 'a-convection-q5', type: 'fill', prompt: 'A gas at 300 K with density 1.2 kg/m³ is heated to 600 K at constant pressure.', sentence: 'New density = ___ kg/m³', answer: 0.6, unit: 'kg/m³', explanation: 'Doubling the kelvin temperature halves the density: 1.2 × 300 / 600 = 0.60 kg/m³.', hint: 'ρ ∝ 1 / T.' },
+    ],
+    review: ['A heated fluid expands, becomes less dense and rises.', 'Gas at constant pressure: ρ₂ = ρ₁ T₁ / T₂.', 'Convection needs a fluid; solids conduct instead.'],
+  },
+  {
+    id: 'a-radiation',
+    title: 'Thermal Radiation',
+    tagline: 'Energy that crosses empty space',
+    level: 2,
+    concepts: [
+      { heading: 'Radiation needs no medium', body: 'Every object emits **thermal radiation** — electromagnetic waves, mostly **infrared** at everyday temperatures. It travels through a vacuum, which is how the Sun’s energy reaches the Earth across empty space.' },
+      { heading: 'Hotter means much more', body: 'The power emitted is **P = ε σ A T⁴**, with σ = 5.67 × 10⁻⁸ W/(m²·K⁴). The **T⁴** makes it very sensitive: doubling the kelvin temperature multiplies the power by **16**. Hotter objects also emit at shorter wavelengths; above about 800 K they glow red.' },
+      { heading: 'Surfaces matter', body: 'The **emissivity ε** runs from 0 to 1. **Matt black** surfaces are the best emitters and absorbers (ε ≈ 0.97); **shiny** surfaces are the worst (polished metal, ε ≈ 0.05) and reflect most radiation instead.' },
+    ],
+    formulas: [
+      {
+        name: 'Stefan–Boltzmann law',
+        expr: 'P = ε σ A T⁴',
+        vars: [
+          { sym: 'P', meaning: 'power radiated', unit: 'W' },
+          { sym: 'ε', meaning: 'emissivity of the surface, from 0 to 1', unit: '' },
+          { sym: 'σ', meaning: 'Stefan–Boltzmann constant, 5.67 × 10⁻⁸', unit: 'W/(m²·K⁴)' },
+          { sym: 'A', meaning: 'surface area', unit: 'm²' },
+          { sym: 'T', meaning: 'absolute temperature of the surface', unit: 'K' },
+        ],
+        note: 'This is the power emitted; the net loss is smaller because the surroundings radiate back.',
+      },
+    ],
+    visual: { kind: 'radiation', caption: 'Change the temperature and the surface. The power per square metre follows εσT⁴, and the peak wavelength shortens as the block gets hotter.' },
+    worked: {
+      title: 'A black panel at two temperatures',
+      steps: ['A = 1.0 m², ε ≈ 1, T = 300 K', 'P = 5.67 × 10⁻⁸ × 1.0 × 300⁴ ≈ 460 W', 'At 600 K the power is 2⁴ = 16 times larger', 'P ≈ 16 × 460 ≈ 7.3 kW'],
+    },
+    objectives: ['Describe thermal radiation and how it travels', 'Use the Stefan–Boltzmann law', 'Compare good and poor emitters and absorbers'],
+    realWorld: 'Vacuum flasks have silvered walls: the shiny surfaces emit and absorb very little radiation, and the vacuum between them stops conduction and convection.',
+    questions: [
+      { id: 'a-radiation-q1', type: 'numeric', prompt: 'A black surface (ε = 1) of area 1.0 m² is at 300 K. How much power does it radiate? (σ = 5.67 × 10⁻⁸ W/(m²·K⁴))', answer: 459, unit: 'W', steps: ['P = ε σ A T⁴', 'P = 1 × 5.67 × 10⁻⁸ × 1.0 × 300⁴', 'P ≈ 460 W'], explanation: 'Even at room temperature, objects radiate hundreds of watts per square metre — and absorb a similar amount from their surroundings.', hint: 'Raise 300 to the fourth power.' },
+      { id: 'a-radiation-q2', type: 'mcq', prompt: 'The kelvin temperature of a star’s surface doubles. Its radiated power…', options: ['becomes 16 times larger', 'doubles', 'becomes 4 times larger', 'stays the same'], answer: 0, explanation: 'Power depends on the fourth power of temperature: P ∝ T⁴ and 2⁴ = 16.', hint: 'Fourth power.' },
+      { id: 'a-radiation-q3', type: 'truefalse', prompt: 'Thermal radiation can travel through a vacuum.', answer: true, explanation: 'It is electromagnetic radiation, which needs no medium.', hint: 'How does sunlight reach us?' },
+      { id: 'a-radiation-q4', type: 'mcq', prompt: 'Which surface is the best absorber of radiation?', options: ['Matt black', 'Shiny silver', 'Gloss white', 'Polished aluminium'], answer: 0, explanation: 'Good emitters are good absorbers: matt black is the best at both.', hint: 'Think of a solar panel.' },
+      { id: 'a-radiation-q5', type: 'match', prompt: 'Match each way of transferring energy to how it works.', pairs: [{ left: 'Conduction', right: 'Particles pass energy to their neighbours' }, { left: 'Convection', right: 'A heated fluid flows and carries energy with it' }, { left: 'Radiation', right: 'Electromagnetic waves, even through a vacuum' }], explanation: 'Conduction needs contact, convection needs a fluid, and radiation needs neither.', hint: 'Which one works in space?' },
+    ],
+    review: ['All objects emit thermal radiation; it needs no medium.', 'P = ε σ A T⁴: twice the kelvin temperature, 16 times the power.', 'Matt black is the best emitter and absorber; shiny is the worst.'],
+  },
+  {
+    id: 'a-specific-heat',
+    title: 'Specific Heat Capacity',
+    tagline: 'How much energy each degree costs',
+    level: 2,
+    concepts: [
+      { heading: 'Different materials, different appetites', body: 'The **specific heat capacity c** is the energy needed to raise **1 kg** of a substance by **1 K** (or 1 °C). Water’s is unusually large, 4200 J/(kg·K); aluminium’s is 900 and copper’s just 390.' },
+      { heading: 'The equation', body: 'Heating a mass m through ΔT takes **Q = m c ΔT**. Warming 2.0 kg of water from 20 °C to 100 °C needs 2.0 × 4200 × 80 = **672 000 J**, about 0.19 kWh.' },
+      { heading: 'Measuring c', body: 'Heat a block with an electric heater of known power for a measured time: the energy is **Q = P t**, so **c = P t / (m ΔT)**. Insulating the block reduces heat losses, which would otherwise make c look too large.' },
+    ],
+    formulas: [
+      {
+        name: 'Specific heat capacity',
+        expr: 'c = Q / (m ΔT)',
+        vars: [
+          { sym: 'c', meaning: 'specific heat capacity', unit: 'J/(kg·K)' },
+          { sym: 'Q', meaning: 'energy supplied', unit: 'J' },
+          { sym: 'm', meaning: 'mass', unit: 'kg' },
+          { sym: 'ΔT', meaning: 'temperature change', unit: 'K' },
+        ],
+        note: 'Only while the substance does not change state; a change of 1 K equals a change of 1 °C.',
+      },
+    ],
+    visual: { kind: 'heating-curve', caption: 'Look at the sloped parts of the curve: each one is Q = mcΔT. The water section is the least steep because water’s specific heat capacity is so large.' },
+    worked: {
+      title: 'Heating water for tea',
+      steps: ['m = 2.0 kg, c = 4200 J/(kg·K), from 20 °C to 100 °C', 'Q = m c ΔT = 2.0 × 4200 × 80', 'Q = 672 000 J ≈ 670 kJ', 'A 2.0 kW kettle needs at least 336 s, nearly 6 minutes'],
+    },
+    objectives: ['Define specific heat capacity', 'Use Q = mcΔT', 'Describe how to measure c in the laboratory'],
+    realWorld: 'Because water stores so much energy per degree, coastal cities have milder winters and cooler summers than places far inland.',
+    questions: [
+      { id: 'a-specific-heat-q1', type: 'numeric', prompt: 'How much energy heats 2.0 kg of water from 20 °C to 100 °C? (c = 4200 J/(kg·K)) Give it in kJ.', answer: 672, unit: 'kJ', steps: ['Q = m c ΔT', 'Q = 2.0 × 4200 × 80', 'Q = 672 000 J = 672 kJ'], explanation: 'ΔT is 80 K; water needs a lot of energy for each degree.', hint: 'Find ΔT first.' },
+      { id: 'a-specific-heat-q2', type: 'mcq', prompt: 'The same energy is given to 1 kg of water and 1 kg of copper. Which gets hotter?', options: ['Copper', 'Water', 'Both the same', 'Neither changes temperature'], answer: 0, explanation: 'Copper’s specific heat capacity (390) is about a tenth of water’s (4200), so the same energy raises its temperature about ten times more.', hint: 'Smaller c, bigger ΔT.' },
+      { id: 'a-specific-heat-q3', type: 'fill', prompt: 'A 1.0 kW heater warms a 2.0 kg aluminium block by 25 K in 50 s.', sentence: 'Measured c = ___ J/(kg·K)', answer: 1000, unit: 'J/(kg·K)', explanation: 'c = P t / (m ΔT) = 1000 × 50 / (2.0 × 25) = 1000 J/(kg·K) — above the true 900 because some heat escaped.', hint: 'Energy = power × time.' },
+      { id: 'a-specific-heat-q4', type: 'truefalse', prompt: 'A temperature rise of 10 K is the same as a rise of 10 °C.', answer: true, explanation: 'The kelvin and the degree Celsius are the same size; only their zero points differ.', hint: 'Compare the size of the steps.' },
+      { id: 'a-specific-heat-q5', type: 'mcq', prompt: 'Why do heat losses make a measured specific heat capacity too large?', options: ['Some energy supplied does not heat the block, so ΔT is smaller than it should be', 'Heat losses make the block heavier', 'They make the heater more powerful', 'They have no effect'], answer: 0, explanation: 'With ΔT too small in c = Pt / (mΔT), the calculated c comes out too large.', hint: 'Which quantity ends up too small?' },
+    ],
+    review: ['c is the energy to warm 1 kg by 1 K.', 'Q = m c ΔT; water has a large c, 4200 J/(kg·K).', 'Measure c with c = Pt / (mΔT), and insulate the block.'],
+  },
+  {
+    id: 'a-latent',
+    title: 'Latent Heat and Changes of State',
+    tagline: 'Energy that changes state, not temperature',
+    level: 2,
+    concepts: [
+      { heading: 'Flat parts of the curve', body: 'While a substance **melts** or **boils**, its temperature stays constant even though energy is still being supplied. The energy goes into **breaking bonds** between particles, not into making them move faster.' },
+      { heading: 'Specific latent heat', body: 'The energy per kilogram for a change of state is the **specific latent heat L**: **Q = m L**. For water, melting needs L_f = 3.34 × 10⁵ J/kg and boiling L_v = 2.26 × 10⁶ J/kg — almost seven times more.' },
+      { heading: 'Energy given back', body: 'The same energy is released when the change goes the other way. Steam condensing on skin gives out its latent heat, which is why a steam burn is worse than a burn from water at the same 100 °C.' },
+    ],
+    formulas: [
+      {
+        name: 'Specific latent heat',
+        expr: 'Q = m L',
+        vars: [
+          { sym: 'Q', meaning: 'energy for the change of state', unit: 'J' },
+          { sym: 'm', meaning: 'mass changing state', unit: 'kg' },
+          { sym: 'L', meaning: 'specific latent heat of fusion or of vaporisation', unit: 'J/kg' },
+        ],
+        note: 'At constant temperature, during melting or freezing and during boiling or condensing.',
+      },
+    ],
+    visual: { kind: 'heating-curve', caption: 'Slide the energy through the flat parts: during melting and boiling the temperature stays fixed while Q = mL is supplied.' },
+    worked: {
+      title: 'Melting ice',
+      steps: ['0.50 kg of ice at 0 °C; L_f = 3.34 × 10⁵ J/kg', 'Q = m L = 0.50 × 3.34 × 10⁵', 'Q = 1.67 × 10⁵ J', 'The water produced is still at 0 °C'],
+    },
+    objectives: ['Explain why temperature stays constant during a change of state', 'Use Q = mL', 'Compare the latent heats of fusion and vaporisation'],
+    realWorld: 'Sweating cools you because evaporating each kilogram of water takes about 2.4 × 10⁶ J from your skin.',
+    questions: [
+      { id: 'a-latent-q1', type: 'numeric', prompt: 'How much energy melts 0.50 kg of ice at 0 °C? (L_f = 3.34 × 10⁵ J/kg)', answer: 167000, unit: 'J', steps: ['Q = m L', 'Q = 0.50 × 3.34 × 10⁵', 'Q = 1.67 × 10⁵ J'], explanation: 'All of it goes into breaking bonds: the water is still at 0 °C.', hint: 'Multiply the mass by the latent heat.' },
+      { id: 'a-latent-q2', type: 'mcq', prompt: 'While water boils at 100 °C, where does the energy from the heater go?', options: ['Into separating the particles to form a gas', 'Into raising the water above 100 °C', 'It is destroyed', 'Only into the kettle'], answer: 0, explanation: 'The temperature stays at 100 °C; the energy breaks the bonds between the water particles.', hint: 'The temperature is not changing.' },
+      { id: 'a-latent-q3', type: 'truefalse', prompt: 'Boiling 1 kg of water takes less energy than melting 1 kg of ice.', answer: false, explanation: 'Boiling needs 2.26 × 10⁶ J, almost seven times the 3.34 × 10⁵ J for melting: the particles must be separated completely.', hint: 'Compare L_v and L_f.' },
+      { id: 'a-latent-q4', type: 'fill', prompt: 'A kettle boils away 0.20 kg of water at 100 °C. (L_v = 2.26 × 10⁶ J/kg)', sentence: 'Energy needed = ___ × 10⁵ J', answer: 4.52, unit: '× 10⁵ J', explanation: 'Q = 0.20 × 2.26 × 10⁶ = 4.52 × 10⁵ J.', hint: 'Q = m L.' },
+      { id: 'a-latent-q5', type: 'mcq', prompt: 'Why is a burn from steam at 100 °C worse than one from water at 100 °C?', options: ['Steam releases its latent heat as it condenses on the skin', 'Steam is always hotter than 100 °C', 'Water does not transfer heat', 'Steam is heavier'], answer: 0, explanation: 'Condensing gives out 2.26 × 10⁶ J per kilogram before the water even starts to cool.', hint: 'What happens when steam touches cool skin?' },
+    ],
+    review: ['During a change of state, the temperature stays constant.', 'Q = m L.', 'Water: L_f = 3.34 × 10⁵ J/kg, L_v = 2.26 × 10⁶ J/kg.'],
+  },
+  // ── Gases and thermodynamics ──
+  {
+    id: 'a-gas-work',
+    title: 'Work Done by a Gas',
+    tagline: 'Expanding gases push pistons',
+    level: 3,
+    concepts: [
+      { heading: 'Pushing a piston', body: 'An expanding gas pushes its container’s walls outward and does **work**. At constant pressure, **W = p ΔV**: a gas at 1.0 × 10⁵ Pa expanding by 3.0 × 10⁻³ m³ (3 litres) does 300 J.' },
+      { heading: 'Area under the graph', body: 'On a **p–V graph**, the work done by the gas is the **area under the curve**. When the gas is compressed, work is done **on** it instead and ΔV is negative.' },
+      { heading: 'The first law', body: 'Energy is conserved: **ΔU = Q − W**. Heat Q added to a gas either raises its internal energy U or is used doing work W as it expands. Every engine runs on this bookkeeping.' },
+    ],
+    formulas: [
+      {
+        name: 'Work done by a gas at constant pressure',
+        expr: 'W = p ΔV',
+        vars: [
+          { sym: 'W', meaning: 'work done by the gas', unit: 'J' },
+          { sym: 'p', meaning: 'pressure', unit: 'Pa' },
+          { sym: 'ΔV', meaning: 'change in volume', unit: 'm³' },
+        ],
+        note: 'Constant pressure only; otherwise use the area under the p–V graph. 1 litre = 1 × 10⁻³ m³.',
+      },
+    ],
+    visual: { kind: 'gas-law', caption: 'Change the volume and the temperature. An expanding gas pushes the piston and does work; at constant pressure that work is pΔV.' },
+    worked: {
+      title: 'Gas in a cylinder',
+      steps: ['p = 1.0 × 10⁵ Pa; V grows from 2.0 L to 5.0 L', 'ΔV = 3.0 L = 3.0 × 10⁻³ m³', 'W = p ΔV = 1.0 × 10⁵ × 3.0 × 10⁻³', 'W = 300 J done by the gas'],
+    },
+    objectives: ['Calculate the work done by a gas', 'Interpret the area under a p–V graph', 'Apply the first law of thermodynamics'],
+    realWorld: 'In a car engine, burning fuel raises the gas pressure in each cylinder to tens of atmospheres, and the expanding gas does work pushing the piston down.',
+    questions: [
+      { id: 'a-gas-work-q1', type: 'numeric', prompt: 'A gas at a constant 1.0 × 10⁵ Pa expands from 2.0 L to 5.0 L. How much work does it do?', answer: 300, unit: 'J', steps: ['ΔV = 3.0 × 10⁻³ m³', 'W = p ΔV = 1.0 × 10⁵ × 3.0 × 10⁻³', 'W = 300 J'], explanation: 'Remember to convert litres to cubic metres.', hint: '1 L = 1 × 10⁻³ m³.' },
+      { id: 'a-gas-work-q2', type: 'mcq', prompt: 'On a p–V graph, what represents the work done by a gas?', options: ['The area under the curve', 'The gradient', 'The highest pressure', 'The final volume'], answer: 0, explanation: 'W = p ΔV is pressure × width: an area under the graph.', hint: 'Pressure times change in volume.' },
+      { id: 'a-gas-work-q3', type: 'fill', prompt: 'A gas is given 500 J of heat and does 200 J of work as it expands.', sentence: 'Change in internal energy = ___ J', answer: 300, unit: 'J', explanation: 'ΔU = Q − W = 500 − 200 = 300 J.', hint: 'Use the first law.' },
+      { id: 'a-gas-work-q4', type: 'truefalse', prompt: 'When a gas is compressed, the gas does positive work.', answer: false, explanation: 'Work is done on the gas: ΔV is negative, so W = pΔV is negative.', hint: 'What sign does ΔV have?' },
+      { id: 'a-gas-work-q5', type: 'mcq', prompt: 'A gas is heated and expands at constant pressure. Which is true?', options: ['Some of the heat becomes work and the rest raises the internal energy', 'All the heat becomes work', 'The internal energy must fall', 'No work is done'], answer: 0, explanation: 'Q = ΔU + W: the gas warms (ΔU > 0) and pushes the piston (W > 0).', hint: 'Rearrange the first law.' },
+    ],
+    review: ['W = p ΔV at constant pressure.', 'Work = area under the p–V graph.', 'First law: ΔU = Q − W.'],
+  },
+  // ── Fluids ──
+  {
+    id: 'a-fluid-pressure',
+    title: 'Pressure in Fluids',
+    tagline: 'Deeper means more pressure, in every direction',
+    level: 2,
+    concepts: [
+      { heading: 'Pressure grows with depth', body: 'The weight of fluid above a point presses on it: a liquid column adds **ρ g h**. With the air pressure on the surface, the **total pressure** is **p = p₀ + ρ g h**, where p₀ ≈ 1.01 × 10⁵ Pa at sea level.' },
+      { heading: 'In every direction', body: 'Pressure in a fluid acts **equally in all directions** and depends only on depth, not on the shape of the container. All points at the same depth in a connected liquid have the same pressure.' },
+      { heading: 'Hydraulics', body: 'Pressure applied to an enclosed liquid is passed on everywhere (**Pascal’s principle**). A small force on a small piston makes a large force on a large one: **F₂ = F₁ A₂ / A₁**. Car brakes and lifts work this way.' },
+    ],
+    formulas: [
+      {
+        name: 'Total pressure in a liquid',
+        expr: 'p = p₀ + ρ g h',
+        vars: [
+          { sym: 'p', meaning: 'total pressure at depth h', unit: 'Pa' },
+          { sym: 'p₀', meaning: 'atmospheric pressure at the surface', unit: 'Pa' },
+          { sym: 'ρ', meaning: 'density of the liquid', unit: 'kg/m³' },
+          { sym: 'g', meaning: '9.8 m/s² on Earth', unit: 'm/s²' },
+          { sym: 'h', meaning: 'depth below the surface', unit: 'm' },
+        ],
+        note: 'For a liquid of constant density at rest; many gauges show only ρgh, the pressure above atmospheric.',
+      },
+    ],
+    visual: { kind: 'pressure', caption: 'Change the depth and the liquid. The pressure from the liquid grows in proportion to the depth and the density.' },
+    worked: {
+      title: 'A diver at 10 m',
+      steps: ['Sea water: ρ = 1030 kg/m³; h = 10 m', 'ρ g h = 1030 × 9.8 × 10 ≈ 1.01 × 10⁵ Pa', 'p = 1.01 × 10⁵ + 1.01 × 10⁵', 'p ≈ 2.0 × 10⁵ Pa — twice the pressure at the surface'],
+    },
+    objectives: ['Calculate the pressure at depth, including the atmosphere', 'Explain why pressure acts in all directions', 'Use the hydraulic principle'],
+    realWorld: 'Dams are built much thicker at the bottom than at the top, because the water pressure they hold back grows with depth.',
+    questions: [
+      { id: 'a-fluid-pressure-q1', type: 'numeric', prompt: 'What is the total pressure 10 m below the surface of sea water? (ρ = 1030 kg/m³, p₀ = 1.01 × 10⁵ Pa)', answer: 201940, unit: 'Pa', steps: ['p = p₀ + ρ g h', 'p = 1.01 × 10⁵ + 1030 × 9.8 × 10', 'p ≈ 2.0 × 10⁵ Pa'], explanation: 'Every 10 m of sea water adds about one atmosphere.', hint: 'Add the atmosphere to ρgh.' },
+      { id: 'a-fluid-pressure-q2', type: 'mcq', prompt: 'Three differently shaped containers hold water to the same depth. Where is the pressure at the bottom greatest?', options: ['It is the same in all three', 'In the widest one', 'In the narrowest one', 'In the one holding the most water'], answer: 0, explanation: 'Pressure depends only on depth and density, not on the shape or the amount of water.', hint: 'Look at p = ρgh.' },
+      { id: 'a-fluid-pressure-q3', type: 'fill', prompt: 'A hydraulic lift has pistons of area 0.010 m² and 0.50 m². A 200 N force pushes the small piston.', sentence: 'Force on the large piston = ___ N', answer: 10000, unit: 'N', explanation: 'F₂ = F₁ A₂ / A₁ = 200 × 0.50 / 0.010 = 10 000 N.', hint: 'The pressure is the same on both pistons.' },
+      { id: 'a-fluid-pressure-q4', type: 'truefalse', prompt: 'At a given depth, the pressure in a liquid pushes only downwards.', answer: false, explanation: 'Pressure in a fluid acts equally in all directions — sideways and upwards too.', hint: 'Why do holes in the side of a tank leak?' },
+      { id: 'a-fluid-pressure-q5', type: 'mcq', prompt: 'Why are dams thicker at the base?', options: ['Water pressure increases with depth', 'The water is colder at the bottom', 'To make them look stable', 'Pressure is greatest at the surface'], answer: 0, explanation: 'The deepest part of the dam must hold back the greatest pressure.', hint: 'p grows with h.' },
+    ],
+    review: ['p = p₀ + ρ g h.', 'Pressure acts equally in all directions and depends only on depth.', 'Hydraulics: F₂ = F₁ A₂ / A₁.'],
+  },
+  {
+    id: 'a-buoyancy',
+    title: 'Buoyancy and Archimedes’ Principle',
+    tagline: 'Why some things float',
+    level: 2,
+    concepts: [
+      { heading: 'Archimedes’ principle', body: 'An object in a fluid feels an upward **upthrust** equal to the **weight of the fluid it displaces**: **F_b = ρ_f g V**, where V is the volume under the surface. A 2.0 litre block held under water feels 1000 × 9.8 × 0.0020 = **19.6 N** of upthrust.' },
+      { heading: 'Float or sink', body: 'If the object’s average density is **less** than the fluid’s, it rises until the upthrust equals its weight and then **floats**. If it is greater, the upthrust can never match its weight and it **sinks**.' },
+      { heading: 'How much is under', body: 'A floating object sinks until the displaced fluid weighs as much as it does, so the **fraction under the surface = ρ_object / ρ_fluid**. Ice (917 kg/m³) floats with about 92% under fresh water — hence "the tip of the iceberg".' },
+    ],
+    formulas: [
+      {
+        name: 'Upthrust',
+        expr: 'F_b = ρ_f g V',
+        vars: [
+          { sym: 'F_b', meaning: 'upthrust', unit: 'N' },
+          { sym: 'ρ_f', meaning: 'density of the fluid', unit: 'kg/m³' },
+          { sym: 'g', meaning: '9.8 m/s² on Earth', unit: 'm/s²' },
+          { sym: 'V', meaning: 'volume of fluid displaced (the part under the surface)', unit: 'm³' },
+        ],
+        note: 'Applies in any fluid at rest, liquid or gas.',
+      },
+    ],
+    visual: { kind: 'buoyancy', caption: 'Change the block’s density and the liquid. A floating block settles so that the liquid it displaces weighs as much as it does.' },
+    worked: {
+      title: 'A block held under water',
+      steps: ['V = 2.0 L = 0.0020 m³; fresh water, ρ_f = 1000 kg/m³', 'F_b = ρ_f g V = 1000 × 9.8 × 0.0020', 'F_b = 19.6 N upwards', 'If the block weighs less than 19.6 N, it rises when released'],
+    },
+    objectives: ['State Archimedes’ principle', 'Calculate upthrust', 'Predict whether an object floats and how much of it is submerged'],
+    realWorld: 'A steel ship floats because its hull encloses so much air that its average density is less than that of water.',
+    questions: [
+      { id: 'a-buoyancy-q1', type: 'numeric', prompt: 'A 0.0020 m³ block is held completely under fresh water (ρ = 1000 kg/m³). What is the upthrust on it?', answer: 19.6, unit: 'N', steps: ['F_b = ρ_f g V', 'F_b = 1000 × 9.8 × 0.0020', 'F_b = 19.6 N'], explanation: 'The upthrust equals the weight of the 2.0 kg of water pushed aside.', hint: 'Weight of the displaced water.' },
+      { id: 'a-buoyancy-q2', type: 'mcq', prompt: 'A block of density 600 kg/m³ floats in water (1000 kg/m³). What fraction of it is under the surface?', options: ['60%', '40%', '100%', '16%'], answer: 0, explanation: 'Fraction under = ρ_object / ρ_fluid = 600 / 1000 = 0.60.', hint: 'Divide the densities.', mistake: '40% is the part above the surface.' },
+      { id: 'a-buoyancy-q3', type: 'truefalse', prompt: 'A ship made of steel, which is denser than water, can never float.', answer: false, explanation: 'Its hull encloses air, so the ship’s average density is lower than water’s.', hint: 'Average density counts.' },
+      { id: 'a-buoyancy-q4', type: 'fill', prompt: 'A 1.0 litre block of density 1200 kg/m³ is released in water (1000 kg/m³).', sentence: 'Resultant force on it = ___ N downwards', answer: 1.96, unit: 'N', explanation: 'Weight 1200 × 0.0010 × 9.8 = 11.76 N; upthrust 1000 × 0.0010 × 9.8 = 9.8 N; resultant 1.96 N down, so it sinks.', hint: 'Weight minus upthrust.' },
+      { id: 'a-buoyancy-q5', type: 'mcq', prompt: 'A ship sails from a river (fresh water) into the sea (denser water). What happens?', options: ['It rises slightly, because less sea water must be displaced', 'It sinks deeper', 'It stays at exactly the same level', 'It sinks completely'], answer: 0, explanation: 'Denser water gives the same upthrust with a smaller displaced volume.', hint: 'Upthrust must still equal the weight.' },
+    ],
+    review: ['Upthrust = weight of fluid displaced: F_b = ρ_f g V.', 'An object floats if its average density is less than the fluid’s.', 'Fraction under = ρ_object / ρ_fluid.'],
+  },
+  {
+    id: 'a-bernoulli',
+    title: 'Bernoulli’s Principle',
+    tagline: 'Faster flow, lower pressure',
+    level: 3,
+    concepts: [
+      { heading: 'Faster flow, lower pressure', body: 'Along a horizontal streamline, where a fluid moves **faster** its pressure is **lower**. Energy is conserved: the fluid gains kinetic energy only by moving from higher pressure to lower pressure.' },
+      { heading: 'How big the difference is', body: 'For horizontal flow, **p₁ − p₂ = ½ ρ (v₂² − v₁²)**. Air (ρ = 1.2 kg/m³) speeding up from 10 m/s to 30 m/s loses 0.6 × (900 − 100) = **480 Pa** of pressure.' },
+      { heading: 'Using it', body: 'A **Venturi** tube narrows the flow and measures its speed from the pressure drop; atomisers and carburettors use the low pressure to draw liquid into a fast air stream. Wings use it too, alongside turning the air downwards.' },
+    ],
+    formulas: [
+      {
+        name: 'Bernoulli’s equation for horizontal flow',
+        expr: 'p₁ − p₂ = ½ ρ (v₂² − v₁²)',
+        vars: [
+          { sym: 'p₁, p₂', meaning: 'pressures at the two points', unit: 'Pa' },
+          { sym: 'ρ', meaning: 'density of the fluid', unit: 'kg/m³' },
+          { sym: 'v₁, v₂', meaning: 'flow speeds at the two points', unit: 'm/s' },
+        ],
+        note: 'Steady flow of an incompressible fluid without friction, along one streamline at constant height.',
+      },
+    ],
+    visual: { kind: 'bernoulli', caption: 'Narrow the pipe: the flow speeds up in the narrow section and the pressure there drops, as Bernoulli’s equation predicts.' },
+    worked: {
+      title: 'Air through a narrowing',
+      steps: ['ρ = 1.2 kg/m³; v₁ = 10 m/s, v₂ = 30 m/s', 'p₁ − p₂ = ½ × 1.2 × (30² − 10²)', 'p₁ − p₂ = 0.6 × 800', 'p₁ − p₂ = 480 Pa lower in the fast section'],
+    },
+    objectives: ['Explain why faster flow has lower pressure', 'Calculate a pressure difference with Bernoulli’s equation', 'Describe devices that use the effect'],
+    realWorld: 'In storms, fast wind over a roof lowers the pressure above it, and the normal pressure inside can lift the roof off.',
+    questions: [
+      { id: 'a-bernoulli-q1', type: 'numeric', prompt: 'Air (ρ = 1.2 kg/m³) speeds up from 10 m/s to 30 m/s in a horizontal pipe. By how much does its pressure fall?', answer: 480, unit: 'Pa', steps: ['p₁ − p₂ = ½ ρ (v₂² − v₁²)', 'p₁ − p₂ = 0.6 × (900 − 100)', 'p₁ − p₂ = 480 Pa'], explanation: 'Square each speed before subtracting.', hint: 'Use the squares of the speeds.' },
+      { id: 'a-bernoulli-q2', type: 'mcq', prompt: 'Water flows from a wide pipe into a narrow one. In the narrow pipe…', options: ['the speed is higher and the pressure is lower', 'the speed is lower and the pressure is higher', 'both are higher', 'both are lower'], answer: 0, explanation: 'Continuity forces the water to speed up; Bernoulli’s principle says its pressure falls.', hint: 'The same volume must pass each second.' },
+      { id: 'a-bernoulli-q3', type: 'truefalse', prompt: 'In steady horizontal flow, the pressure is highest where the fluid moves fastest.', answer: false, explanation: 'It is the other way round: the fastest flow has the lowest pressure.', hint: 'Energy is shared between pressure and motion.' },
+      { id: 'a-bernoulli-q4', type: 'fill', prompt: 'Water (ρ = 1000 kg/m³) speeds up from 1.0 m/s to 3.0 m/s in a horizontal pipe.', sentence: 'Pressure drop = ___ Pa', answer: 4000, unit: 'Pa', explanation: '½ × 1000 × (9.0 − 1.0) = 4000 Pa.', hint: 'Square the speeds first.' },
+      { id: 'a-bernoulli-q5', type: 'mcq', prompt: 'Why can a strong wind lift the roof off a house?', options: ['Fast air above the roof has lower pressure than the still air inside', 'The wind pushes up from below the roof', 'The roof becomes lighter', 'The air inside heats up'], answer: 0, explanation: 'The pressure difference across the roof gives an upward force over its whole area.', hint: 'Compare the air speeds above and below.' },
+    ],
+    review: ['Faster flow, lower pressure, along a horizontal streamline.', 'p₁ − p₂ = ½ ρ (v₂² − v₁²).', 'Venturi tubes, atomisers and roofs in storms.'],
+  },
+  // ── Atoms and quanta ──
+  {
+    id: 'a-atom',
+    title: 'The Structure of the Atom',
+    tagline: 'A tiny nucleus in a lot of empty space',
+    level: 1,
+    concepts: [
+      { heading: 'Inside the atom', body: 'An atom has a tiny, dense **nucleus** of **protons** (positive) and **neutrons** (no charge), surrounded by much lighter **electrons** (negative). A neutral atom has as many electrons as protons.' },
+      { heading: 'The gold-foil experiment', body: 'In 1909, Geiger and Marsden fired alpha particles at thin gold foil. Most went straight through, but about 1 in 8000 bounced back. Rutherford concluded that the positive charge and almost all the mass sit in a **tiny nucleus**.' },
+      { heading: 'Mostly empty space', body: 'An atom is about **10⁻¹⁰ m** across, but its nucleus only about **10⁻¹⁵ m** — 100 000 times smaller. If the nucleus were a pea, the atom would be a stadium. The nucleus has charge **Q = Z e**, where Z is the number of protons.' },
+    ],
+    formulas: [
+      {
+        name: 'Charge of a nucleus',
+        expr: 'Q = Z e',
+        vars: [
+          { sym: 'Q', meaning: 'charge of the nucleus', unit: 'C' },
+          { sym: 'Z', meaning: 'atomic (proton) number', unit: '' },
+          { sym: 'e', meaning: 'elementary charge, 1.6 × 10⁻¹⁹', unit: 'C' },
+        ],
+        note: 'Neutrons add mass but no charge; the electrons of a neutral atom carry −Ze in total.',
+      },
+    ],
+    visual: { kind: 'energy-levels', caption: 'The electrons of an atom can only have certain energies. Move between the levels of hydrogen to see that each jump gives out a photon of one particular energy.' },
+    worked: {
+      title: 'The charge of a gold nucleus',
+      steps: ['Gold has Z = 79', 'Q = Z e = 79 × 1.6 × 10⁻¹⁹ C', 'Q ≈ 1.26 × 10⁻¹⁷ C', 'Its 79 electrons carry the same charge with the opposite sign'],
+    },
+    objectives: ['Describe the structure of the atom', 'Explain what the gold-foil experiment showed', 'Calculate the charge of a nucleus'],
+    realWorld: 'Smoke detectors contain a tiny alpha source: smoke blocks the alpha particles that normally ionise the air, and the change in current sets off the alarm.',
+    questions: [
+      { id: 'a-atom-q1', type: 'numeric', prompt: 'What is the charge of a gold nucleus (Z = 79), in units of 10⁻¹⁷ C? (e = 1.6 × 10⁻¹⁹ C)', answer: 1.264, unit: '× 10⁻¹⁷ C', steps: ['Q = Z e', 'Q = 79 × 1.6 × 10⁻¹⁹', 'Q ≈ 1.26 × 10⁻¹⁷ C'], explanation: '79 elementary charges, all from the protons.', hint: 'Multiply the proton number by e.' },
+      { id: 'a-atom-q2', type: 'mcq', prompt: 'In the gold-foil experiment, why did most alpha particles pass straight through?', options: ['Atoms are mostly empty space', 'The foil had holes in it', 'Alpha particles have no charge', 'Gold atoms are positive all the way through'], answer: 0, explanation: 'Only the few that came very close to a tiny nucleus were deflected strongly.', hint: 'What does "most went straight through" say about atoms?' },
+      { id: 'a-atom-q3', type: 'match', prompt: 'Match each particle to its charge and place.', pairs: [{ left: 'Proton', right: 'Positive, in the nucleus' }, { left: 'Neutron', right: 'No charge, in the nucleus' }, { left: 'Electron', right: 'Negative, outside the nucleus' }], explanation: 'Protons and neutrons make up the nucleus; electrons surround it.', hint: 'Which particle has no charge?' },
+      { id: 'a-atom-q4', type: 'truefalse', prompt: 'The nucleus contains almost all of an atom’s mass.', answer: true, explanation: 'Protons and neutrons are each about 1800 times heavier than an electron.', hint: 'Compare the particle masses.' },
+      { id: 'a-atom-q5', type: 'mcq', prompt: 'An atom is about 10⁻¹⁰ m across and its nucleus about 10⁻¹⁵ m. How many times wider is the atom?', options: ['100 000', '5', '1000', '10'], answer: 0, explanation: '10⁻¹⁰ / 10⁻¹⁵ = 10⁵ = 100 000.', hint: 'Subtract the powers of ten.', mistake: '5 is the difference of the exponents, not the ratio.' },
+    ],
+    review: ['A nucleus of protons and neutrons, surrounded by electrons.', 'Gold foil revealed a tiny, dense, positive nucleus.', 'Q = Z e; the atom is mostly empty space.'],
+  },
+  {
+    id: 'a-energy-levels',
+    title: 'Energy Levels and Spectra',
+    tagline: 'Each element’s barcode of light',
+    level: 3,
+    concepts: [
+      { heading: 'Allowed energies', body: 'Electrons in an atom can only have certain **energy levels**. In hydrogen they are **Eₙ = −13.6 eV / n²**: −13.6 eV in the ground state (n = 1), −3.40 eV at n = 2, −1.51 eV at n = 3. Zero means the electron has just escaped.' },
+      { heading: 'Photons in and out', body: 'When an electron drops to a lower level it emits a **photon** carrying exactly the energy difference: **h f = E₂ − E₁**. To jump up, it must absorb a photon (or gain energy in a collision) of exactly that size.' },
+      { heading: 'Spectral lines', body: 'Each element has its own set of levels, so it emits and absorbs its own set of wavelengths — a **line spectrum** that identifies it. Hydrogen’s red line, n = 3 → 2, has ΔE = 1.89 eV and λ = **656 nm**.' },
+    ],
+    formulas: [
+      {
+        name: 'Photon from a transition',
+        expr: 'h f = E₂ − E₁',
+        vars: [
+          { sym: 'h', meaning: 'Planck constant, 6.63 × 10⁻³⁴', unit: 'J·s' },
+          { sym: 'f', meaning: 'frequency of the photon', unit: 'Hz' },
+          { sym: 'E₂', meaning: 'energy of the upper level', unit: 'J' },
+          { sym: 'E₁', meaning: 'energy of the lower level', unit: 'J' },
+        ],
+        note: 'With energies in eV, the wavelength in nm is λ ≈ 1240 / ΔE.',
+      },
+    ],
+    visual: { kind: 'energy-levels', caption: 'Pick an upper and a lower level. The photon’s energy is the gap between them; its wavelength — and colour, if visible — follows from λ = hc / ΔE.' },
+    worked: {
+      title: 'Hydrogen’s red line',
+      steps: ['E₃ = −13.6 / 9 = −1.51 eV; E₂ = −13.6 / 4 = −3.40 eV', 'ΔE = −1.51 − (−3.40) = 1.89 eV', 'λ = 1240 / 1.89 ≈ 656 nm', 'A red photon, seen in every hydrogen spectrum'],
+    },
+    objectives: ['Describe discrete energy levels', 'Calculate the photon energy for a transition', 'Explain line spectra'],
+    realWorld: 'Astronomers know what distant stars are made of by matching the dark lines in their spectra to the energy levels of known elements.',
+    questions: [
+      { id: 'a-energy-levels-q1', type: 'numeric', prompt: 'An electron in hydrogen drops from n = 3 (−1.51 eV) to n = 2 (−3.40 eV). What is the photon’s energy?', answer: 1.89, unit: 'eV', steps: ['ΔE = E₃ − E₂', 'ΔE = −1.51 − (−3.40)', 'ΔE = 1.89 eV'], explanation: 'The photon carries exactly the energy the electron loses.', hint: 'Upper minus lower.' },
+      { id: 'a-energy-levels-q2', type: 'mcq', prompt: 'Why does each element give a different line spectrum?', options: ['Each element has its own set of energy levels', 'Each element has a different temperature', 'Each atom is a different size', 'Light changes colour in different gases'], answer: 0, explanation: 'Different levels mean different gaps, so different photon energies and wavelengths.', hint: 'Where do the photon energies come from?' },
+      { id: 'a-energy-levels-q3', type: 'fill', prompt: 'A photon of energy 2.55 eV is emitted.', sentence: 'Wavelength ≈ ___ nm', answer: 486, unit: 'nm', explanation: 'λ = 1240 / 2.55 ≈ 486 nm: hydrogen’s blue-green line, from n = 4 to n = 2.', hint: 'λ (nm) ≈ 1240 / ΔE (eV).' },
+      { id: 'a-energy-levels-q4', type: 'truefalse', prompt: 'An electron in hydrogen can have any energy between −13.6 eV and 0.', answer: false, explanation: 'Only the discrete levels −13.6 / n² eV are allowed; there are no states in between.', hint: 'Levels, not a ramp.' },
+      { id: 'a-energy-levels-q5', type: 'mcq', prompt: 'An electron in hydrogen moves from n = 1 to n = 2. What must happen?', options: ['It absorbs exactly 10.2 eV', 'It emits 10.2 eV', 'It absorbs any amount of energy', 'It emits 13.6 eV'], answer: 0, explanation: 'Moving up needs −3.40 − (−13.6) = 10.2 eV, absorbed exactly.', hint: 'Going up costs energy.' },
+    ],
+    review: ['Electrons occupy discrete energy levels; in hydrogen, −13.6 / n² eV.', 'hf = E₂ − E₁; λ (nm) ≈ 1240 / ΔE (eV).', 'Each element has its own line spectrum.'],
+  },
+  {
+    id: 'a-duality',
+    title: 'Wave–Particle Duality',
+    tagline: 'Light and matter are both waves and particles',
+    level: 3,
+    concepts: [
+      { heading: 'Light as waves and particles', body: 'Light **diffracts and interferes** like a wave, yet in the **photoelectric effect** it delivers energy in lumps — photons of energy hf. Neither picture alone explains everything.' },
+      { heading: 'Matter waves', body: 'In 1924 de Broglie proposed that particles have a wavelength too: **λ = h / p**, with momentum p = mv. In 1927 electrons were seen to **diffract** off a nickel crystal, exactly as waves would.' },
+      { heading: 'Why we do not notice', body: 'An electron at 1.0 × 10⁶ m/s has λ ≈ 7.3 × 10⁻¹⁰ m — about the spacing of atoms, so crystals diffract it. A 0.15 kg ball at 40 m/s has λ ≈ 1.1 × 10⁻³⁴ m: far too small ever to see.' },
+    ],
+    formulas: [
+      {
+        name: 'De Broglie wavelength',
+        expr: 'λ = h / p',
+        vars: [
+          { sym: 'λ', meaning: 'wavelength of the particle', unit: 'm' },
+          { sym: 'h', meaning: 'Planck constant, 6.63 × 10⁻³⁴', unit: 'J·s' },
+          { sym: 'p', meaning: 'momentum of the particle, m v', unit: 'kg·m/s' },
+        ],
+        note: 'For speeds well below c, p = mv; it holds for photons too, with p = E / c.',
+      },
+    ],
+    visual: { kind: 'photoelectric', caption: 'Light behaving as particles: each photon can knock out at most one electron, and only above the threshold frequency.' },
+    worked: {
+      title: 'An electron wave',
+      steps: ['m = 9.11 × 10⁻³¹ kg, v = 1.0 × 10⁶ m/s', 'p = m v = 9.11 × 10⁻²⁵ kg·m/s', 'λ = h / p = 6.63 × 10⁻³⁴ / 9.11 × 10⁻²⁵', 'λ ≈ 7.3 × 10⁻¹⁰ m, similar to the gap between atoms in a crystal'],
+    },
+    objectives: ['Give evidence for the wave and particle nature of light', 'Calculate de Broglie wavelengths', 'Explain why everyday objects show no wave behaviour'],
+    realWorld: 'Electron microscopes use the short wavelength of fast electrons to see details far smaller than any light microscope can.',
+    questions: [
+      { id: 'a-duality-q1', type: 'numeric', prompt: 'What is the de Broglie wavelength of an electron (m = 9.11 × 10⁻³¹ kg) moving at 1.0 × 10⁶ m/s? Give it in units of 10⁻¹⁰ m.', answer: 7.28, unit: '× 10⁻¹⁰ m', steps: ['p = m v = 9.11 × 10⁻²⁵ kg·m/s', 'λ = h / p = 6.63 × 10⁻³⁴ / 9.11 × 10⁻²⁵', 'λ ≈ 7.3 × 10⁻¹⁰ m'], explanation: 'About the size of the gaps between atoms, so crystals can diffract electrons.', hint: 'Find the momentum first.' },
+      { id: 'a-duality-q2', type: 'match', prompt: 'Match each observation to what it shows.', pairs: [{ left: 'Electrons diffracting through a crystal', right: 'Particles behaving as waves' }, { left: 'The photoelectric effect', right: 'Light behaving as particles' }, { left: 'Interference fringes of light', right: 'Light behaving as waves' }], explanation: 'Both light and matter show wave and particle behaviour, depending on the experiment.', hint: 'Diffraction and interference are wave effects.' },
+      { id: 'a-duality-q3', type: 'mcq', prompt: 'Why does a moving tennis ball show no diffraction?', options: ['Its wavelength is far too small compared with any gap', 'It has no momentum', 'Only charged particles have wavelengths', 'It moves too slowly to have a wavelength'], answer: 0, explanation: 'Its large momentum gives a wavelength around 10⁻³⁴ m, much smaller than any opening.', hint: 'Look at λ = h / mv for a large m.' },
+      { id: 'a-duality-q4', type: 'truefalse', prompt: 'Doubling an electron’s speed halves its de Broglie wavelength.', answer: true, explanation: 'λ = h / mv, so twice the speed gives half the wavelength.', hint: 'v is in the denominator.' },
+      { id: 'a-duality-q5', type: 'mcq', prompt: 'Which experiment first showed that electrons can behave as waves?', options: ['Electron diffraction by a crystal (1927)', 'The gold-foil experiment', 'Young’s double slit with light (1801)', 'The photoelectric effect'], answer: 0, explanation: 'Electrons scattered off a nickel crystal produced a diffraction pattern.', hint: 'Which one used electrons and a crystal?' },
+    ],
+    review: ['Light shows wave behaviour (interference) and particle behaviour (photoelectric effect).', 'Matter waves: λ = h / p.', 'Electrons diffract; everyday objects have wavelengths far too small to notice.'],
+  },
+  // ── Nuclear physics ──
+  {
+    id: 'a-isotopes',
+    title: 'Isotopes',
+    tagline: 'Same element, different neutrons',
+    level: 1,
+    concepts: [
+      { heading: 'Same element, different mass', body: '**Isotopes** of an element have the same number of **protons** (Z) but different numbers of **neutrons** (N). Carbon-12, carbon-13 and carbon-14 all have 6 protons, with 6, 7 and 8 neutrons.' },
+      { heading: 'Writing nuclei', body: 'A nucleus is written with its **nucleon number A** (protons + neutrons) and proton number Z, as in ¹⁴C with Z = 6. The number of neutrons is **N = A − Z**: uranium-235 has 92 protons and 235 − 92 = 143 neutrons.' },
+      { heading: 'Stable and unstable', body: 'Isotopes of an element behave the same chemically, because chemistry depends on the electrons. But some have unstable nuclei that decay and give out radiation: these **radioisotopes** are used for dating, medicine and power.' },
+    ],
+    formulas: [
+      {
+        name: 'Number of neutrons',
+        expr: 'N = A − Z',
+        vars: [
+          { sym: 'N', meaning: 'neutron number', unit: '' },
+          { sym: 'A', meaning: 'nucleon (mass) number', unit: '' },
+          { sym: 'Z', meaning: 'proton (atomic) number', unit: '' },
+        ],
+        note: 'Z fixes which element it is; the isotopes of that element differ only in N.',
+      },
+    ],
+    visual: { kind: 'decay', caption: 'A sample of an unstable isotope: each nucleus decays at random, but half of them go in each half-life.' },
+    worked: {
+      title: 'Counting nucleons',
+      steps: ['Carbon-14: A = 14, Z = 6', 'N = A − Z = 14 − 6 = 8 neutrons', 'Uranium-235: Z = 92, so N = 235 − 92 = 143', 'Same Z means the same element; a different N means a different isotope'],
+    },
+    objectives: ['Define isotopes', 'Read nuclear notation', 'Calculate the number of neutrons'],
+    realWorld: 'Iodine-131 is used to treat thyroid problems: the thyroid absorbs iodine, so the radiation acts exactly where it is needed.',
+    questions: [
+      { id: 'a-isotopes-q1', type: 'numeric', prompt: 'How many neutrons are in a uranium-235 nucleus (Z = 92)?', answer: 143, unit: '', steps: ['N = A − Z', 'N = 235 − 92', 'N = 143'], explanation: 'The nucleon number counts protons and neutrons together.', hint: 'Subtract the protons.' },
+      { id: 'a-isotopes-q2', type: 'mcq', prompt: 'What do carbon-12 and carbon-14 have in common?', options: ['The same number of protons', 'The same number of neutrons', 'The same mass', 'Both are radioactive'], answer: 0, explanation: 'Both are carbon, so both have 6 protons; carbon-14 has two extra neutrons.', hint: 'What makes an element carbon?' },
+      { id: 'a-isotopes-q3', type: 'truefalse', prompt: 'Isotopes of the same element have different chemical properties.', answer: false, explanation: 'Chemistry depends on the electrons, and isotopes of one element have the same number of electrons.', hint: 'What does chemistry depend on?' },
+      { id: 'a-isotopes-q4', type: 'fill', prompt: 'A nucleus has 17 protons and 20 neutrons.', sentence: 'Nucleon number A = ___', answer: 37, unit: '', explanation: 'A = Z + N = 17 + 20 = 37: this is chlorine-37.', hint: 'Add the protons and neutrons.' },
+      { id: 'a-isotopes-q5', type: 'mcq', prompt: 'Which pair are isotopes of the same element?', options: ['Oxygen-16 (Z = 8) and oxygen-18 (Z = 8)', 'Carbon-14 (Z = 6) and nitrogen-14 (Z = 7)', 'Helium-4 (Z = 2) and hydrogen-3 (Z = 1)', 'Uranium-238 (Z = 92) and thorium-234 (Z = 90)'], answer: 0, explanation: 'Only the oxygen pair share the same Z; the others are different elements.', hint: 'Look for the same Z.' },
+    ],
+    review: ['Isotopes: same Z, different N.', 'N = A − Z.', 'Isotopes share their chemistry; some are radioactive.'],
+  },
+  {
+    id: 'a-half-life',
+    title: 'Half-Life',
+    tagline: 'Random decay with a predictable pace',
+    level: 2,
+    concepts: [
+      { heading: 'Random but predictable', body: 'Each unstable nucleus decays at a **random** moment that cannot be predicted. But with billions of nuclei, the **half-life** — the time for half of them to decay — is fixed for each isotope.' },
+      { heading: 'Halving again and again', body: 'After n half-lives the activity has fallen to **A = A₀ / 2ⁿ**. A source of 800 Bq with a 6-hour half-life gives 400 Bq after 6 h, 200 after 12 h, and **50 Bq** after 24 h (4 half-lives).' },
+      { heading: 'Dating with half-lives', body: 'Living things keep a steady level of carbon-14; after death it decays with a half-life of **5730 years**. Bone with a quarter of its original carbon-14 is about 2 × 5730 ≈ 11 500 years old.' },
+    ],
+    formulas: [
+      {
+        name: 'Activity after n half-lives',
+        expr: 'A = A₀ / 2ⁿ',
+        vars: [
+          { sym: 'A', meaning: 'activity remaining', unit: 'Bq' },
+          { sym: 'A₀', meaning: 'starting activity', unit: 'Bq' },
+          { sym: 'n', meaning: 'number of half-lives, t / T½', unit: '' },
+        ],
+        note: 'n need not be a whole number; the law is statistical and accurate for large numbers of nuclei.',
+      },
+    ],
+    visual: { kind: 'decay', caption: 'Step forward one half-life at a time: the number left halves each time, even though no one can say which nucleus goes next.' },
+    worked: {
+      title: 'A medical tracer',
+      steps: ['A₀ = 800 Bq, half-life 6.0 h, t = 24 h', 'n = 24 / 6.0 = 4 half-lives', 'A = 800 / 2⁴ = 800 / 16', 'A = 50 Bq'],
+    },
+    objectives: ['Define half-life', 'Calculate the activity after a number of half-lives', 'Explain radiocarbon dating'],
+    realWorld: 'Technetium-99m, the most used medical tracer, has a half-life of about 6 hours: long enough to scan, short enough to fade quickly afterwards.',
+    questions: [
+      { id: 'a-half-life-q1', type: 'numeric', prompt: 'A source of 800 Bq has a half-life of 6.0 h. What is its activity after 24 h?', answer: 50, unit: 'Bq', steps: ['n = 24 / 6.0 = 4', 'A = 800 / 2⁴', 'A = 50 Bq'], explanation: '800 → 400 → 200 → 100 → 50: four halvings.', hint: 'Count the half-lives.' },
+      { id: 'a-half-life-q2', type: 'mcq', prompt: 'Which statement about radioactive decay is true?', options: ['You cannot predict when a particular nucleus will decay', 'Heating a source shortens its half-life', 'Every nucleus decays after exactly one half-life', 'The half-life depends on how much material you have'], answer: 0, explanation: 'Decay is random for each nucleus; only the behaviour of large numbers is predictable.', hint: 'Think about a single nucleus.' },
+      { id: 'a-half-life-q3', type: 'fill', prompt: 'Bone contains a quarter of the carbon-14 it had when alive. (Half-life 5730 years.)', sentence: 'Age ≈ ___ years', answer: 11460, unit: 'years', explanation: 'A quarter is two half-lives: 2 × 5730 = 11 460 years.', hint: 'How many halvings give ¼?' },
+      { id: 'a-half-life-q4', type: 'truefalse', prompt: 'After two half-lives, nothing of a radioactive sample remains.', answer: false, explanation: 'Half remains after one half-life and a quarter after two.', hint: 'Halve, then halve again.' },
+      { id: 'a-half-life-q5', type: 'mcq', prompt: 'A sample’s activity falls from 1200 Bq to 150 Bq in 30 days. What is its half-life?', options: ['10 days', '15 days', '7.5 days', '30 days'], answer: 0, explanation: '1200 → 600 → 300 → 150 is 3 half-lives in 30 days, so each is 10 days.', hint: 'Count the halvings first.' },
+    ],
+    review: ['Half-life: the time for half the nuclei, or half the activity, to go.', 'A = A₀ / 2ⁿ, with n = t / T½.', 'Carbon-14 (5730 years) dates once-living material.'],
+  },
+  {
+    id: 'a-fission-fusion',
+    title: 'Fission and Fusion',
+    tagline: 'Splitting heavy nuclei, joining light ones',
+    level: 2,
+    concepts: [
+      { heading: 'Fission', body: 'In **fission** a heavy nucleus such as uranium-235 absorbs a neutron and **splits** into two medium-sized nuclei plus 2–3 neutrons, releasing about **200 MeV**. Those neutrons can split more nuclei: a **chain reaction**, controlled in reactors by absorbing spare neutrons.' },
+      { heading: 'Fusion', body: 'In **fusion** two light nuclei **join**. Deuterium and tritium fuse into helium-4 and a neutron, releasing 17.6 MeV. Fusion powers the Sun, but on Earth it needs temperatures of about 10⁸ K, which is why fusion power is still being developed.' },
+      { heading: 'Why both release energy', body: 'Nuclei near **iron-56** have the highest **binding energy per nucleon**. Splitting heavy nuclei or joining light ones moves towards that peak, so the products are more tightly bound and the difference comes out as energy: **Q = B₂ − B₁**.' },
+    ],
+    formulas: [
+      {
+        name: 'Energy released by a nuclear reaction',
+        expr: 'Q = B₂ − B₁',
+        vars: [
+          { sym: 'Q', meaning: 'energy released', unit: 'MeV' },
+          { sym: 'B₁', meaning: 'total binding energy of the nuclei before', unit: 'MeV' },
+          { sym: 'B₂', meaning: 'total binding energy of the nuclei after', unit: 'MeV' },
+        ],
+        note: 'Free neutrons and protons have zero binding energy; energy is released whenever the products are more tightly bound.',
+      },
+    ],
+    visual: { kind: 'binding-energy', caption: 'Step through the nuclei. Fission moves heavy nuclei towards the peak at iron-56 and fusion moves light ones up the steep left side — both increase the binding energy.' },
+    worked: {
+      title: 'Deuterium–tritium fusion',
+      steps: ['B(²H) = 2.22 MeV, B(³H) = 8.48 MeV, B(⁴He) = 28.30 MeV', 'B₁ = 2.22 + 8.48 = 10.70 MeV; B₂ = 28.30 MeV', 'Q = B₂ − B₁ = 28.30 − 10.70', 'Q = 17.6 MeV for each reaction'],
+    },
+    objectives: ['Describe fission and fusion', 'Explain chain reactions', 'Use binding energies to find the energy released'],
+    realWorld: 'Fissioning all the nuclei in 1 kg of uranium-235 releases about 8 × 10¹³ J — as much as burning roughly 2.7 million kilograms of coal.',
+    questions: [
+      { id: 'a-fission-fusion-q1', type: 'numeric', prompt: 'The binding energies are ²H 2.22 MeV, ³H 8.48 MeV and ⁴He 28.30 MeV. How much energy does deuterium–tritium fusion release?', answer: 17.6, unit: 'MeV', steps: ['B₁ = 2.22 + 8.48 = 10.70 MeV', 'B₂ = 28.30 MeV', 'Q = 28.30 − 10.70 = 17.6 MeV'], explanation: 'The helium nucleus is far more tightly bound than the two hydrogen nuclei.', hint: 'After minus before.' },
+      { id: 'a-fission-fusion-q2', type: 'mcq', prompt: 'What keeps a fission chain reaction going?', options: ['Neutrons released by each fission split further nuclei', 'Protons released by each fission', 'The heat from the reactor', 'Electrons knocked out of the atoms'], answer: 0, explanation: 'Each fission releases 2–3 neutrons, and each can cause another fission.', hint: 'What does each fission release besides energy?' },
+      { id: 'a-fission-fusion-q3', type: 'truefalse', prompt: 'Fusing light nuclei releases energy because the product is more tightly bound per nucleon.', answer: true, explanation: 'Helium-4 has a much higher binding energy per nucleon than hydrogen isotopes.', hint: 'Look at the left side of the binding-energy curve.' },
+      { id: 'a-fission-fusion-q4', type: 'mcq', prompt: 'Which nucleus has about the highest binding energy per nucleon?', options: ['Iron-56', 'Hydrogen-2', 'Uranium-235', 'Helium-4'], answer: 0, explanation: 'The binding-energy curve peaks near iron-56 at about 8.8 MeV per nucleon.', hint: 'The peak of the curve.' },
+      { id: 'a-fission-fusion-q5', type: 'match', prompt: 'Match each process to its description.', pairs: [{ left: 'Fission', right: 'A heavy nucleus splits in two' }, { left: 'Fusion', right: 'Light nuclei join together' }, { left: 'Chain reaction', right: 'Neutrons from one fission cause more' }], explanation: 'Fission splits, fusion joins, and a chain reaction keeps fission going.', hint: 'Split or join?' },
+    ],
+    review: ['Fission: heavy nuclei split; their neutrons can cause a chain reaction.', 'Fusion: light nuclei join; it powers the stars.', 'Energy released Q = B₂ − B₁; both move towards iron-56.'],
+  },
+  {
+    id: 'a-mass-energy',
+    title: 'Mass–Energy Equivalence',
+    tagline: 'E = mc² and the mass defect',
+    level: 3,
+    concepts: [
+      { heading: 'Mass is energy', body: 'Einstein showed that mass and energy are equivalent: **E = m c²**. Because c² is huge (9 × 10¹⁶ m²/s²), a tiny mass corresponds to an enormous energy: 1 gram is 9 × 10¹³ J.' },
+      { heading: 'The mass defect', body: 'A nucleus has **less mass** than its separate protons and neutrons. This **mass defect Δm** corresponds to the binding energy: **ΔE = Δm c²**. Helium-4’s mass defect is 0.0304 u.' },
+      { heading: 'Atomic units', body: 'In nuclear physics masses are given in **atomic mass units**: 1 u = 1.661 × 10⁻²⁷ kg, which is equivalent to **931.5 MeV**. So helium-4 is bound by 0.0304 × 931.5 ≈ **28.3 MeV**.' },
+    ],
+    formulas: [
+      {
+        name: 'Mass–energy equivalence',
+        expr: 'ΔE = Δm c²',
+        vars: [
+          { sym: 'ΔE', meaning: 'energy released, or binding energy', unit: 'J' },
+          { sym: 'Δm', meaning: 'mass lost (the mass defect)', unit: 'kg' },
+          { sym: 'c', meaning: 'speed of light, 3.00 × 10⁸', unit: 'm/s' },
+        ],
+        note: 'With masses in u, use 1 u ≡ 931.5 MeV instead of multiplying by c².',
+      },
+    ],
+    visual: { kind: 'binding-energy', caption: 'Each nucleus’s total binding energy is its mass defect times c². Compare the total binding energy of uranium with that of iron.' },
+    worked: {
+      title: 'Binding helium-4',
+      steps: ['Mass defect Δm = 0.0304 u', 'ΔE = 0.0304 × 931.5 MeV', 'ΔE ≈ 28.3 MeV', 'That is 28.3 / 4 ≈ 7.1 MeV per nucleon'],
+    },
+    objectives: ['Use E = mc²', 'Explain the mass defect', 'Convert between u and MeV'],
+    realWorld: 'The Sun turns about 4 million tonnes of mass into energy every second through fusion.',
+    questions: [
+      { id: 'a-mass-energy-q1', type: 'numeric', prompt: 'Helium-4 has a mass defect of 0.0304 u. What is its binding energy? (1 u ≡ 931.5 MeV)', answer: 28.32, unit: 'MeV', steps: ['ΔE = Δm × 931.5 MeV', 'ΔE = 0.0304 × 931.5', 'ΔE ≈ 28.3 MeV'], explanation: 'Using 931.5 MeV per u avoids converting to kilograms.', hint: 'Multiply by 931.5.' },
+      { id: 'a-mass-energy-q2', type: 'fill', prompt: '1.0 g of mass is converted completely into energy.', sentence: 'Energy = ___ × 10¹³ J', answer: 9, unit: '× 10¹³ J', explanation: 'E = m c² = 1.0 × 10⁻³ × (3.0 × 10⁸)² = 9.0 × 10¹³ J.', hint: 'Convert grams to kilograms.' },
+      { id: 'a-mass-energy-q3', type: 'mcq', prompt: 'Why is the mass of a nucleus less than the total mass of its separate nucleons?', options: ['Energy was released when it formed; the missing mass is the binding energy', 'Some nucleons were lost', 'Measurement errors', 'Its electrons are missing'], answer: 0, explanation: 'Δm = binding energy / c²: energy given out when the nucleus formed carried that mass away.', hint: 'Link mass and energy.' },
+      { id: 'a-mass-energy-q4', type: 'truefalse', prompt: 'E = mc² applies only to nuclear reactions.', answer: false, explanation: 'It applies to every energy change; in chemical reactions the mass change is simply too small to measure easily.', hint: 'Is there anything special about nuclei?' },
+      { id: 'a-mass-energy-q5', type: 'mcq', prompt: 'The Sun radiates 3.8 × 10²⁶ W. About how much mass does it convert into energy each second?', options: ['4 × 10⁹ kg', '4 × 10²⁶ kg', '4 kg', '4 × 10¹⁸ kg'], answer: 0, explanation: 'Δm = P / c² = 3.8 × 10²⁶ / 9.0 × 10¹⁶ ≈ 4.2 × 10⁹ kg every second.', hint: 'Divide the energy per second by c².' },
+    ],
+    review: ['E = mc²: a little mass is a lot of energy.', 'Mass defect = binding energy / c².', '1 u ≡ 931.5 MeV.'],
+  },
+  // ── Relativity and modern models ──
+  {
+    id: 'a-light-speed',
+    title: 'The Speed of Light',
+    tagline: 'The same for everyone, and never reached',
+    level: 2,
+    concepts: [
+      { heading: 'A universal speed', body: 'In a vacuum light travels at **c = 3.00 × 10⁸ m/s**. Experiments, beginning with Michelson and Morley in 1887, found that c is the **same for every observer**, however fast they move — unlike the speed of a ball thrown from a moving train.' },
+      { heading: 'Einstein’s postulates', body: 'Special relativity (1905) rests on two ideas: the laws of physics are the same in every non-accelerating frame, and **c is the same for all such observers**. Everything else — slow clocks, short lengths — follows from them.' },
+      { heading: 'A cosmic speed limit', body: 'Nothing with mass can reach c. Light from the Sun takes t = d / c = 1.5 × 10¹¹ / 3.00 × 10⁸ = **500 s** (about 8.3 minutes) to arrive; a **light-year**, about 9.46 × 10¹⁵ m, is how far light goes in a year.' },
+    ],
+    formulas: [
+      {
+        name: 'Light travel time',
+        expr: 't = d / c',
+        vars: [
+          { sym: 't', meaning: 'time taken', unit: 's' },
+          { sym: 'd', meaning: 'distance', unit: 'm' },
+          { sym: 'c', meaning: 'speed of light in a vacuum, 3.00 × 10⁸', unit: 'm/s' },
+        ],
+        note: 'In a vacuum; in glass or water light travels more slowly, at c / n.',
+      },
+    ],
+    visual: { kind: 'time-dilation', caption: 'Push the ship towards c. However fast it goes, it never reaches c — and its clock runs ever slower as seen from outside.' },
+    worked: {
+      title: 'Sunlight’s journey',
+      steps: ['d = 1.5 × 10¹¹ m', 't = d / c = 1.5 × 10¹¹ / 3.00 × 10⁸', 't = 500 s', 'We see the Sun as it was about 8.3 minutes ago'],
+    },
+    objectives: ['State the value and constancy of the speed of light', 'Describe Einstein’s two postulates', 'Calculate light travel times'],
+    realWorld: 'Radio signals from Mars take between about 3 and 22 minutes to reach Earth, so rovers there must drive themselves between commands.',
+    questions: [
+      { id: 'a-light-speed-q1', type: 'numeric', prompt: 'How long does light take to travel the 3.84 × 10⁸ m from the Moon to the Earth?', answer: 1.28, unit: 's', steps: ['t = d / c', 't = 3.84 × 10⁸ / 3.00 × 10⁸', 't = 1.28 s'], explanation: 'Moonlight is just over a second old when we see it.', hint: 'Divide the distance by c.' },
+      { id: 'a-light-speed-q2', type: 'mcq', prompt: 'A spaceship moving at 0.5c shines a light forward. How fast does an observer on Earth measure the light?', options: ['c', '1.5c', '0.5c', '2c'], answer: 0, explanation: 'The speed of light is the same for every observer: speeds do not simply add near c.', hint: 'Einstein’s second postulate.' },
+      { id: 'a-light-speed-q3', type: 'truefalse', prompt: 'A powerful enough rocket could push a spacecraft past the speed of light.', answer: false, explanation: 'As v approaches c the energy needed grows without limit; nothing with mass reaches c.', hint: 'Think about γ as v approaches c.' },
+      { id: 'a-light-speed-q4', type: 'fill', prompt: 'A star is 4.2 light-years away.', sentence: 'The light we see left it ___ years ago', answer: 4.2, unit: 'years', explanation: 'A light-year is the distance light travels in one year, so the light took 4.2 years.', hint: 'Use the definition of a light-year.' },
+      { id: 'a-light-speed-q5', type: 'mcq', prompt: 'What did the Michelson–Morley experiment (1887) find?', options: ['The speed of light did not change with the Earth’s motion', 'Light slows down in space', 'Light needs air to travel', 'The speed of light depends on its colour'], answer: 0, explanation: 'However the apparatus was turned, light’s speed came out the same.', hint: 'It looked for a change and found none.' },
+    ],
+    review: ['c = 3.00 × 10⁸ m/s for every observer.', 'Two postulates: the same laws and the same c for everyone.', 't = d / c; nothing with mass reaches c.'],
+  },
+  {
+    id: 'a-time-dilation',
+    title: 'Time Dilation',
+    tagline: 'Moving clocks run slow',
+    level: 3,
+    concepts: [
+      { heading: 'Moving clocks run slow', body: 'A clock moving relative to you ticks **more slowly** than yours: **t = γ t₀**, where t₀ is the **proper time** measured by the moving clock and γ = 1 / √(1 − v²/c²).' },
+      { heading: 'How big γ gets', body: 'At everyday speeds γ is almost exactly 1. At 0.6c, γ = 1.25; at 0.8c, γ ≈ 1.67; at 0.995c, γ ≈ 10. A trip of 10 years on the ship’s clock at 0.995c takes about 100 years for those at home.' },
+      { heading: 'Muons prove it', body: '**Muons** made high in the atmosphere live only 2.2 μs at rest — far too short to reach the ground even at nearly c. Yet many arrive, because at 0.995c their clocks run about **10 times** slow as seen from Earth.' },
+    ],
+    formulas: [
+      {
+        name: 'Time dilation',
+        expr: 't = γ t₀',
+        vars: [
+          { sym: 't', meaning: 'time measured by an observer who sees the clock moving', unit: 's' },
+          { sym: 'γ', meaning: 'Lorentz factor, 1 / √(1 − v²/c²)', unit: '' },
+          { sym: 't₀', meaning: 'proper time, measured in the clock’s own frame', unit: 's' },
+        ],
+        note: 'Special relativity: steady relative motion, without gravity.',
+      },
+    ],
+    visual: { kind: 'time-dilation', caption: 'Push the speed towards c and compare the two clocks: the moving one falls further and further behind.' },
+    worked: {
+      title: 'A muon’s lifetime',
+      steps: ['t₀ = 2.2 μs, v = 0.995c', 'γ = 1 / √(1 − 0.995²) ≈ 10', 't = γ t₀ ≈ 10 × 2.2', 't ≈ 22 μs, as measured from Earth'],
+    },
+    objectives: ['Calculate the Lorentz factor', 'Apply t = γt₀', 'Explain the muon evidence for time dilation'],
+    realWorld: 'GPS satellite clocks must be corrected for relativity: together, their speed and the weaker gravity make them gain about 38 μs a day, which would otherwise cause errors of kilometres.',
+    questions: [
+      { id: 'a-time-dilation-q1', type: 'numeric', prompt: 'A spaceship travels at 0.6c (γ = 1.25). Its clock records 4.0 years for a trip. How long does the trip take according to Earth?', answer: 5, unit: 'years', steps: ['t = γ t₀', 't = 1.25 × 4.0', 't = 5.0 years'], explanation: 'Earth measures the longer time; the ship’s clock records the proper time.', hint: 'Multiply the proper time by γ.' },
+      { id: 'a-time-dilation-q2', type: 'mcq', prompt: 'What is γ at 0.8c?', options: ['1.67', '0.6', '1.25', '0.8'], answer: 0, explanation: 'γ = 1 / √(1 − 0.64) = 1 / 0.6 ≈ 1.67.', hint: 'Square 0.8 first.' },
+      { id: 'a-time-dilation-q3', type: 'truefalse', prompt: 'An astronaut on a fast spaceship sees their own clock running slow.', answer: false, explanation: 'In their own frame their clock runs normally; it is the Earth’s clock that they see running slow.', hint: 'In your own frame you are at rest.' },
+      { id: 'a-time-dilation-q4', type: 'fill', prompt: 'A muon (t₀ = 2.2 μs) moves at a speed where γ = 10.', sentence: 'Lifetime measured from Earth = ___ μs', answer: 22, unit: 'μs', explanation: 't = γ t₀ = 10 × 2.2 = 22 μs.', hint: 'Multiply by γ.' },
+      { id: 'a-time-dilation-q5', type: 'mcq', prompt: 'Why do many muons from the upper atmosphere reach the ground?', options: ['Their lifetime, measured from Earth, is stretched by time dilation', 'They travel faster than light', 'They are created at ground level', 'The atmosphere speeds them up'], answer: 0, explanation: 'From Earth their clocks run about 10 times slow, so many survive the trip.', hint: 'Whose clock runs slow?' },
+    ],
+    review: ['t = γ t₀: moving clocks run slow.', 'γ = 1 / √(1 − v²/c²): 1.25 at 0.6c, about 10 at 0.995c.', 'Muons and GPS clocks confirm it.'],
+  },
+  {
+    id: 'a-length-contraction',
+    title: 'Length Contraction',
+    tagline: 'Moving objects are shorter along their motion',
+    level: 3,
+    concepts: [
+      { heading: 'Shorter in the direction of motion', body: 'An object moving relative to you is **shorter along its direction of motion**: **L = L₀ / γ**, where L₀ is its **proper length**, measured at rest. Its width and height do not change.' },
+      { heading: 'Some numbers', body: 'A 100 m spaceship at 0.6c (γ = 1.25) measures **80 m** from Earth. At 0.995c (γ ≈ 10) it would be about 10 m long. The crew notice nothing: in their frame the ship is still 100 m.' },
+      { heading: 'The muon’s view', body: 'In the muon’s own frame its clock runs normally — instead, the **15 km** of atmosphere rushing towards it is contracted to about **1.5 km**, which a good fraction of muons can cross before decaying. Both descriptions predict the same number of arrivals.' },
+    ],
+    formulas: [
+      {
+        name: 'Length contraction',
+        expr: 'L = L₀ / γ',
+        vars: [
+          { sym: 'L', meaning: 'length measured by an observer who sees the object moving', unit: 'm' },
+          { sym: 'L₀', meaning: 'proper length, measured at rest relative to the object', unit: 'm' },
+          { sym: 'γ', meaning: 'Lorentz factor', unit: '' },
+        ],
+        note: 'Only the length along the direction of motion contracts.',
+      },
+    ],
+    visual: { kind: 'time-dilation', caption: 'Raise the speed and watch the ship shorten along its direction of travel, but not in height.' },
+    worked: {
+      title: 'A spaceship seen from Earth',
+      steps: ['L₀ = 100 m, v = 0.6c', 'γ = 1 / √(1 − 0.36) = 1.25', 'L = L₀ / γ = 100 / 1.25', 'L = 80 m along its direction of motion'],
+    },
+    objectives: ['Apply L = L₀ / γ', 'Identify the proper length', 'Explain the muon result from the muon’s frame'],
+    realWorld: 'In the Large Hadron Collider, protons moving at 0.99999999c see the 27 km ring contracted to a few metres.',
+    questions: [
+      { id: 'a-length-contraction-q1', type: 'numeric', prompt: 'A 100 m spaceship passes Earth at 0.6c (γ = 1.25). How long is it, as measured from Earth?', answer: 80, unit: 'm', steps: ['L = L₀ / γ', 'L = 100 / 1.25', 'L = 80 m'], explanation: 'Moving lengths are shorter along the motion.', hint: 'Divide the proper length by γ.' },
+      { id: 'a-length-contraction-q2', type: 'mcq', prompt: 'Which dimension of a fast-moving cube is contracted?', options: ['Only the side along its direction of motion', 'All three sides', 'Only its height', 'None of them'], answer: 0, explanation: 'Contraction happens only along the direction of motion.', hint: 'Which way is it moving?' },
+      { id: 'a-length-contraction-q3', type: 'truefalse', prompt: 'The crew of a fast spaceship measure their own ship as shorter than its length at rest.', answer: false, explanation: 'In their own frame the ship is at rest, so they measure its proper length.', hint: 'Is the ship moving relative to the crew?' },
+      { id: 'a-length-contraction-q4', type: 'fill', prompt: 'A rod with a proper length of 2.0 m moves lengthwise with γ = 2.5.', sentence: 'Measured length = ___ m', answer: 0.8, unit: 'm', explanation: 'L = 2.0 / 2.5 = 0.80 m.', hint: 'Divide by γ.' },
+      { id: 'a-length-contraction-q5', type: 'mcq', prompt: 'In the muon’s own frame, why does it reach the ground?', options: ['The atmosphere is contracted to a much shorter distance', 'Its lifetime is longer in its own frame', 'It travels faster than light', 'Gravity pulls it down faster'], answer: 0, explanation: 'Its own clock is normal, but the atmosphere rushing past is about 10 times shorter.', hint: 'Its clock is normal — what else changes?' },
+    ],
+    review: ['L = L₀ / γ, along the motion only.', 'The proper length is measured at rest.', 'Time dilation and length contraction are two views of one effect.'],
+  },
+  {
+    id: 'a-models',
+    title: 'Models and Their Limits',
+    tagline: 'Use the simplest model that is accurate enough',
+    level: 2,
+    concepts: [
+      { heading: 'Every model has limits', body: 'Physics works by building **models** — simplified descriptions that predict well within a **range of validity**. Newton’s mechanics, the ideal gas, the small-angle pendulum and light rays are all models, accurate only under certain conditions.' },
+      { heading: 'When Newton is enough', body: 'Relativity changes Newtonian results by a fraction of about **γ − 1 ≈ v² / (2c²)**. For a jet at 250 m/s that is 3.5 × 10⁻¹³ — utterly negligible. For an electron at 0.3c it is about 5%, so relativity is needed.' },
+      { heading: 'Choosing a model', body: 'Use the **simplest model that is accurate enough** for the question: Newton for cars and most of space flight, relativity near c, quantum physics for atoms and electrons, and the ideal gas only at low pressure, well away from condensing. Always state your assumptions.' },
+    ],
+    formulas: [
+      {
+        name: 'Size of the relativistic correction',
+        expr: 'γ − 1 ≈ v² / (2c²)',
+        vars: [
+          { sym: 'γ', meaning: 'Lorentz factor', unit: '' },
+          { sym: 'v', meaning: 'speed', unit: 'm/s' },
+          { sym: 'c', meaning: 'speed of light, 3.00 × 10⁸', unit: 'm/s' },
+        ],
+        note: 'A good approximation while v is much less than c.',
+      },
+    ],
+    visual: { kind: 'time-dilation', caption: 'Slide the speed up from zero: γ stays almost exactly 1 until far above everyday speeds, which is why Newton’s mechanics works so well around us.' },
+    worked: {
+      title: 'Is relativity needed?',
+      steps: ['A jet at 250 m/s: γ − 1 ≈ 250² / (2 × (3.00 × 10⁸)²)', 'γ − 1 ≈ 3.5 × 10⁻¹³: use Newton', 'An electron at 0.3c: γ = 1 / √(1 − 0.09) ≈ 1.048', 'A 5% correction: use relativity'],
+    },
+    objectives: ['Explain what a physical model and its range of validity are', 'Estimate when relativistic effects matter', 'Choose a suitable model for a situation'],
+    realWorld: 'Engineers design bridges with Newton’s laws, but satellite navigation needs relativity and microchips need quantum physics — each model is used where it works.',
+    questions: [
+      { id: 'a-models-q1', type: 'numeric', prompt: 'Estimate γ − 1 for a car at 30 m/s. Give the answer in units of 10⁻¹⁵.', answer: 5, unit: '× 10⁻¹⁵', steps: ['γ − 1 ≈ v² / (2c²)', 'γ − 1 ≈ 30² / (2 × 9.0 × 10¹⁶)', 'γ − 1 ≈ 5.0 × 10⁻¹⁵'], explanation: 'Far too small to matter: Newton’s laws are perfect for cars.', hint: 'c² = 9.0 × 10¹⁶ m²/s².' },
+      { id: 'a-models-q2', type: 'mcq', prompt: 'Which situation needs special relativity rather than Newton’s laws?', options: ['Electrons moving at 0.5c in an accelerator', 'A car braking on a motorway', 'A ball thrown in a park', 'A lift accelerating upwards'], answer: 0, explanation: 'At 0.5c, γ ≈ 1.15: a 15% effect that Newton’s laws miss.', hint: 'Which speed is close to c?' },
+      { id: 'a-models-q3', type: 'truefalse', prompt: 'A model that fails under some conditions is useless.', answer: false, explanation: 'A model is valuable within its range of validity; Newton’s mechanics still designs bridges and rockets.', hint: 'Is Newton’s mechanics still used?' },
+      { id: 'a-models-q4', type: 'match', prompt: 'Match each situation to the most suitable model.', pairs: [{ left: 'A cricket ball in flight', right: 'Newton’s laws' }, { left: 'A proton moving at 0.99c', right: 'Special relativity' }, { left: 'An electron in a hydrogen atom', right: 'Quantum physics' }, { left: 'Air in a balloon at room conditions', right: 'Ideal gas' }], explanation: 'Each model fits a range of speeds, sizes and conditions.', hint: 'Speed, size and conditions decide.' },
+      { id: 'a-models-q5', type: 'mcq', prompt: 'What should you always state when you use a model?', options: ['Its assumptions and the conditions it is valid for', 'Only the final answer', 'The name of the scientist', 'Nothing — models are exact'], answer: 0, explanation: 'Stating assumptions shows when the answer can be trusted.', hint: 'When can the answer be trusted?' },
+    ],
+    review: ['Models predict well within a range of validity.', 'Relativistic correction ≈ v² / (2c²): negligible at everyday speeds.', 'Choose the simplest model that is accurate enough, and state assumptions.'],
+  },
+];
+
+/** Unit-challenge method question for "Relativity and Modern Models". */
+export const challenges: { lessonId: string; question: Question }[] = [
+  {
+    lessonId: 'a-time-dilation',
+    question: { id: 'ch-a7-spot', type: 'spot', prompt: 'A student finds how long a muon (t₀ = 2.2 μs) lives as seen from Earth when γ = 10. Which line is wrong?', errorClass: 'formula', lines: ['γ = 10, t₀ = 2.2 μs', 't = t₀ / γ', 't = 2.2 / 10', 't = 0.22 μs'], answer: 1, explanation: 'The moving clock runs slow, so the Earth observer measures a longer time: t = γ t₀ = 22 μs.', hint: 'Should the lifetime seen from Earth be longer or shorter?' },
+  },
+];

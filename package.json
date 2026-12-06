@@ -1,0 +1,49 @@
+{
+  "name": "phylingo",
+  "version": "3.0.0",
+  "description": "PHY LINGO \u2014 Learn Physics. Think Like an Engineer.",
+  "scripts": {
+    "dev": "vite",
+    "dev:tutor": "vite --port 5174 --strictPort --mode tutor",
+    "dev:auth": "vite --port 5174 --strictPort --mode authtest",
+    "build": "tsc --noEmit && vite build && node scripts/pwa-manifest.mjs",
+    "build:single": "vite build --mode single && node scripts-inline.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.cjs",
+    "test:e2e:v3": "node scripts/e2e-v3.cjs",
+    "test:live": "node scripts/e2e-live.cjs",
+    "test:tutor": "node scripts/e2e-tutor.cjs",
+    "mock:model": "node scripts/mock-model-api.mjs 8799",
+    "test:pwa": "node scripts/e2e-pwa.cjs",
+    "test:auth": "node scripts/e2e-auth.cjs",
+    "test:social": "node scripts/e2e-social.cjs",
+    "test:voice": "node scripts/e2e-voice.cjs",
+    "test:lesson": "node scripts/e2e-lesson-v5.cjs",
+    "test:layout": "node scripts/e2e-layout.cjs",
+    "gen:data": "vitest run --config scripts/gen/vitest.config.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "lucide-react": "^1.70.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  },
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Behruzbek3001/phylingo"
+  }
+}
