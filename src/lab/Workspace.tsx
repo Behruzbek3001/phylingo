@@ -1,3 +1,6 @@
+import {notebookColumns} from '../physics/liveLabs'
+import {useLang} from '../i18n'
+import {Guide,Credits,photo} from '../sims/Guide'
 import { LabPiko } from '../components/PikoContexts';
 import { labPassed } from '../state/selectors';
 import { LAB_PASS } from '../state/config';
@@ -77,6 +80,7 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
   const progress = useProgress();
   const record = progress.experiments[def.id];
   const Sim = SIM_COMPONENTS[def.id];
+  const reference = photo(def);
   const bridge = useRef<(() => Snapshot) | null>(null);
   const [mode, setMode] = useState<'guided' | 'free'>('guided');
   const [stage, setStage] = useState<Stage>('intro');
@@ -165,6 +169,7 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
   const plotPoints = trials.filter((x) => x.values[yCol.key] >= 0).map((x) => [x.values[xCol.key], x.values[yCol.key]] as [number, number]);
 
   // `compact` keeps only the two variables under investigation, for the narrow analysis sidebar.
+  const columns=notebookColumns(def.id,def.columns,trials,useLang()==='uz');
   const dataTable = (editable: boolean, compact = false) => (
     <div className="card">
       <div className="card-header">
@@ -179,7 +184,7 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
             <thead>
               <tr>
                 <th>{t('Trial')}</th>
-                {def.columns.filter((c) => !compact || c.key === def.vary.key || c.key === def.measure.key).map((c) => (
+                {columns.filter((c) => !compact || c.key === def.vary.key || c.key === def.measure.key).map((c) => (
                   <th key={c.key}>
                     {t(c.label)}
                     {c.unit && <span className="faint"> ({c.unit})</span>}
@@ -192,9 +197,9 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
               {trials.map((tr, i) => (
                 <tr key={i}>
                   <td>{i + 1}</td>
-                  {def.columns.filter((c) => !compact || c.key === def.vary.key || c.key === def.measure.key).map((c) => (
+                  {columns.filter((c) => !compact || c.key === def.vary.key || c.key === def.measure.key).map((c) => (
                     <td key={c.key} className={c.key === def.vary.key || c.key === def.measure.key ? 'key-col' : ''}>
-                      {c.format ? c.format(tr.values[c.key]) : tr.values[c.key].toFixed(c.digits ?? 2)}
+                      {tr.values[c.key]==null ? "—" : c.format ? c.format(tr.values[c.key]) : tr.values[c.key].toFixed(c.digits ?? 2)}
                     </td>
                   ))}
                   {editable && (
@@ -230,6 +235,14 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
 
       {/* ── Header ── */}
       <div className="card lab-header" style={{ ['--sim' as string]: def.color }}>
+        {mode === 'guided' && stage === 'intro' && (
+          <details className="lab-reference">
+            <summary aria-label={reference.caption}>
+              <img src={reference.src} alt={reference.caption} style={def.id === 'hooke' ? {objectFit:'contain'} : undefined} />
+            </summary>
+            <span className="small muted"><a href={reference.link} target="_blank" rel="noreferrer">{reference.caption}</a> · {reference.author} · {Number(reference.license) ? 'CC BY-SA ' : ''}{reference.license}</span>
+          </details>
+        )}
         <div style={{ flex: 1, minWidth: 240 }}>
           <div className="row-wrap" style={{ gap: 6, marginBottom: 6 }}>
             <span className="badge" style={{ background: `color-mix(in srgb, ${def.color} 14%, transparent)`, color: def.color }}>
@@ -302,7 +315,9 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
       {mode === 'free' && (
         <div className="stack" style={{ gap: 16 }}>
           <div onPointerDownCapture={markExplored} onKeyDownCapture={markExplored}>
+            <Guide def={def} />
             <Sim bridge={bridge} trials={trials} />
+            <Credits />
           </div>
           <div className="row-wrap" style={{ alignItems: 'center' }}>
             <button className="btn btn-secondary" onClick={recordTrial}>
@@ -371,7 +386,9 @@ function WorkspaceInner({ def }: { def: ExperimentDef }) {
             ))}
           </div>
           <div onPointerDownCapture={markExplored} onKeyDownCapture={markExplored}>
-            <Sim bridge={bridge} trials={trials} />
+            <Guide def={def} guided />
+            <Sim bridge={bridge} trials={trials} guided />
+            <Credits />
           </div>
           <p className="small muted record-when" data-record-rule>
             <strong>{t('When to record')}:</strong> {t('press Record once the run has finished and the readings have stopped changing. Change your variable between trials so each row is a new measurement.')}

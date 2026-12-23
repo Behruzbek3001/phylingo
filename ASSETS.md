@@ -11,8 +11,12 @@ Add a row whenever an external image, sound, font or data file is added.
 | Catalogue thumbnails | `src/sims/thumbs.tsx` | Drawn for PhyLingo as inline SVG | Same as the project |
 | Charts and data-logger traces | `src/components/Chart.tsx` | Generated at run time from the learner’s own measurements | Same as the project |
 
-**Photographs:** the laboratory itself uses drawn apparatus only; a photograph must never replace a
-working simulation. Topic photographs (below) appear on lesson openings, Home and IPhO pages.
+| Laboratory photos | `src/sims/photos/` | [Per-image credits, licences and source URLs](src/sims/photos.ts), also shown in each lab | Numeric entries denote CC BY-SA versions. Images resized for display. |
+| Ferrari 458 Italia | `src/sims/assets/italia.glb` | [vicent091036](https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6) via Three.js examples. Recompressed, adjusted materials and animated wheels. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Earth and clouds | `src/sims/assets/earth_*` | [Three.js planet textures](https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets) | Three.js example assets |
+| Lunar map | `src/sims/assets/moon_1024.jpg` | NASA/GSFC/Arizona State University, Lunar Reconnaissance Orbiter | NASA imagery |
+
+The catalogue and the panels above each experiment show reference images. The apparatus and motion are rendered separately in Three.js or SVG.
 
 ## Rest of the app
 

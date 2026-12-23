@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -39,6 +40,23 @@ export function PressureSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, teal, gold }) => {
+            box([-1, 1.95, 0], 3, 3.9, 2, liq.color, 0, 0.32);
+            const y = 3.9 - 0.085 * h;
+            rod([-1, y, 0], [-1, 4.3, 0]);
+            rod([-1, 4.3, 0], [1.5, 4.3, 0]);
+            rod(
+              [-1, y, 0],
+              [-1 + 0.4 * Math.sin((rot * Math.PI) / 180), y - 0.4 * Math.cos((rot * Math.PI) / 180), 0],
+              0.23,
+              gold,
+              true,
+            );
+            for (const j of [-1, 1]) rod([2 + 0.5 * j, 0.15, 0], [2 + 0.5 * j, 2 + j * dh * 0.022, 0], 0.12, teal);
+            rod([1.5, 0.15, 0], [2.5, 0.15, 0], 0.12, teal);
+            rod([1.5, 4.3, 0], [1.5, 2 - dh * 0.022, 0], 0.06);
+          }}>
         <svg viewBox="0 0 560 320" className="viz-svg" role="img" aria-label={t('A tall tank of liquid with a funnel probe connected by a tube to a U-tube manometer')}>
           {/* Tank */}
           <rect x={60} y={surf} width={170} height={244} fill={liq.color} opacity={0.75} />
@@ -85,6 +103,7 @@ export function PressureSim({ bridge, trials }: SimProps) {
             {t('water manometer')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -157,6 +176,18 @@ export function DoubleSlitSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, steel }) => {
+            const z = -D * 0.7;
+            box([0, 1.8, z], 7, 2, 0.1, '#101424');
+            for (let j = -60; j <= 60; j++)
+              box([j * 0.055, 1.8, z + 0.06], 0.055, 1.75, 0.012, laser.color, 0, Math.pow(intensity(j * 0.18), 0.6));
+            rod([0, 1.8, 2.6], [0, 1.8, 1], 0.055, laser.color);
+            for (const j of [-1, 1]) {
+              box([j * 0.68, 1.8, 1], 1, 1.5, 0.1, steel);
+              rod([j * d * 0.5, 1.8, 1], [0, 1.8, z], 0.02, laser.color);
+            }
+          }}>
         <svg viewBox="0 0 580 330" className="viz-svg" role="img" aria-label={t('A laser shining through a double slit onto a screen, with a magnified view of the fringes and a scale')}>
           {/* Top view of the bench */}
           <rect x={20} y={48} width={70} height={24} rx={4} fill="var(--text-2)" />
@@ -211,6 +242,7 @@ export function DoubleSlitSim({ bridge, trials }: SimProps) {
             mm
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -287,6 +319,17 @@ export function SpecificHeatSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, steel, blue, red }) => {
+            for (const j of [-1, 1]) {
+              const height = j < 0 ? 2.3 : 1.1 + mw / 190;
+              box([j * 1.6, height / 2, 0], 2, height, 2, j < 0 ? red : blue, 0, 0.32);
+            }
+            const size = block / 45;
+            box([inCup ? 1.6 : -1.6, inCup ? size / 2 : 2.4, 0], size, size, size, steel);
+            rod([2.24, 0.2, 0.6], [2.24, 3.9, 0.6], 0.07);
+            rod([2.24, 0.2, 0.69], [2.24, temp / 24, 0.69], 0.05, red);
+          }}>
         <svg viewBox="0 0 560 300" className="viz-svg" role="img" aria-label={t('A metal block heated in boiling water, then moved into an insulated cup of cold water with a thermometer')}>
           {/* Boiling water bath on a hot plate */}
           <rect x={40} y={250} width={150} height={20} rx={4} fill="var(--text-2)" />
@@ -331,6 +374,7 @@ export function SpecificHeatSim({ bridge, trials }: SimProps) {
             </text>
           )}
         </svg>
+        </Bench>
         <RunButtons running={phase === 'mixing'} onRun={() => (reset(), setPhase('mixing'))} onReset={reset} runLabel={t('Transfer the sample and stir')} />
       </div>
       <div className="sim-panel card">
@@ -389,6 +433,27 @@ export function GasLawsSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          animate
+          draw={({ box, ball, rod, gold, steel, blue }, seconds) => {
+            const end = V / 10 - 3;
+            box([(end - 3) / 2, 1.6, 0], V / 10, 2, 2, blue, 0, 0.14);
+            box([end, 1.6, 0], 0.15, 2, 2, steel);
+            rod([end, 1.6, 0], [4, 1.6, 0], 0.13);
+            const bounce = (a: number) => Math.abs((a % 2) - 1),
+              t = seconds * Math.sqrt((T + 273.15) / 293);
+            dots.forEach(({ x, y }, j) =>
+              ball(
+                [
+                  -2.9 + (V / 10 - 0.2) * bounce(x + (t * (0.5 + y) * 20) / V),
+                  0.72 + 1.76 * bounce(y + t * (1 + x)),
+                  1.76 * bounce(j * 0.41 + t) - 0.88,
+                ],
+                0.072,
+                gold,
+              ),
+            );
+          }}>
         <svg viewBox="0 0 560 280" className="viz-svg" role="img" aria-label={t('A sealed syringe of air connected to a pressure gauge, with a water bath to heat it')}>
           {mode === 1 && (
             <g>
@@ -453,6 +518,7 @@ export function GasLawsSim({ bridge, trials }: SimProps) {
             {p.toFixed(1)} kPa
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -547,6 +613,17 @@ export function InductionSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, arrow, path, teal, gold, blue, red }) => {
+            path(
+              180,
+              (u) => [2 * u - 1, 0.88 * Math.sin((u * Math.PI * N) / 10) + 2, 0.88 * Math.cos((u * Math.PI * N) / 10)],
+              gold,
+              0.04,
+            );
+            for (const j of [-1, 1]) box([x * 19 + j * 0.39, 2, 0], 0.78, 0.58, 0.58, j === pole ? red : blue);
+            arrow([0, 0.45, 1], [(2 * emfNow) / range, 0.45, 1], teal);
+          }}>
         <svg viewBox="0 0 560 250" className="viz-svg" role="img" aria-label={t('A bar magnet passing through a coil connected to a centre-zero meter')}>
           {/* Coil */}
           {Array.from({ length: Math.min(16, N / 25) }, (_, i) => (
@@ -586,6 +663,7 @@ export function InductionSim({ bridge, trials }: SimProps) {
             {t('Peak emf')}: {done.current ? `${peak.toFixed(1)} mV` : '—'}
           </text>
         </svg>
+        </Bench>
         <RunButtons running={running} onRun={() => (reset(), setRunning(true))} onReset={reset} runLabel={t('Push the magnet through')} />
       </div>
       <div className="sim-panel card">
@@ -649,6 +727,19 @@ export function CapacitorSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, ball, teal, steel, blue, red }) => {
+            for (const j of [-1, 1]) {
+              box([j * d * 0.23, 2, 0], 0.12, 3, 2.4, steel);
+              for (let i = 0; i < nCharges; i++)
+                ball(
+                  [j * (d * 0.23 - 0.1), 0.8 + (i % 5) * 0.54, Math.floor(i / 5) * 0.7 - 0.7],
+                  0.083,
+                  j < 0 ? red : blue,
+                );
+            }
+            if (di) box([0, 2, 0], d * 0.46 - 0.12, 3, 2.4, teal, 0, 0.35);
+          }}>
         <svg viewBox="0 0 560 280" className="viz-svg" role="img" aria-label={t('Two parallel metal plates on insulating stands, connected to a capacitance meter')}>
           {di > 0 && <rect x={xl} y={40} width={gap} height={180} fill={diel.color} stroke="var(--text-3)" strokeDasharray="3 2" />}
           {Array.from({ length: 6 }, (_, i) => (
@@ -692,6 +783,7 @@ export function CapacitorSim({ bridge, trials }: SimProps) {
             {t('plates 20 cm × 20 cm')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>

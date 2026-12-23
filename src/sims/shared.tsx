@@ -20,6 +20,7 @@ export type Snapshot = Record<string, number> | string;
  * simulation can plot them.
  */
 export interface SimProps {
+  guided?: boolean;
   bridge: MutableRefObject<(() => Snapshot) | null>;
   trials: ExperimentTrial[];
 }

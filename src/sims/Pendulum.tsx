@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -75,6 +76,21 @@ export function PendulumSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ ball, rod, path, teal, gold }) => {
+            for (const z of [-0.8, 0.8]) rod([0, 0, z], [0, 4.2, z], 0.065);
+            rod([0, 4.2, -1], [0, 4.2, 1], 0.08);
+            const x = 1.24 * L * Math.sin(s.theta),
+              y = 4.2 - 1.24 * L * Math.cos(s.theta);
+            rod([0, 4.2, 0], [x, y, 0], 0.024);
+            ball([x, y, 0], 0.28, gold);
+            path(
+              42,
+              (u) => [1.24 * L * Math.sin(rad(amp) * (2 * u - 1)), 4.2 - 1.24 * L * Math.cos(rad(amp) * (2 * u - 1)), 0],
+              teal,
+              0.012,
+            );
+          }}>
         <svg viewBox="0 0 640 340" className="viz-svg" role="img" aria-label={t('Swinging pendulum')}>
           <line x1={240} x2={400} y1={py} y2={py} stroke="var(--text-2)" strokeWidth={4} />
           <line x1={px} y1={py} x2={px} y2={py + L * pxPerM + 20} stroke="var(--chart-grid)" strokeDasharray="4 5" />
@@ -84,6 +100,7 @@ export function PendulumSim({ bridge }: SimProps) {
             θ = {fmt((s.theta * 180) / Math.PI, 1)}°
           </text>
         </svg>
+        </Bench>
         <Transport running={running} onToggle={() => setRunning(!running)} onStep={() => (advance(0.05), force((x) => x + 1))} onReset={() => reset()} speed={speed} onSpeed={setSpeed} />
       </div>
 

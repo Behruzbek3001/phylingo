@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useEffect, useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -74,6 +75,14 @@ export function EnergySim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, gold, steel }) => {
+            const k = 1 / 70,
+              run = slopeRun * k,
+              H = h0 * scale * k;
+            box([-4 + run / 2, H / 2, 0], L * scale * k, 0.12, 1, steel, -th);
+            box([(pos[0] - 320) * k, (250 - pos[1]) * k + 0.34, 0], 0.54, 0.54, 0.54, gold, c.st.s < L ? -th : 0);
+          }}>
         <svg viewBox="0 0 640 290" className="viz-svg" role="img" aria-label={t('Block sliding down a ramp with energy bars')}>
           <polygon points={`${x0},${yFloor - h0 * scale} ${x0 + slopeRun},${yFloor} ${x0},${yFloor}`} fill="var(--surface-2)" stroke="var(--border-strong)" strokeWidth={2} />
           <line x1={x0} x2={620} y1={yFloor} y2={yFloor} stroke={mu > 0 ? 'var(--xp)' : 'var(--border-strong)'} strokeWidth={3} />
@@ -99,6 +108,7 @@ export function EnergySim({ bridge }: SimProps) {
             ))}
           </g>
         </svg>
+        </Bench>
         <Transport running={running} onToggle={() => setRunning(!running)} onStep={() => (advance(0.05), force((n) => n + 1))} onReset={reset} speed={speed} onSpeed={setSpeed} disabled={c.st.stopped || c.st.s >= L + FLOOR} startLabel={c.st.t > 0 ? t('Resume') : t('Release')} />
       </div>
 

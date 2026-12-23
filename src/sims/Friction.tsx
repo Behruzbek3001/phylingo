@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { Slider } from '../components/Slider';
@@ -59,6 +60,13 @@ export function FrictionSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, arrow, teal, red }) => {
+            const x = (bx - 300) / 70;
+            box([x, 0.5, 0], 1, 0.99, 0.9, teal);
+            arrow([x, 1.3, 0], [x + F / 70, 1.3, 0]);
+            arrow([x, 0.2, 0.55], [x - fs.friction / 70, 0.2, 0.55], red);
+          }}>
         <svg viewBox="0 0 640 220" className="viz-svg" role="img" aria-label={t('Block pushed across a surface')}>
           <rect x={0} y={150} width={640} height={70} fill={SURFACES[surface].color} opacity={0.55} />
           <line x1={0} x2={640} y1={150} y2={150} stroke="var(--border-strong)" strokeWidth={2} />
@@ -78,6 +86,7 @@ export function FrictionSim({ bridge }: SimProps) {
             {t('push')} {F} N · {t('friction')} {fmt(fs.friction, 1)} N · {t('resultant')} {fmt(fs.net, 1)} N · v = {fmt(s.v, 2)} m/s
           </text>
         </svg>
+        </Bench>
         <div className="row-wrap" style={{ justifyContent: 'center' }}>
           <button className="btn btn-secondary" onClick={reset}>
             <RotateCcw size={16} /> {t('Stop block')}

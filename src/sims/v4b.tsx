@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -73,6 +74,10 @@ export function MassSpringSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ spring }) => {
+            spring(4 - (massTop - top) / 60, grams / 1500);
+          }}>
         <svg viewBox="0 0 420 300" className="viz-svg" role="img" aria-label={t('A mass hanging on a spring from a clamp stand, with a marker at its rest position and a stopwatch')}>
           <rect x={40} y={284} width={200} height={10} rx={2} fill="var(--text-2)" />
           <rect x={56} y={24} width={10} height={262} fill="var(--text-3)" />
@@ -96,6 +101,7 @@ export function MassSpringSim({ bridge, trials }: SimProps) {
             {t('{n} of 10 oscillations', { n: count })}
           </text>
         </svg>
+        </Bench>
         <RunButtons
           running={running}
           onRun={() => {
@@ -176,6 +182,15 @@ export function RippleTankSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, teal, blue }) => {
+            box([0, 0.48, 0], 8, 0.96, 3.6, blue, 0, 0.24);
+            for (let i = 0; i <= 110; i++) {
+              const x = i / 110,
+                y = 1.24 + amp * 0.08 * Math.sin(2 * Math.PI * ((x * tankCm) / lambda - f * clock.current));
+              rod([8 * x - 4, y, -1.8], [8 * x - 4, y, 1.8], 0.038, teal);
+            }
+          }}>
         <svg viewBox="0 0 620 250" className="viz-svg" role="img" aria-label={t('A ripple tank seen from above, with straight waves made by a vibrating bar and a ruler underneath')}>
           <rect x={30} y={30} width={570} height={150} rx={6} fill="#bfdbfe" stroke="var(--text-2)" strokeWidth={2} />
           <rect x={42 + dip} y={38} width={8} height={134} rx={2} fill="var(--text-2)" />
@@ -220,6 +235,7 @@ export function RippleTankSim({ bridge, trials }: SimProps) {
             </text>
           )}
         </svg>
+        </Bench>
         <div className="row-wrap" style={{ justifyContent: 'center' }}>
           <button className="btn btn-primary" onClick={() => setFrozen((x) => !x)}>
             {frozen ? t('Let the waves move') : t('Freeze with the strobe')}
@@ -305,6 +321,11 @@ export function CircuitsSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          animate
+          draw={({ circuit }, seconds) => {
+            circuit(n, parallel, false, 0, current * seconds);
+          }}>
         <svg viewBox="0 0 530 330" className="viz-svg" role="img" aria-label={t('A battery, an ammeter and identical resistors connected in series or in parallel, with a voltmeter across one resistor')}>
           {/* Battery on the left wire */}
           <line x1={left} y1={top} x2={left} y2={172} stroke="var(--text)" strokeWidth={2} />
@@ -352,6 +373,7 @@ export function CircuitsSim({ bridge, trials }: SimProps) {
             </g>
           )}
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -433,6 +455,10 @@ export function ChargesSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ pair }) => {
+            pair(r * 0.12, unlike, Math.min(1.35, mN * 0.35));
+          }}>
         <svg viewBox="0 0 560 250" className="viz-svg" role="img" aria-label={t('Two charged spheres on insulating stands; one stands on a force sensor')}>
           {/* Force sensor under sphere A */}
           <rect x={ax - 34} y={196} width={68} height={22} rx={4} fill="var(--text-2)" />
@@ -470,6 +496,7 @@ export function ChargesSim({ bridge, trials }: SimProps) {
             {F > 0 ? t('Repel') : t('Attract')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -521,6 +548,12 @@ export function WireForceSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, arrow, teal, gold, blue, red }) => {
+            for (const z of [-1, 1]) box([0, 1.9, z], magnets * 0.94, 1.7, 0.58, z < 0 ? blue : red);
+            rod([-3, 1.9, 0], [3, 1.9, 0], 0.08, gold);
+            arrow([0, 1.9, 0], [0, 1.9 + (up ? 1 : -1) * I * magnets * 0.11, 0], teal);
+          }}>
         <svg viewBox="0 0 520 300" className="viz-svg" role="img" aria-label={t('A straight wire held between the poles of a magnet that stands on a digital balance')}>
           {/* Digital balance */}
           <rect x={150} y={232} width={220} height={44} rx={8} fill="var(--text-3)" />
@@ -574,6 +607,7 @@ export function WireForceSim({ bridge, trials }: SimProps) {
           <circle cx={108} cy={54} r={6} fill="#111827" />
           <path d="M45 110 V64 M475 110 V80 H130 V54" fill="none" stroke="var(--text-3)" strokeWidth={1.5} strokeDasharray="3 3" />
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -626,6 +660,16 @@ export function ReflectionSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, arrow, teal, gold, steel }) => {
+            box([0, 0.32, 0], 7, 0.25, 2.3, steel);
+            rod([0, 0.45, 0], [0, 3.8, 0], 0.015);
+            arrow([-3 * Math.sin(rad), 0.45 + 3 * Math.cos(rad), 0], [0, 0.45, 0], gold);
+            for (let j = rough ? -3 : 0; j <= (rough ? 3 : 0); j++) {
+              const a = Math.min(1.56, rad + j * 0.11);
+              arrow([0, 0.45, 0], [3 * Math.sin(a), 0.45 + 3 * Math.cos(a), j * 0.22], teal);
+            }
+          }}>
         <svg viewBox="0 0 540 290" className="viz-svg" role="img" aria-label={t('A ray box shining a ray onto a plane mirror placed on a protractor')}>
           {/* Protractor */}
           <path d={`M${P.x - R} ${P.y} A${R} ${R} 0 0 1 ${P.x + R} ${P.y}`} fill="var(--surface-2)" stroke="var(--text-3)" />
@@ -689,6 +733,7 @@ export function ReflectionSim({ bridge, trials }: SimProps) {
             {rough ? t('Diffuse reflection: light scattered') : t('Plane mirror')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>

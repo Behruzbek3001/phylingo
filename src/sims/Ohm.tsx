@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -59,6 +60,10 @@ export function OhmSim({ bridge, trials }: SimProps) {
             {t('Filament lamp')}
           </button>
         </div>
+        <Bench
+          draw={({ circuit }) => {
+            circuit(1, false, kind === 'lamp', glow, (phase.current * 16) / perim);
+          }}>
         <svg viewBox="0 0 560 250" className="viz-svg" role="img" aria-label={t('Circuit with ammeter and voltmeter')}>
           <polyline points={loop.map((p) => p.join(',')).join(' ')} fill="none" stroke="var(--text-2)" strokeWidth={3} />
           {Array.from({ length: 22 }, (_, i) => {
@@ -100,6 +105,7 @@ export function OhmSim({ bridge, trials }: SimProps) {
             {fmt(I, 3)} A
           </text>
         </svg>
+        </Bench>
         <p className="small faint" style={{ textAlign: 'center' }}>
           {t('Dots show conventional current; their speed is proportional to the current. Use “Record trial” to add readings to the graph.')}
         </p>

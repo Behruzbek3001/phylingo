@@ -1,3 +1,5 @@
+import {Subjects,Credits,photo} from '../sims/Guide'
+import { Explorations } from '../sims/Explorations';
 import { useMemo, useState } from 'react';
 import { labPassed } from '../state/selectors';
 import { Link } from 'react-router-dom';
@@ -6,7 +8,7 @@ import { EXPERIMENTS, LAB_CATEGORIES } from '../lab/experiments';
 import type { ExperimentDef } from '../lab/types';
 import { useProgress } from '../state/store';
 import { experimentsCompleted, weakestTopics, SIM_FOR_LESSON } from '../state/selectors';
-import { SimThumb } from '../sims/thumbs';
+
 import { useT } from '../i18n';
 import { getLesson } from '../data/curriculum';
 
@@ -58,10 +60,13 @@ export function Lab() {
         </span>
       </div>
 
+      {!filtering && <Subjects list={EXPERIMENTS} choose={setCategory} />}
+      {!filtering && <Explorations />}
+      <Credits />
       {!filtering && (
         <Link to={`/lab/${featured.id}`} className="featured-lab" style={{ ['--sim' as string]: featured.color }}>
           <div className="featured-thumb">
-            <SimThumb id={featured.id} />
+            <img src={photo(featured).src} alt={photo(featured).caption} style={{width:"100%",height:104,borderRadius:12,objectFit:"cover"}} />
           </div>
           <div style={{ flex: 1, minWidth: 220 }}>
             <div className="eyebrow row" style={{ gap: 6 }}>
@@ -128,9 +133,7 @@ export function Lab() {
             const st = statusOf(e.id);
             return (
               <Link key={e.id} to={`/lab/${e.id}`} className="card interactive sim-card" style={{ ['--sim' as string]: e.color }}>
-                <div className="sim-thumb">
-                  <SimThumb id={e.id} />
-                </div>
+                <img src={photo(e).src} loading="lazy" alt={photo(e).caption} style={{width:"100%",height:145,objectFit:e.id==="hooke"?"contain":"cover",borderRadius:12}} />
                 <div className="row-wrap" style={{ gap: 6 }}>
                   <span className="badge" style={{ background: `color-mix(in srgb, ${e.color} 14%, transparent)`, color: e.color }}>
                     {t(e.category)}

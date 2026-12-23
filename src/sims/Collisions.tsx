@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useEffect, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import { Slider } from '../components/Slider';
@@ -61,6 +62,13 @@ export function CollisionsSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench setting="road"
+          draw={({car})=>{
+  const gap=p.x2-p.x1-w1
+  const unit=Math.max(34,(Math.abs(gap)+w1+w2)/6)
+  car(-(gap+w1)/unit/2,w1/unit,(p.x1-150)/unit)
+  car((gap+w2)/unit/2,w2/unit,(p.x2-400)/unit,1)
+  }}>
         <svg viewBox="0 0 640 170" className="viz-svg" role="img" aria-label={t('Two carts colliding on a track')}>
           <line x1={0} x2={640} y1={130} y2={130} stroke="var(--border-strong)" strokeWidth={3} />
           {[
@@ -82,6 +90,7 @@ export function CollisionsSim({ bridge }: SimProps) {
             {after ? t('After the collision') : t('Before the collision')}
           </text>
         </svg>
+        </Bench>
         <div className="row-wrap" style={{ justifyContent: 'center' }}>
           <button className="btn btn-primary" disabled={phase !== 'ready' || !willCollide} onClick={() => setPhase('before')}>
             <Play size={18} /> {t('Run collision')}

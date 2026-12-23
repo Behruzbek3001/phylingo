@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -40,6 +41,16 @@ export function CircularSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ ball, rod, arrow, path, teal, steel, red }) => {
+            const x = r * Math.cos(a),
+              z = -r * Math.sin(a);
+            path(80, (u) => [r * Math.cos(6.283 * u), 1, r * Math.sin(6.283 * u)], steel);
+            rod([0, 1, 0], [x, 1, z]);
+            ball([x, 1, z], 0.19);
+            arrow([x, 1, z], [x - 0.18 * v * Math.sin(a), 1, z - 0.18 * v * Math.cos(a)], teal);
+            arrow([x, 1, z], [x * 0.5, 1, z * 0.5], red);
+          }}>
         <svg viewBox="0 0 640 340" className="viz-svg" role="img" aria-label={t('Object in uniform circular motion with velocity and acceleration vectors')}>
           <circle cx={cx} cy={cy} r={r * S} fill="none" stroke="var(--chart-grid)" strokeWidth={2} strokeDasharray="5 5" />
           <circle cx={cx} cy={cy} r={4} fill="var(--text)" />
@@ -56,6 +67,7 @@ export function CircularSim({ bridge }: SimProps) {
             </text>
           </g>
         </svg>
+        </Bench>
         <Transport running={running} onToggle={() => setRunning(!running)} onReset={() => ((ang.current = 0), setR(2), setV(4), setM(1))} speed={speed} onSpeed={setSpeed} />
       </div>
 

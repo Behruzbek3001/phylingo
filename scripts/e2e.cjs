@@ -426,7 +426,7 @@ async function runExperiment(page, id) {
     check(`${label} (${width}px): no page scrolls sideways`, overflow.length === 0, overflow.join(', '));
     if (label === 'mobile') {
       await mp.goto(BASE);
-      check('mobile uses a 5-item bottom navigation: Home, Practice, Leaderboard, Friends, Profile', (await mp.locator('.bottom-nav a').count()) === 5 && (await mp.locator('.bottom-nav').isVisible()) && !(await mp.locator('.nav-links').isVisible()), (await mp.locator('.bottom-nav a').allInnerTexts()).join(' · '));
+      check('mobile navigation links directly to Labs', (await mp.locator('.bottom-nav a').count()) === 6 && await mp.locator('.bottom-nav a[href="/lab"]').isVisible() && (await mp.locator('.bottom-nav').isVisible()) && !(await mp.locator('.nav-links').isVisible()), (await mp.locator('.bottom-nav a').allInnerTexts()).join(' · '));
       await mp.goto(BASE + '/lab/friction');
       await mp.getByRole('tab', { name: /Free exploration/ }).click();
       await mp.getByLabel('Applied push F').fill('80');
