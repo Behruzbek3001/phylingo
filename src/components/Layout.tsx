@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { scheduleReminder, scheduleStreakNudge } from '../services/reminders';
 import { liveToken } from '../services/liveApi';
-import { Trophy, Award, BarChart3, Bell, Gem, Dumbbell, House, LogIn, Search, Settings as SettingsIcon, User, UserCircle, Users, ChevronDown } from 'lucide-react';
+import { Trophy, Award, BarChart3, Bell, Gem, FlaskConical, Dumbbell, House, LogIn, Search, Settings as SettingsIcon, User, UserCircle, Users, ChevronDown } from 'lucide-react';
 import { Logo } from './Logo';
 import { StatsBar } from './StatsBar';
 import { MyAvatar } from './Avatar';
@@ -16,15 +16,11 @@ import { useT } from '../i18n';
 import { earnedBadges } from '../data/badges';
 import { fetchFriends, saveProfile } from '../services/social';
 
-/**
- * v5: four clearly labelled destinations. Everything deeper lives inside them: the laboratory,
- * solver, tutor, Olympiad prep and battles in Practice; certificates, leaderboards and progress in
- * Profile; settings and help behind the account menu.
- */
+// Desktop and mobile share destinations and active-section matching.
 const LINKS = [
   { to: '/', label: 'Home', icon: House, end: true, also: ['/lesson'] },
-  { to: '/practice', label: 'Practice', icon: Dumbbell, also: ['/lab', '/solver', '/formulas', '/tutor', '/battle', '/projects', '/create', '/olympiad'] },
-  // v8: the leaderboard has its own place, between Practice and Friends.
+  { to: '/practice', label: 'Practice', icon: Dumbbell, also: ['/solver', '/formulas', '/tutor', '/battle', '/projects', '/create', '/olympiad'] },
+  { to: '/lab', label: 'Labs', icon: FlaskConical, also: [] },
   { to: '/compete', label: 'Leaderboard', icon: Trophy, also: ['/certificates/lb'] },
   // Chat and battle lobbies are reached from Friends, so the bottom bar stays on Friends there.
   { to: '/friends', label: 'Friends', icon: Users, also: ['/invite', '/battle/room'] },
@@ -180,7 +176,7 @@ export function Layout() {
           </Link>
           <nav className="nav-links" aria-label={t('Main')}>
             {LINKS.map(({ to, label, icon: I, end }) => (
-              <NavLink key={to} to={to} end={end} className={() => `nav-link ${inSection(pathname, to) ? 'active' : ''}`}>
+              <NavLink key={to} to={to} end={end} title={t(label)} aria-label={t(label)} className={() => `nav-link ${inSection(pathname, to) ? 'active' : ''}`}>
                 <I size={18} /> {t(label)}
               </NavLink>
             ))}
@@ -293,9 +289,9 @@ export function Layout() {
       </main>
       <nav className="bottom-nav" aria-label={t('Main')}>
         {LINKS.map(({ to, label, icon: I, end }) => (
-          <NavLink key={to} to={to} end={end} className={() => (inSection(pathname, to) ? 'active' : '')}>
+          <NavLink key={to} to={to} end={end} title={t(label)} aria-label={t(label)} className={() => (inSection(pathname, to) ? 'active' : '')}>
             <I size={22} />
-            {t(label)}
+            {to === '/compete' ? t('Ranks') : t(label)}
           </NavLink>
         ))}
       </nav>

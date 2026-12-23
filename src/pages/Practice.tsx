@@ -15,7 +15,6 @@ import { EXPERIMENTS } from '../lab/experiments';
 /** v5: everything beyond the daily lesson lives here, one tap away. */
 const HUB = [
   { id: 'olympiad', to: '/practice/olympiad', icon: GraduationCap, color: '#7c3aed', title: 'Olympiad Prep', note: 'IPhO past papers, then build-up problems with hints and marking schemes' },
-  { id: 'lab', to: '/lab', icon: FlaskConical, color: '#0f766e', title: 'Laboratory', note: '{n} interactive [[experiment|experiments]]' },
   { id: 'solver', to: '/solver', icon: PencilRuler, color: '#2563eb', title: 'Problem Solver', note: 'Step-by-step calculations' },
   { id: 'battle', to: '/battle', icon: Swords, color: '#dc2626', title: 'Battle Piko', note: 'Five quick questions against the computer' },
   { id: 'tutor', to: '/tutor', icon: MessagesSquare, color: '#ea580c', title: 'Ask the tutor', note: 'Explanations, hints and mistake checks' },
@@ -91,10 +90,20 @@ export function Practice() {
         )}
       </section>
 
+      <Link to="/lab" className="hub-tile practice-labs" data-hub="lab">
+        <span className="hub-icon"><FlaskConical size={25} /></span>
+        <span className="hub-text">
+          <strong>{t('Laboratory')}</strong>
+          <span className="small muted">{t('{n} interactive [[experiment|experiments]]', {n: EXPERIMENTS.length})} · {t('Guided experiment')} / {t('Free exploration')}</span>
+        </span>
+        <span className="btn btn-secondary">{t('Open laboratory')}</span>
+        <ChevronRight size={18} className="hub-chevron" />
+      </Link>
+
       <details className="practice-more" data-practice-more>
         <summary>
           <span>{t('More')}</span>
-          <span className="small muted">{t('Choose a mode, Olympiad Prep, the Formula Library, the laboratory and more')}</span>
+          <span className="small muted">{t('Choose a mode, Olympiad Prep, the Formula Library and more')}</span>
         </summary>
 
       <h2 className="section-title">{t('Review what you have learned')}</h2>

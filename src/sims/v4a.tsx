@@ -1,3 +1,7 @@
+import {springMotion} from '../physics/liveLabs'
+import {useLang} from '../i18n'
+import {useEffect} from 'react'
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
 import { Slider } from '../components/Slider';
@@ -98,6 +102,15 @@ export function SpeedSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench setting="road"
+          draw={({ box, rod, car, gold }) => {
+            for (const m of [0, d]) {
+              const x = (m-pos.current)*1.42;
+              for (const z of [-1.2, 1.2]) rod([x, 0, z], [x, 1.65, z]);
+              box([x,1.65,0],.15,.16,2.5,gold);
+            }
+            car(0,2.28,pos.current*1.42);
+          }}>
         <svg viewBox="0 0 560 210" className="viz-svg" role="img" aria-label={t('A toy car running between two light gates on a track')}>
           <rect x={20} y={150} width={520} height={10} rx={3} fill="var(--surface-3)" stroke="var(--text-3)" />
           {Array.from({ length: 13 }, (_, i) => (
@@ -119,6 +132,7 @@ export function SpeedSim({ bridge, trials }: SimProps) {
             {t('distance along the track (m)')}
           </text>
         </svg>
+        </Bench>
         <RunButtons running={running} onRun={() => (reset(), setRunning(true))} onReset={reset} runLabel={t('Run the car')} />
       </div>
       <div className="sim-panel card">
@@ -180,6 +194,13 @@ export function AccelerationSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench setting="road"
+          draw={({ arrow, car, teal, gold }) => {
+            const x = -.8+1.6*s/sMax;
+            car(x,3.35,s);
+            arrow([x, 1.28, 0], [x + v / 10, 1.28, 0], teal);
+            arrow([x, 1.4, 0], [x + a / 2, 1.4, 0], gold);
+          }}>
         <svg viewBox="0 0 560 150" className="viz-svg" role="img" aria-label={t('A cart accelerating along a straight track')}>
           <rect x={20} y={110} width={520} height={8} rx={3} fill="var(--surface-3)" stroke="var(--text-3)" />
           {Array.from({ length: 7 }, (_, i) => (
@@ -195,6 +216,7 @@ export function AccelerationSim({ bridge, trials }: SimProps) {
             t = {fmt(tt, 2)} s · v = {fmt(v, 2)} m/s · s = {fmt(s, 1)} m
           </text>
         </svg>
+        </Bench>
         <RunButtons running={running} onRun={() => (reset(), setRunning(true))} onReset={reset} runLabel={t('Run')} />
       </div>
       <div className="sim-panel card">
@@ -255,7 +277,12 @@ export function HookeSim({ bridge, trials }: SimProps) {
   const top = 30;
   const natural = 70; // px, unloaded spring length
   const pxPerM = 400; // 1 cm = 4 px
-  const len = natural + x * pxPerM;
+  const uz=useLang()==='uz'
+ const [elapsed,tick]=useState(0)
+ useEffect(()=>tick(0),[grams,spring])
+ const motion=springMotion(grams/1000,sp.k,x,elapsed)
+ useAnimationFrame(dt=>tick(t=>t+dt),!motion.done)
+ const len = natural + motion.x * pxPerM;
   const coils = 12;
   const zig = Array.from({ length: coils * 2 + 1 }, (_, i) => `${i === 0 || i === coils * 2 ? 200 : i % 2 ? 186 : 214},${top + 12 + (i / (coils * 2)) * len}`).join(' ');
   const hookY = top + 12 + len;
@@ -271,6 +298,10 @@ export function HookeSim({ bridge, trials }: SimProps) {
             </button>
           ))}
         </div>
+        <Bench setting="studio"
+          draw={({ spring }) => {
+            spring(3.9 - len / 75, grams / 950);
+          }}>
         <svg viewBox="0 0 400 300" className="viz-svg" role="img" aria-label={t('A spring hanging from a clamp stand with slotted masses and a ruler')}>
           <rect x={60} y={286} width={180} height={8} rx={2} fill="var(--text-3)" />
           <rect x={80} y={20} width={8} height={270} fill="var(--text-3)" />
@@ -296,6 +327,9 @@ export function HookeSim({ bridge, trials }: SimProps) {
             cm
           </text>
         </svg>
+        </Bench><div className="row-wrap"><button className="btn btn-primary" disabled={!grams} onClick={()=>tick(0)}>{uz?'Yukni qo‘yib yuborish':'Release again'}</button>
+ <strong>{uz?'Hozir':'Now'} {(100*motion.x).toFixed(2)} cm</strong> · {uz?'Muvozanat':'Equilibrium'} {(100*x).toFixed(2)} cm</div>
+ <p className="small muted">{uz?'Tebranish so‘nadi. Jadvalga muvozanatdagi qiymat yoziladi.':'Damping removes energy on each bounce. Recordings use the final equilibrium. Beyond the elastic limit the motion is illustrative.'}</p>
         {!elastic && <p className="small" style={{ color: 'var(--danger)', textAlign: 'center' }}>{t('Past the elastic limit: the spring is being permanently stretched and no longer obeys Hooke’s law.')}</p>}
       </div>
       <div className="sim-panel card">
@@ -312,6 +346,12 @@ export function HookeSim({ bridge, trials }: SimProps) {
       </div>
       <div className="sim-charts">
         <div className="card card-tight" style={{ gridColumn: '1 / -1' }}>
+          <h3>{uz?'Tebranish va muvozanat':'How the spring settles'}</h3>
+          <Chart xLabel={t('time (s)')} yLabel={t('extension (cm)')} xMax={5.2} yMax={Math.max(1,x*180)} series={[
+            {points:[[0,x*100],[5.2,x*100]],dashed:true,label:uz?'Muvozanat':'Equilibrium',color:'var(--chart-3)'},
+            {points:Array.from({length:161},(_,i)=>{const time=elapsed*i/160;return [time,100*springMotion(grams/1000,sp.k,x,time).x] as [number,number]}),label:uz?'Cho‘zilish':'Extension'}
+          ]} marker={{x:elapsed,y:motion.x*100}} legend />
+          <h3>{uz?'Yuklarni taqqoslang':'Compare loads at equilibrium'}</h3>
           <Chart width={900} height={220} xLabel={t('force (N)')} yLabel={t('extension (cm)')} xMax={5} yMax={60} series={SPRINGS.map((s, i) => ({ points: pts(i), label: t(s.name), dots: true, color: `var(--chart-${i + 1})` }))} marker={{ x: F, y: x * 100 }} legend />
         </div>
       </div>
@@ -349,6 +389,13 @@ export function PowerSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, gold, blue }) => {
+            rod([0, 0, -0.8], [0, 4.3, -0.8], 0.12);
+            box([0, 4.3, 0], 0.7, 0.34, 2, blue);
+            rod([0, 4.25, 0], [0, 0.7 + y * 0.32, 0]);
+            box([0, 0.36 + y * 0.32, 0], 0.55 + m / 230, 0.72, 0.75, gold);
+          }}>
         <svg viewBox="0 0 420 290" className="viz-svg" role="img" aria-label={t('An electric winch lifting a crate')}>
           <rect x={0} y={groundY} width={420} height={20} fill="var(--surface-3)" />
           <rect x={250} y={30} width={14} height={240} fill="var(--text-3)" />
@@ -379,6 +426,7 @@ export function PowerSim({ bridge, trials }: SimProps) {
             t = {fmt(time.current, 1)} s
           </text>
         </svg>
+        </Bench>
         <RunButtons running={running} onRun={() => (reset(), setRunning(true))} onReset={reset} runLabel={t('Lift the crate')} />
       </div>
       <div className="sim-panel card">
@@ -436,6 +484,20 @@ export function MomentsSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, teal, gold, steel }) => {
+            rod([0, 0, 0], [0, 2, 0], 0.2);
+            box([0, 2, 0], 7, 0.14, 0.5, steel, -rad);
+            for (const [d, W] of [
+              [-d1, W1],
+              [d2, W2],
+            ]) {
+              const x = 5 * d * Math.cos(rad),
+                y = 2 - 5 * d * Math.sin(rad);
+              rod([x, y, 0], [x, y - 0.65, 0]);
+              box([x, y - 0.65, 0], 0.53, W * 0.085, 0.54, d < 0 ? teal : gold);
+            }
+          }}>
         <svg viewBox="0 0 560 230" className="viz-svg" role="img" aria-label={t('A beam balanced on a pivot with weights hanging on each side')}>
           <polygon points={`${cx},${cy + 8} ${cx - 22},${cy + 95} ${cx + 22},${cy + 95}`} fill="var(--text-3)" />
           <rect x={cx - 80} y={cy + 95} width={160} height={8} rx={2} fill="var(--text-2)" />
@@ -453,6 +515,7 @@ export function MomentsSim({ bridge, trials }: SimProps) {
             {balanced ? t('Balanced') : M2 > M1 ? t('Turns clockwise') : t('Turns anticlockwise')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -521,6 +584,16 @@ export function StabilitySim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, ball, rod, gold, steel, blue }) => {
+            const a = th + (extraRot * Math.PI) / 180;
+            box([-1.6 + 2 * Math.cos(th), 0.1 + 2 * Math.sin(th), 0], 4, 0.18, 1.5, steel, th);
+            const x = -1.6 + 2.2 * Math.cos(th) - 0.09 * Math.sin(th) + 0.65 * b * Math.cos(a) - 1.3 * h * Math.sin(a);
+            const y = 0.1 + 2.2 * Math.sin(th) + 0.09 * Math.cos(th) + 0.65 * b * Math.sin(a) + 1.3 * h * Math.cos(a);
+            box([x, y, 0], 1.3 * b, 2.6 * h, 0.8, blue, a);
+            ball([x, y, 0.42], 0.075, gold);
+            rod([x, y, 0.42], [x, 0, 0.42], 0.015, gold);
+          }}>
         <svg viewBox="0 0 520 320" className="viz-svg" role="img" aria-label={t('A block standing on a platform that can be tilted')}>
           <rect x={0} y={pivotY} width={520} height={20} fill="var(--surface-3)" />
           <circle cx={pivotX} cy={pivotY} r={5} fill="var(--text-2)" />
@@ -536,6 +609,7 @@ export function StabilitySim({ bridge, trials }: SimProps) {
             {tipped ? t('Toppled at {a}°', { a: tippedAt }) : t('Standing')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>

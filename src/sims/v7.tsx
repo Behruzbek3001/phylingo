@@ -1,3 +1,8 @@
+import {useEffect} from 'react'
+import {useAnimationFrame} from '../utils/hooks'
+import {useLang} from '../i18n'
+import {burn} from '../physics/liveLabs'
+import { Bench } from './Bench';
 import { useMemo, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -67,6 +72,16 @@ export function BalloonsSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, ball, rod, teal, blue }) => {
+            box([0, 4.1, 0], 1.8, 0.13, 0.55);
+            for (const j of [-1, 1]) {
+              const x = j * Math.max(0.38, 3 * Math.sin(show)),
+                y = 4 - 3 * Math.cos(show);
+              rod([0, 4, 0], [x, y, 0], 0.02);
+              ball([x, y, 0], 0.38, rubs ? blue : teal).scale.y = 0.51;
+            }
+          }}>
         <svg viewBox="0 0 560 300" className="viz-svg" role="img" aria-label={t('Two balloons hanging from one hook on threads; charged the same way, they push each other apart')}>
           <defs>
             <marker id="bal-head" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -92,6 +107,7 @@ export function BalloonsSim({ bridge, trials }: SimProps) {
             {t('Angles drawn three times larger so you can see them.')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -137,6 +153,23 @@ export function RampTimingSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          key={attempt}
+          animate={!!runs}
+          draw={({ box, ball, gold, steel }, seconds) => {
+            box([0, 0.14 + 3 * Math.sin(rad), 0], 6, 0.16, 1.3, steel, -rad);
+            const duration = rollTime(angle);
+            const u = runs ? Math.min(1, (seconds % (duration + 0.65)) / duration) ** 2 : 0;
+            ball(
+              [
+                (6 * u - 3) * Math.cos(rad) + 0.31 * Math.sin(rad),
+                0.14 + 6 * (1 - u) * Math.sin(rad) + 0.31 * Math.cos(rad),
+                0,
+              ],
+              0.23,
+              gold,
+            );
+          }}>
         <svg viewBox="0 0 560 290" className="viz-svg" role="img" aria-label={t('A ball at the top of a 1.20 m ramp with a stopwatch')}>
           <polygon points={`${x0},${y0} ${x0 + len * Math.cos(rad)},${y0} ${top.x},${top.y}`} fill="#d6b27a" stroke="var(--text-2)" />
           <line x1={top.x} y1={top.y} x2={x0 + len * Math.cos(rad)} y2={y0} stroke="#92400e" strokeWidth={4} />
@@ -152,6 +185,7 @@ export function RampTimingSim({ bridge, trials }: SimProps) {
             </text>
           </g>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -200,6 +234,10 @@ export function HalfLifeSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ nuclei }) => {
+            nuclei(times, time);
+          }}>
         <svg viewBox="0 0 560 300" className="viz-svg" role="img" aria-label={t('A grid of 1000 nuclei; decayed ones turn grey')}>
           {times.map((d, i) => (
             <circle key={i} cx={30 + (i % 50) * 10} cy={40 + Math.floor(i / 50) * 12} r={3.6} fill={d > time ? '#84cc16' : 'var(--border-strong)'} />
@@ -208,6 +246,7 @@ export function HalfLifeSim({ bridge, trials }: SimProps) {
             {t('{n} of 1000 left', { n: left })}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -238,31 +277,75 @@ export function RocketSim({ bridge, trials }: SimProps) {
   const ve = ENGINES[eng].ve;
   const dv = deltaV(ve, fuel);
   const ratio = (ROCKET_DRY_KG + fuel) / ROCKET_DRY_KG;
-  useSnapshot(bridge, () => (fuel > 0 ? { ve, fuel, ratio: Number(ratio.toFixed(2)), dv: Math.round(dv) } : 'Load some fuel first: with no fuel the rocket cannot change its speed.'));
-  const tankH = 140;
-  const fill = (fuel / 6000) * tankH;
+
+  const uz=useLang()==='uz'
+ const [seconds,clock]=useState(0),[running,run]=useState(false)
+ const [previous,save]=useState<{fuel:number;ve:number;dv:number}|null>(null)
+ const flight=burn(fuel,ve,seconds)
+ const end=flight.duration+5
+ useSnapshot(bridge,()=>!fuel?'Load some fuel first: with no fuel the rocket cannot change its speed.':seconds<flight.duration?(uz?'Yoqilg‘i tugaguncha kuting.':'Launch and let the fuel burn out before recording the final speed.'):{ve,fuel,ratio:Number(ratio.toFixed(2)),dv:Math.round(flight.speed)})
+ const reset=()=>{clock(0);run(false)}
+ useEffect(reset,[eng,fuel])
+ useAnimationFrame(dt=>{const next=Math.min(end,seconds+dt*Math.max(2,end/9));clock(next);if(next>=end)run(false)},running)
+ const tankH = 140;
+  const fill = (flight.remaining / 6000) * tankH;
   const pts = (i: number) => trials.filter((r) => r.values.ve === ENGINES[i].ve).map((r) => [r.values.fuel, r.values.dv] as [number, number]);
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
-        <svg viewBox="0 0 560 300" className="viz-svg" role="img" aria-label={t('A rocket with a fuel tank and a gauge showing the speed it can gain')}>
+        <div className="row-wrap"><strong>{seconds===0?(uz?'Tayyor':'Ready'):flight.remaining>0?(uz?'Dvigatel ishlayapti':'Engine firing'):(uz?'Inersiya':'Coasting')}</strong> · {seconds.toFixed(1)} s · {(flight.distance/1000).toFixed(2)} km</div>
+ <Bench space draw={({rod,box,ball,planet,steel,gold,red})=>{
+ const y=.75+.37*Math.min(1,seconds/4)
+ const white='#e4eaed',dark='#303c51'
+ planet(-3.2,-4-flight.distance/85000,-6,5.85,false,seconds*.001)
+ const segment=(a:number,b:number,r:number,c:string,cone=false)=>rod([0,y+a,0],[0,y+b,0],r,c,cone)
+ segment(0,2.66,.351,white)
+ segment(2.62,3.48,.36,white,true)
+ for(const a of [.12,.18,1.83,1.9,2.52])segment(a,a+.042,.36,dark)
+ segment(-.12,0,.32,steel);segment(-.4,-.1,.24,dark,true)
+ for(const j of [-1,1]){
+ rod([j*.37,y+.1,0],[j*.37,y+1.62,0],.078,steel)
+ box([j*.33,y+.14,0],.14,.45,.1,dark,-j*.28)
+ }
+ for(let j=0;j<4;j++)ball([.32*Math.sin(j*1.57),y+2.23,.32*Math.cos(j*1.57)],.088,'#15273f')
+ box([0,y+1.02,.351],.135,1.35,.023,dark)
+ if(flight.remaining>0)box([0,y+.345+.675*flight.remaining/fuel,.376],.096,1.35*flight.remaining/fuel,.02,'#16e6bd')
+ if(seconds>0&&flight.remaining>0){
+ const flicker=.14*Math.sin(seconds*4.3)
+ segment(-.36,-1.58+flicker,.23,'#438aff',true)
+ segment(-.37,-1.11+flicker,.235,gold,true)
+ segment(-.37,-.86,.2,'#fff3c5',true)
+ for(let j=0;j<16;j++){
+ const u=(seconds*.9+j*.163)%1
+ ball([Math.sin(j*4)*u*.37,y-.5-u*1.54,Math.cos(j*4)*u*.37],.022*(1-u),j%2?gold:red)
+ }
+ }
+ }}>
+         <svg viewBox="0 0 560 300" className="viz-svg" role="img" aria-label={t('A rocket with a fuel tank and a gauge showing the speed it can gain')}>
           <path d="M150 40 L180 90 V250 H120 V90 Z" fill="var(--surface)" stroke="var(--text)" strokeWidth={2} />
           <rect x={128} y={100} width={44} height={tankH} fill="var(--surface-2)" stroke="var(--text-3)" />
           <rect x={128} y={100 + tankH - fill} width={44} height={fill} fill="#f97316" opacity={0.8} />
           <path d="M120 230 L100 262 H120 Z M180 230 L200 262 H180 Z" fill="var(--text-3)" />
-          <path d="M135 252 L150 290 L165 252 Z" fill="#fbbf24" opacity={fuel > 0 ? 1 : 0.2} />
+          <path d="M135 252 L150 290 L165 252 Z" fill="#fbbf24" opacity={running&&flight.remaining>0?1:0} />
           <text x={150} y={272} textAnchor="middle" fontSize="10" fill="var(--text-2)">
-            {fuel} kg
+            {flight.remaining.toFixed(0)} kg
           </text>
           <rect x={300} y={140} width={220} height={22} rx={6} fill="var(--surface-2)" stroke="var(--border)" />
-          <rect x={300} y={140} width={Math.min(220, (dv / 9000) * 220)} height={22} rx={6} fill="var(--primary)" />
+          <rect x={300} y={140} width={Math.min(220, (flight.speed / 9000) * 220)} height={22} rx={6} fill="var(--primary)" />
           <text x={300} y={130} fontSize="12" fill="var(--text-2)">
             Δv
           </text>
           <text x={520} y={185} textAnchor="end" fontSize="16" fontWeight={800} fill="var(--primary)">
-            {Math.round(dv)} m/s
+            {Math.round(flight.speed)} m/s
           </text>
         </svg>
+        </Bench><div className="row-wrap" style={{justifyContent:'center'}}>
+ <button className="btn btn-primary" disabled={!fuel} onClick={()=>{if(seconds>=end)clock(0);run(!running)}}>{running?(uz?'Pauza':'Pause'):seconds>0&&seconds<end?(uz?'Davom':'Resume'):(uz?'Uchirish':'Launch')}</button>
+ <button className="btn btn-secondary" onClick={reset}>{t('Reset')}</button>
+ <button className="chip" disabled={seconds<flight.duration||!fuel} onClick={()=>save({fuel,ve,dv})}>{uz?'Taqqoslash uchun saqlash':'Pin result'}</button></div>
+ <Readouts items={[{label:uz?'Qolgan yoqilg‘i':'Fuel left',value:flight.remaining.toFixed(0)+' kg'},{label:uz?'Tezlik':'Speed',value:flight.speed.toFixed(0)+' m/s'},{label:uz?'Tezlanish':'Acceleration',value:(seconds>0?flight.acceleration:0).toFixed(1)+' m/s²'}]}/>
+ <p className="small">{!fuel?(uz?'Yoqilg‘i qo‘shing.':'Load fuel to start.'):(uz?'Sarf 50 kg/s. Yoqilg‘i tugagach tezlik saqlanadi.':'Flow is 50 kg/s. The lighter rocket accelerates faster under constant thrust. After burnout, speed stays constant.')} {uz?'Vaqt tezlashtirilgan.':'Accelerated clock. Earth is a backdrop.'}</p>
+ {previous&&<div className="card card-tight">{previous.fuel} kg · vₑ = {previous.ve} m/s · Δv = {previous.dv.toFixed(0)} m/s<br/>{uz?'Bashorat farqi':'Predicted change'} {(dv-previous.dv).toFixed(0)} m/s</div>}
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -272,13 +355,20 @@ export function RocketSim({ bridge, trials }: SimProps) {
           items={[
             { label: t('Exhaust speed vₑ'), value: `${ve} m/s`, tone: 'var(--text-2)' },
             { label: t('Mass ratio m₀ / m_f'), value: fmt(ratio, 3), tone: 'var(--text-2)' },
-            { label: 'Δv', value: `${Math.round(dv)} m/s`, tone: 'var(--primary)' },
+            { label: uz?'Kutilgan Δv':'Predicted Δv', value: `${Math.round(dv)} m/s`, tone: 'var(--primary)' },
           ]}
         />
         <p className="small faint">{t('The empty rocket has a mass of 1000 kg. It is far from any planet, so nothing else changes its speed.')}</p>
       </div>
       <div className="sim-charts">
         <div className="card card-tight" style={{ gridColumn: '1 / -1' }}>
+          <h3>{uz?'Tezlik va vaqt':'Speed during the flight'}</h3>
+          <p className="small muted">{uz?'Yoqilg‘i tugagach chiziq gorizontal bo‘ladi.':'Watch the slope increase as fuel burns. A horizontal line means the engine has stopped and the rocket is coasting.'}</p>
+          <Chart xLabel={t('time (s)')} yLabel={t('speed (m/s)')} xMax={end} yMax={Math.max(100,dv*1.05)}
+            series={[{ points:Array.from({length:121},(_,i)=>{const time=seconds*i/120;return [time,burn(fuel,ve,time).speed] as [number,number]}) }]}
+            marker={{x:seconds,y:flight.speed}} />
+          <h3>{uz?'Sinovlarni solishtiring':'Compare fuel loads'}</h3>
+          <p className="small muted">{uz?'Har bir parvozdan keyin natijani yozing.':'Record each flight after burnout to add a point. Keep the engine fixed to isolate the effect of fuel mass.'}</p>
           <Chart width={900} height={220} xLabel={t('fuel mass (kg)')} yLabel="Δv (m/s)" xMax={6000} yMax={9000} series={ENGINES.map((e, i) => ({ points: pts(i), label: t(e.name), dots: true, color: `var(--chart-${i + 1})` }))} marker={{ x: fuel, y: dv }} legend />
         </div>
       </div>
@@ -296,6 +386,15 @@ export function ChargeSensorSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, ball, rod, teal, steel, blue }) => {
+            box([0, 1, 0], 2, 2, 2, steel, 0, 0.34);
+            ball([0, 1.35, 0], 0.58, blue);
+            rod([0, 1.6, 0], [0, 3.45, 0], 0.06);
+            rod([1, 0.34, 0], [2.5, 0.34, 0]);
+            box([2.5, 1, 0], 1, 2, 0.7, '#324967');
+            box([2.5, 0.2 + rubs * 0.078, 0.37], 0.55, 0.03 + rubs * 0.156, 0.06, teal);
+          }}>
         <svg viewBox="0 0 560 280" className="viz-svg" role="img" aria-label={t('A charged balloon lowered into a metal pail connected to a charge sensor')}>
           <path d="M120 120 V240 H260 V120" fill="#cbd5e1" stroke="var(--text)" strokeWidth={2} />
           <ellipse cx={190} cy={120} rx={70} ry={10} fill="#e2e8f0" stroke="var(--text)" strokeWidth={2} />
@@ -312,6 +411,7 @@ export function ChargeSensorSim({ bridge, trials }: SimProps) {
             {t('charge sensor')}
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>
@@ -338,6 +438,10 @@ export function CoulombExponentSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ pair }) => {
+            pair(r * 0.19, false, 1.35 * (3 / r) ** 2);
+          }}>
         <svg viewBox="0 0 560 220" className="viz-svg" role="img" aria-label={t('Two charged spheres; one stands on a force sensor')}>
           <circle cx={110} cy={100} r={16} fill="#fca5a5" stroke="var(--text)" />
           <circle cx={110 + r * 22} cy={100} r={16} fill="#fca5a5" stroke="var(--text)" />
@@ -351,6 +455,7 @@ export function CoulombExponentSim({ bridge, trials }: SimProps) {
             r = {r} cm
           </text>
         </svg>
+        </Bench>
       </div>
       <div className="sim-panel card">
         <h3>{t('Controls')}</h3>

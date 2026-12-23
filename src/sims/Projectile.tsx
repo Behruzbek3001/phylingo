@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Play, RotateCcw, Trash2 } from 'lucide-react';
 import { Slider } from '../components/Slider';
@@ -99,6 +100,24 @@ export function ProjectileSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ ball, rod, path, teal, gold, steel, blue }) => {
+            const k = scale / 70;
+            const trace = (s: typeof sol, color: string) =>
+              path(
+                50,
+                (u) => {
+                  const pt = s.position(u * s.flightTime);
+                  return [-4 + k * pt.x, 0.16 + k * pt.y, 0];
+                },
+                color,
+              );
+            trace(sol, teal);
+            if (moon) trace(moon, blue);
+            trails.forEach((t) => trace(solve(t), steel));
+            rod([-4, 0, 0], [-4, k * live.h, 0], 0.1);
+            ball([-4 + k * pos.x, 0.16 + k * Math.max(0, pos.y), 0], 0.16, gold);
+          }}>
         <svg viewBox={`0 0 ${W} ${Hpx}`} className="viz-svg" role="img" aria-label={t('Projectile trajectory')}>
           <rect x={0} y={Y(0)} width={W} height={pad} fill="var(--surface-2)" />
           <line x1={0} x2={W} y1={Y(0)} y2={Y(0)} stroke="var(--border-strong)" strokeWidth={2} />
@@ -141,6 +160,7 @@ export function ProjectileSim({ bridge }: SimProps) {
             </g>
           )}
         </svg>
+        </Bench>
         <div className="row-wrap" style={{ justifyContent: 'center' }}>
           <button className="btn btn-primary" onClick={launch} disabled={flying}>
             <Play size={18} /> {t('Launch')}

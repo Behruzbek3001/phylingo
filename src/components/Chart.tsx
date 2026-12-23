@@ -53,7 +53,7 @@ export function Chart({ series, xLabel, yLabel, xMax, yMax, yMin, height = 220, 
   let y0 = yMin ?? Math.min(0, ...ys);
   // With no data yet (a simulation that has not started), fall back to a unit range.
   let y1 = yMax ?? (ys.length ? Math.max(...ys, 1e-9) : 1);
-  if (y1 - y0 < 1e-9 || !Number.isFinite(y1 - y0)) y1 = y0 + 1;
+  if (y1 - y0 <= 1e-9 || !Number.isFinite(y1 - y0)) y1 = y0 + 1;
   const xStep = niceStep(x1);
   const yStep = niceStep(y1 - y0);
   y1 = Math.ceil(y1 / yStep) * yStep;
@@ -62,9 +62,9 @@ export function Chart({ series, xLabel, yLabel, xMax, yMax, yMin, height = 220, 
   const Y = (y: number) => pad.t + (1 - (y - y0) / (y1 - y0)) * (H - pad.t - pad.b);
 
   const xTicks: number[] = [];
-  for (let v = 0; v <= x1 + 1e-9; v += xStep) xTicks.push(v);
+  for (let v = 0; v <= x1 + xStep*1e-7; v += xStep) xTicks.push(v);
   const yTicks: number[] = [];
-  for (let v = y0; v <= y1 + 1e-9; v += yStep) yTicks.push(v);
+  for (let v = y0; v <= y1 + yStep*1e-7; v += yStep) yTicks.push(v);
 
   return (
     <figure style={{ margin: 0 }}>

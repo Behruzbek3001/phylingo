@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /** Re-renders periodically so countdowns stay fresh. */
 export function useNow(intervalMs = 30_000) {
@@ -23,17 +23,20 @@ export function useMediaQuery(q: string) {
 
 /** requestAnimationFrame loop; callback receives dt in seconds (clamped). */
 export function useAnimationFrame(cb: (dt: number) => void, running: boolean) {
+  // Keep a continuous clock when a simulation re-renders after every sample.
+  const latest = useRef(cb);
+  useLayoutEffect(() => { latest.current = cb; }, [cb]);
   useEffect(() => {
     if (!running) return;
     let raf = 0;
     let last = performance.now();
     const loop = (t: number) => {
-      const dt = Math.min(0.05, (t - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (t - last) / 1000));
       last = t;
-      cb(dt);
+      latest.current(dt);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  });
+  }, [running]);
 }

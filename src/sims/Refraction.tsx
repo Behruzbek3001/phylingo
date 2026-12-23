@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { Slider } from '../components/Slider';
@@ -29,7 +30,17 @@ export function RefractionSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          draw={({ box, rod, arrow, teal, gold, blue }) => {
+            const ang = (angle * Math.PI) / 180,
+              out = r.refractedDeg === null ? ang : (r.refractedDeg * Math.PI) / 180;
+            box([0, 1, 0], 6, 2, 3, blue, 0, 0.25);
+            rod([0, 0, 0], [0, 4, 0], 0.012);
+            arrow([-2 * Math.sin(ang), 2 + 2 * Math.cos(ang), 0], [0, 2, 0], gold);
+            arrow([0, 2, 0], [2 * Math.sin(out), 2 + (r.refractedDeg === null ? 1 : -1) * 2 * Math.cos(out), 0], teal);
+          }}>
         <RayDiagram n1={n1} n2={n2} angle={angle} height={320} />
+        </Bench>
         <div className="row-wrap" style={{ justifyContent: 'center' }}>
           <button className="btn btn-ghost" onClick={() => (setAngle(30), setA(0), setB(1))}>
             <RotateCcw size={16} /> {t('Reset')}

@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useRef, useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -70,6 +71,13 @@ export function NewtonSim({ bridge }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench setting="road"
+          draw={({ arrow, car, red }) => {
+            const x = (cartX - 320) / 75;
+            car((x+3.47)*.27-.88,3.35,s.x);
+            arrow([0,1.4,0],[applied/24,1.4,0]);
+            arrow([0,1.75,0],[-fs.friction/24,1.75,0],red);
+          }}>
         <svg viewBox="0 0 640 210" className="viz-svg" role="img" aria-label={t('Cart pushed along a track')}>
           <rect x={0} y={150} width={640} height={60} fill={friction ? 'var(--xp-soft)' : 'var(--surface-2)'} />
           {Array.from({ length: 30 }, (_, i) => {
@@ -110,6 +118,7 @@ export function NewtonSim({ bridge }: SimProps) {
             t = {fmt(s.t, 1)} s · v = {fmt(s.v, 2)} m/s · x = {fmt(s.x, 1)} m
           </text>
         </svg>
+        </Bench>
         <Transport running={running} onToggle={() => setRunning(!running)} onStep={() => (advance(0.1), force((n) => n + 1))} onReset={reset} speed={speed} onSpeed={setSpeed} disabled={s.t >= T_MAX} startLabel={s.t > 0 ? t('Resume') : t('Start')}>
           <button className="btn btn-secondary" onClick={() => setForceOn(!forceOn)}>
             {forceOn ? t('Remove the force') : t('Push again')}

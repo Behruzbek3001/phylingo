@@ -1,3 +1,4 @@
+import { Bench } from './Bench';
 import { useState } from 'react';
 import { Slider } from '../components/Slider';
 import { Chart } from '../components/Chart';
@@ -24,7 +25,27 @@ export function InterferenceSim({ bridge, trials }: SimProps) {
   return (
     <div className="sim-grid">
       <div className="sim-stage card">
+        <Bench
+          animate={running}
+          draw={({ path, teal, gold, blue }, seconds) => {
+            for (const j of [-1, 0, 1])
+              path(
+                100,
+                (u) => {
+                  const a = 2 * Math.PI * ((10 * u) / lambda - f * seconds);
+                  return [
+                    8 * u - 4,
+                    2 +
+                      0.2 * ((j <= 0 ? A1 * Math.sin(a) : 0) + (j >= 0 ? A2 * Math.sin(a + (phase * Math.PI) / 180) : 0)),
+                    j * 1.45,
+                  ];
+                },
+                j === 0 ? teal : j < 0 ? blue : gold,
+                j === 0 ? 0.048 : 0.025,
+              );
+          }}>
         <WavePlot A1={A1} A2={A2} phaseDeg={phase} wavelength={lambda} f={f} running={running} height={300} />
+        </Bench>
         <p className="small faint" style={{ textAlign: 'center' }}>
           {t('The resultant is drawn at half scale so that it fits when the waves add fully.')}
         </p>
